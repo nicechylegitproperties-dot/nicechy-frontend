@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Seller Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ========== RESET & BASE ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+        }
+        .user-menu-container { position: relative; }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .user-profile:hover { background: rgba(255, 106, 0, 0.2); transform: scale(1.05); }
+        .user-profile img {
+            width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+            border: 2px solid #ff6a00;
+        }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 106, 0, 0.2);
+            overflow-y: auto;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        .profile-header img {
+            width: 80px; height: 80px; border-radius: 50%; border: 3px solid #ff6a00;
+            cursor: pointer;
+        }
+        .change-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ff6a00;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i {
+            width: 30px; height: 30px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+        }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-btn.upload { background: #ff6a00; color: white; }
+        .modal-btn.cancel { background: #f0f0f0; color: #333; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+        .mobile-nav a.active { background: #ff6a00; }
+
+        /* ========== DASHBOARD LAYOUT ========== */
+        .dashboard-container { display: flex; flex: 1; }
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.5rem;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .sidebar-menu { display: flex; flex-direction: column; gap: 0.5rem; }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .menu-item i { width: 24px; font-size: 1.2rem; }
+        .menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .menu-item.active { background: linear-gradient(135deg, #ff6a00, #ff5500); color: white; box-shadow: 0 10px 20px -5px rgba(255, 106, 0, 0.3); }
+        .menu-item.active i { color: white; }
+        .menu-item span { font-weight: 500; flex: 1; }
+        .menu-badge {
+            background: #ff6a00;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+        .sidebar-divider { height: 1px; background: #e2e8f0; margin: 1rem 0; }
+
+        .main-content { flex: 1; padding: 2rem; overflow-y: auto; }
+
+        /* ========== CARD COMPONENTS ========== */
+        .welcome-banner {
+            background: linear-gradient(135deg, #0f2b46, #1e3a5f);
+            border-radius: 30px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .welcome-text h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .welcome-text h1 span { color: #ff6a00; }
+        .welcome-text p { opacity: 0.9; }
+        .welcome-stats { display: flex; gap: 2rem; }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: #ff6a00; }
+        .stat-label { font-size: 0.9rem; opacity: 0.8; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: #ff6a00; }
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        .stat-icon.purple { background: #f9f0ff; color: #722ed1; }
+        .stat-icon.orange { background: #fff5e6; color: #ff6a00; }
+        .stat-icon.blue { background: #e6f7ff; color: #1890ff; }
+        .stat-icon.green { background: #f6ffed; color: #52c41a; }
+        .stat-details h3 { font-size: 0.9rem; color: #64748b; margin-bottom: 0.3rem; }
+        .stat-details .value { font-size: 1.8rem; font-weight: 700; color: #0f2b46; }
+
+        .earnings-card {
+            background: linear-gradient(135deg, #0f2b46, #1e3a5f);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .earnings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .earnings-amount { font-size: 2.5rem; font-weight: 700; color: #ff6a00; }
+        .withdraw-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .withdraw-btn:hover { background: #ff5500; transform: scale(1.05); }
+
+        .listings-table {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 1rem; color: #64748b; font-weight: 600; border-bottom: 2px solid #f0f0f0; }
+        td { padding: 1rem; border-bottom: 1px solid #f0f0f0; color: #0f2b46; }
+        .status-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .status-active { background: #f6ffed; color: #52c41a; }
+        .status-pending { background: #fff7e6; color: #fa8c16; }
+        .status-sold { background: #e6f7ff; color: #1890ff; }
+        .action-btns i {
+            margin: 0 5px;
+            cursor: pointer;
+            color: #64748b;
+            transition: color 0.3s;
+        }
+        .action-btns i:hover { color: #ff6a00; }
+
+        .activity-list {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .activity-item:last-child { border-bottom: none; }
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #fff5e6;
+            color: #ff6a00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .activity-details { flex: 1; }
+        .activity-text { font-weight: 500; color: #0f2b46; }
+        .activity-time { font-size: 0.8rem; color: #64748b; }
+
+        .chart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .chart-container h3 {
+            margin-bottom: 1rem;
+            color: #0f2b46;
+        }
+
+        /* ========== MODAL STYLES (fixed overlay) ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .modal-header h3 { color: #0f2b46; margin: 0; }
+        .close-modal {
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .close-modal:hover { color: #ff6a00; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6a00;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        footer {
+            background: #0f2b46;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { width: 80px; padding: 1rem; }
+            .sidebar .menu-item span, .sidebar .menu-badge { display: none; }
+            .menu-item { justify-content: center; padding: 1rem; }
+        }
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .sidebar { display: none; }
+            .main-content { padding: 1rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .welcome-banner { flex-direction: column; text-align: center; }
+            .welcome-stats { flex-direction: column; gap: 1rem; }
+            .earnings-amount { font-size: 1.8rem; }
+            .profile-dropdown { width: 280px; right: -20px; }
+        }
+        @media (max-width: 480px) {
+            .main-content { padding: 0.8rem; }
+            .stat-card { padding: 1rem; }
+            .stat-icon { width: 50px; height: 50px; font-size: 1.5rem; }
+            .stat-details .value { font-size: 1.5rem; }
+            .action-btns i { font-size: 1.2rem; margin: 0 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="active">Dashboard</a>
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar" onclick="openImageModal()">
+                            <div class="change-photo-btn" onclick="openImageModal()"><i class="fas fa-camera"></i></div>
+                        </div>
+           <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                        <div class="info-item"><i class="fas fa-chart-line"></i><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="userLoginCount">0</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#" class="active"><i class="fas fa-user"></i> Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="loadDashboard()"><i class="fas fa-home"></i><span>Dashboard</span></div>
+                <div class="menu-item" onclick="window.location.href='add-property.html'"><i class="fas fa-plus-circle"></i><span>Add Property</span></div>
+                <div class="menu-item" onclick="loadListings()"><i class="fas fa-building"></i><span>My Listings</span><span class="menu-badge" id="listingCount">0</span></div>
+                <div class="menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i><span>Messages</span><span class="menu-badge" id="messageBadge">0</span></div>
+                <div class="sidebar-divider"></div>
+                <div class="menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><span>Profile</span></div>
+                <div class="menu-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></div>
+            </div>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <div class="loading-spinner"><i class="fas fa-spinner fa-spin fa-2x"></i> Loading dashboard...</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <h3>📸 Upload Profile Picture</h3>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div class="modal-buttons">
+                <button class="modal-btn upload" onclick="uploadProfileImage()">Upload</button>
+                <button class="modal-btn cancel" onclick="closeImageModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status update modal (fixed position) -->
+    <div class="modal" id="statusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Property Status</h3>
+                <span class="close-modal" onclick="closeStatusModal()">&times;</span>
+            </div>
+            <div id="statusModalContent"></div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <script src ="js/config.js"></script>
+    <script>
+       
+        // ========== GLOBAL VARIABLES ==========
+        let currentUser = null;
+        let myProperties = [];
+        let chart = null;
+        let countdownInterval = null;
+
+        // ========== HELPER FUNCTIONS ==========
+        function getToken() { return localStorage.getItem('token'); }
+        function getHeaders() {
+            const token = getToken();
+            return { 'Content-Type': 'application/json', ...(token && { 'Authorization': `Bearer ${token}` }) };
+        }
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = type === 'error' ? '#f44336' : (type === 'success' ? '#4CAF50' : '#ff6a00');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ========== USER / AUTH ==========
+        async function fetchCurrentUser() {
+            const token = getToken();
+            if (!token) return null;
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const user = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return user;
+                } else {
+                    localStorage.removeItem('token'); localStorage.removeItem('currentUser');
+                    return null;
+                }
+            } catch(err) { console.error(err); return null; }
+        }
+
+        function updateProfileDropdown() {
+            if (!currentUser) {
+                document.querySelector('.user-menu').style.display = 'none';
+                return;
+            }
+            document.querySelector('.user-menu').style.display = 'flex';
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = '🏢 Property Seller';
+            const avatarUrl = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatarUrl;
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userLoginCount').textContent = currentUser.loginCount || 1;
+            document.getElementById('userAvatar').src = avatarUrl;
+            document.getElementById('userName').textContent = currentUser.fullName;
+        }
+
+        function toggleProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+                btn.classList.remove('active');
+            }
+        });
+
+        function openImageModal() { document.getElementById('imageModal').classList.add('show'); }
+        function closeImageModal() { document.getElementById('imageModal').classList.remove('show'); }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => localStorage.setItem('tempAvatar', e.target.result);
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        async function uploadProfileImage() {
+            if (!currentUser) return;
+            const temp = localStorage.getItem('tempAvatar');
+            if (!temp) { showToast('Select an image first'); return; }
+            currentUser.avatar = temp;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            document.getElementById('userAvatar').src = temp;
+            document.getElementById('dropdownAvatar').src = temp;
+            localStorage.removeItem('tempAvatar');
+            closeImageModal();
+            showToast('Profile picture updated! 📸');
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        function getWelcomeMessage() {
+            if (!currentUser) return 'Welcome Guest';
+            const loginCount = currentUser.loginCount || 0;
+            if (loginCount === 1) return `Welcome to NICECHI, ${currentUser.firstName}! 🎉`;
+            return `Welcome back, ${currentUser.firstName}! 👋`;
+        }
+
+        function isSellerApproved() {
+            return currentUser && currentUser.role === 'seller' && currentUser.status === 'approved';
+        }
+
+        async function fetchMyProperties() {
+            const token = getToken();
+            if (!token) return [];
+            try {
+                const res = await fetch(`${API_URL}/properties`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const all = await res.json();
+                    return all.filter(p => p.seller && p.seller.email === currentUser.email);
+                } else {
+                    showToast('Failed to load properties', 'error');
+                    return [];
+                }
+            } catch(err) { console.error(err); return []; }
+        }
+
+        async function updatePropertyStatus(propertyId, newStatus) {
+            const token = getToken();
+            try {
+                const payload = { status: newStatus };
+                if (newStatus === 'sold') {
+                    payload.soldAt = new Date().toISOString();
+                }
+                const res = await fetch(`${API_URL}/properties/${propertyId}`, {
+                    method: 'PUT',
+                    headers: getHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    // Update local cache immediately so countdown renders right away
+                    const prop = myProperties.find(p => p._id === propertyId);
+                    if (prop) {
+                        prop.status = newStatus;
+                        if (newStatus === 'sold') {
+                            if (!prop.soldAt) prop.soldAt = payload.soldAt;
+                        } else {
+                            prop.soldAt = null;
+                        }
+                    }
+                    showToast(`Property marked as ${newStatus}`, 'success');
+                    await loadDashboard();
+                } else {
+                    const err = await res.json().catch(() => ({}));
+                    showToast(err.msg || 'Failed to update status', 'error');
+                }
+            } catch(err) { console.error(err); showToast('Server error', 'error'); }
+            closeStatusModal();
+        }
+
+        function openStatusModal(propertyId, currentStatus) {
+            const modal = document.getElementById('statusModal');
+            const content = document.getElementById('statusModalContent');
+            content.innerHTML = `
+                <p>Current status: <strong>${currentStatus}</strong></p>
+                <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
+                    <button class="modal-btn" onclick="updatePropertyStatus('${propertyId}', 'available')" style="background:#52c41a;">Mark Available</button>
+                    <button class="modal-btn" onclick="updatePropertyStatus('${propertyId}', 'sold')" style="background:#1890ff;">Mark Sold</button>
+                    <button class="modal-btn" onclick="updatePropertyStatus('${propertyId}', 'pending')" style="background:#fa8c16;">Mark Pending</button>
+                </div>
+            `;
+            modal.classList.add('show');
+        }
+
+        function closeStatusModal() {
+            document.getElementById('statusModal').classList.remove('show');
+        }
+
+        async function deleteProperty(id) {
+            if (!confirm('Are you sure you want to delete this property?')) return;
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/properties/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    showToast('Property deleted', 'success');
+                    await loadDashboard();
+                } else {
+                    showToast('Failed to delete property', 'error');
+                }
+            } catch(err) { console.error(err); showToast('Server error', 'error'); }
+        }
+
+        async function updateNotificationBadge() {
+            const token = getToken();
+            if (!token || !currentUser) return;
+            try {
+                const res = await fetch(`${API_URL}/notifications`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const notifications = await res.json();
+                    const unread = notifications.filter(n => !n.read).length;
+                    document.getElementById('notifBadge').textContent = unread;
+                }
+            } catch(err) { console.error(err); }
+        }
+        async function updateMessageBadge() {
+            const token = getToken();
+            if (!token || !currentUser) return;
+            try {
+                const res = await fetch(`${API_URL}/messages`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const conversations = await res.json();
+                    let unread = 0;
+                    conversations.forEach(c => { if (c.unreadCount && c.unreadCount[currentUser._id] > 0) unread++; });
+                    document.getElementById('messageBadge').textContent = unread;
+                }
+            } catch(err) { console.error(err); }
+        }
+
+        // ========== RENDER DASHBOARD (with countdown) ==========
+        async function loadDashboard() {
+            if (!isSellerApproved()) {
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h1>${getWelcomeMessage()}</h1>
+                            <p>Your seller account is pending admin approval.</p>
+                            <p>You will be able to list properties once approved.</p>
+                        </div>
+                    </div>
+                `;
+                updateBadges();
+                return;
+            }
+
+            document.getElementById('mainContent').innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin fa-2x"></i> Loading dashboard...</div>';
+            myProperties = await fetchMyProperties();
+
+            const totalListings = myProperties.length;
+            const activeListings = myProperties.filter(p => p.status !== 'sold').length;
+            const totalViews = myProperties.reduce((sum, p) => sum + (p.views || 0), 0);
+            const soldTotal = myProperties.filter(p => p.status === 'sold').reduce((sum, p) => sum + (Number(p.price) || 0), 0);
+            const availableBalance = soldTotal * 0.7;
+            const welcomeMsg = getWelcomeMessage();
+
+            const chartLabels = myProperties.slice(0, 6).map(p => p.title.length > 15 ? p.title.substring(0,12)+'...' : p.title);
+            const chartData = myProperties.slice(0, 6).map(p => p.views || 0);
+
+            let recentListingsHtml = '';
+            for (let p of myProperties.slice(0, 3)) {
+                let statusHtml = '';
+                let statusClass = p.status || 'active';
+                let statusText = p.status || 'Active';
+                if (p.status === 'sold') {
+                    const soldAt = new Date(p.soldAt || Date.now());
+                    const deleteAt = new Date(soldAt.getTime() + 7 * 24 * 60 * 60 * 1000);
+                    const diffMs = deleteAt - new Date();
+                    let countdownText = '';
+                    if (diffMs > 0) {
+                        const days  = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((diffMs % 86400000) / (1000 * 60 * 60));
+                        const mins  = Math.floor((diffMs % 3600000) / 60000);
+                        countdownText = `<div class="sold-countdown" data-delete-at="${deleteAt.toISOString()}" style="font-size:0.7rem; color:#f44336; margin-top:4px;">Will be deleted in ${days}d ${hours}h ${mins}m</div>`;
+                    } else {
+                        countdownText = `<div class="sold-countdown" style="font-size:0.7rem; color:#f44336; margin-top:4px;">Pending deletion...</div>`;
+                    }
+                    statusHtml = `<span class="status-badge status-sold" onclick="openStatusModal('${p._id}', 'sold')">Sold</span>${countdownText}`;
+                } else {
+                    statusHtml = `<span class="status-badge status-${statusClass}" onclick="openStatusModal('${p._id}', '${statusText}')">${statusText}</span>`;
+                }
+
+                recentListingsHtml += `
+                    <tr>
+                        <td>${escapeHtml(p.title)}</td>
+                        <td>${escapeHtml(p.location)}</td>
+                        <td>₦${Number(p.price).toLocaleString()}</td>
+                        <td>${p.views || 0}</td>
+                        <td>${statusHtml}</td>
+                        <td class="action-btns">
+                            <i class="fas fa-edit" onclick="editProperty('${p._id}')"></i>
+                            <i class="fas fa-eye" onclick="viewProperty('${p._id}')"></i>
+                            <i class="fas fa-trash" onclick="deleteProperty('${p._id}')"></i>
+                        </td>
+                    </tr>
+                `;
+            }
+             if (myProperties.length === 0) {
+                recentListingsHtml = '<tr><td colspan="6" style="text-align:center;">No properties yet. <a href="add-property.html">Add your first property</a></td></tr>';
+            }
+
+            const html = `
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h1>${welcomeMsg}</h1>
+                        <p>Manage your properties and track performance</p>
+                    </div>
+                    <div class="welcome-stats">
+                        <div class="stat-item"><div class="stat-number">${totalListings}</div><div class="stat-label">Total Listings</div></div>
+                        <div class="stat-item"><div class="stat-number">${activeListings}</div><div class="stat-label">Active</div></div>
+                        <div class="stat-item"><div class="stat-number">${totalViews}</div><div class="stat-label">Total Views</div></div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="loadListings()"><div class="stat-icon purple"><i class="fas fa-building"></i></div><div class="stat-details"><h3>Total Listings</h3><div class="value">${totalListings}</div></div></div>
+                    <div class="stat-card" onclick="loadListings()"><div class="stat-icon orange"><i class="fas fa-eye"></i></div><div class="stat-details"><h3>Total Views</h3><div class="value">${totalViews}</div></div></div>
+                    <div class="stat-card" onclick="loadListings()"><div class="stat-icon blue"><i class="fas fa-chart-line"></i></div><div class="stat-details"><h3>Active Listings</h3><div class="value">${activeListings}</div></div></div>
+                    <div class="stat-card" onclick="showToast('Average views per property')"><div class="stat-icon green"><i class="fas fa-chart-simple"></i></div><div class="stat-details"><h3>Avg Views/Prop</h3><div class="value">${totalListings > 0 ? Math.round(totalViews / totalListings) : 0}</div></div></div>
+                </div>
+
+                <div class="earnings-card">
+                    <div class="earnings-header">
+                        <div><h3>Total Earnings</h3><div class="earnings-amount">₦${soldTotal.toLocaleString()}</div></div>
+                        <button class="withdraw-btn" onclick="withdrawEarnings()"><i class="fas fa-arrow-right"></i> Withdraw</button>
+                    </div>
+                    <p>Available balance: <strong>₦${availableBalance.toLocaleString()}</strong> (70% after fees)</p>
+                    <small style="opacity:0.7;">Withdrawals processed within 3 business days</small>
+                </div>
+
+                ${myProperties.length > 0 ? `
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-bar"></i> Top 6 Properties by Views</h3>
+                    <canvas id="viewsChart" width="400" height="200"></canvas>
+                </div>
+                ` : ''}
+
+                <div class="listings-table">
+                    <div class="section-header" style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <h2 style="font-size:1.2rem;">Recent Listings</h2>
+                        <span class="view-all" onclick="loadListings()" style="color:#ff6a00; cursor:pointer;">View All <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr><th>Property</th><th>Location</th><th>Price</th><th>Views</th><th>Status</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            ${recentListingsHtml}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <div class="section-header"><h2>Recent Activity</h2></div>
+                    <div class="activity-list">
+                        <div class="activity-item"><div class="activity-icon"><i class="fas fa-eye"></i></div><div class="activity-details"><div class="activity-text">Your properties received ${totalViews} total views</div><div class="activity-time">All time</div></div></div>
+                        <div class="activity-item"><div class="activity-icon"><i class="fas fa-plus-circle"></i></div><div class="activity-details"><div class="activity-text">You have ${totalListings} active listings</div><div class="activity-time">Keep up the good work!</div></div></div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+            updateBadges();
+
+            if (myProperties.length > 0 && chartLabels.length) {
+                const ctx = document.getElementById('viewsChart')?.getContext('2d');
+                if (ctx) {
+                    if (chart) chart.destroy();
+                    chart = new Chart(ctx, {
+                        type: 'bar',
+                        data: { labels: chartLabels, datasets: [{ label: 'Views', data: chartData, backgroundColor: '#ff6a00', borderRadius: 8 }] },
+                        options: { responsive: true, plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (ctx) => `${ctx.raw} views` } } } }
+                    });
+                }
+            }
+        }
+
+        async function loadListings() {
+            if (!isSellerApproved()) { loadDashboard(); return; }
+            myProperties = await fetchMyProperties();
+            let rowsHtml = '';
+            for (let p of myProperties) {
+                let statusHtml = '';
+                let statusClass = p.status || 'active';
+                let statusText = p.status || 'Active';
+                if (p.status === 'sold') {
+                    const soldAt = new Date(p.soldAt || Date.now());
+                    const deleteAt = new Date(soldAt.getTime() + 7 * 24 * 60 * 60 * 1000);
+                    const diffMs = deleteAt - new Date();
+                    let countdownText = '';
+                    if (diffMs > 0) {
+                        const days  = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((diffMs % 86400000) / (1000 * 60 * 60));
+                        const mins  = Math.floor((diffMs % 3600000) / 60000);
+                        countdownText = `<div class="sold-countdown" data-delete-at="${deleteAt.toISOString()}" style="font-size:0.7rem; color:#f44336; margin-top:4px;">Will be deleted in ${days}d ${hours}h ${mins}m</div>`;
+                    } else {
+                        countdownText = `<div class="sold-countdown" style="font-size:0.7rem; color:#f44336; margin-top:4px;">Pending deletion...</div>`;
+                    }
+                    statusHtml = `<span class="status-badge status-sold" onclick="openStatusModal('${p._id}', 'sold')">Sold</span>${countdownText}`;
+                } else {
+                    statusHtml = `<span class="status-badge status-${statusClass}" onclick="openStatusModal('${p._id}', '${statusText}')">${statusText}</span>`;
+                }
+                rowsHtml += `
+                    <tr>
+                        <td>${escapeHtml(p.title)}</td>
+                        <td>${escapeHtml(p.location)}</td>
+                        <td>₦${Number(p.price).toLocaleString()}</td>
+                        <td>${p.views || 0}</td>
+                        <td>${statusHtml}</td>
+                        <td class="action-btns">
+                            <i class="fas fa-edit" onclick="editProperty('${p._id}')"></i>
+                            <i class="fas fa-eye" onclick="viewProperty('${p._id}')"></i>
+                            <i class="fas fa-trash" onclick="deleteProperty('${p._id}')"></i>
+                        </td>
+                    </tr>
+                `;
+            }
+            if (myProperties.length === 0) {
+                rowsHtml = '<tr><td colspan="6" style="text-align:center;">No properties yet. <a href="add-property.html">Add your first property</a></td></tr>';
+            }
+            const html = `
+                <div class="section-header"><h2>My Listings</h2><span class="view-all" onclick="loadDashboard()" style="color:#ff6a00; cursor:pointer;"><i class="fas fa-arrow-left"></i> Back to Dashboard</span></div>
+                <div class="listings-table">
+                    <table>
+                        <thead><tr><th>Property</th><th>Location</th><th>Price</th><th>Views</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+            updateBadges();
+        }
+
+        function editProperty(id) { window.location.href = `add-property.html?edit=${id}`; }
+        function viewProperty(id) { window.location.href = `property-details.html?id=${id}`; }
+        function withdrawEarnings() { showToast('Withdrawal request submitted. Funds will be processed within 3 business days.'); }
+
+        async function updateBadges() {
+            await updateNotificationBadge();
+            await updateMessageBadge();
+            document.getElementById('listingCount').textContent = myProperties.length;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m] || m));
+        }
+
+        function startCountdownRefresh() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                // Tick every countdown span in the DOM without re-fetching
+                document.querySelectorAll('.sold-countdown[data-delete-at]').forEach(el => {
+                    const deleteAt = new Date(el.dataset.deleteAt);
+                    const diffMs = deleteAt - new Date();
+                    if (diffMs > 0) {
+                        const days  = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((diffMs % 86400000) / (1000 * 60 * 60));
+                        const mins  = Math.floor((diffMs % 3600000) / 60000);
+                        el.textContent = `Will be deleted in ${days}d ${hours}h ${mins}m`;
+                    } else {
+                        el.textContent = 'Pending deletion...';
+                    }
+                });
+            }, 60000); // tick every minute
+        }
+
+
+        // ========== INITIALIZATION ==========
+        async function init() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = await fetchCurrentUser();
+            if (!currentUser || currentUser.role !== 'seller') {
+                window.location.href = 'index.html';
+                return;
+            }
+            updateProfileDropdown();
+            await loadDashboard();
+            startCountdownRefresh();
+
+            // Socket.io — connect only after user is confirmed
+            try {
+                const socket = io(SOCKET_URL);
+                socket.on('new_message', () => {
+                    updateMessageBadge();
+                    showToast('New message received!', 'success');
+                });
+                socket.on('property_sold', (data) => {
+                    showToast(`Property "${data.title}" has been sold!`, 'info');
+                    loadDashboard();
+                });
+            } catch(e) { console.error('Socket error:', e); }
+        }
+        init();
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        window.openStatusModal = openStatusModal;
+        window.closeStatusModal = closeStatusModal;
+        window.updatePropertyStatus = updatePropertyStatus;
+        window.deleteProperty = deleteProperty;
+    </script>
+</body>
+</html>

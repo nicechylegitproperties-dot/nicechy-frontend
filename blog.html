@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Investment Guide & Blog</title>
+    <meta name="description" content="Expert tips and guides on land investment in Nigeria. Learn how to buy land safely, understand legal documents, and grow your wealth through real estate.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        /* ===== HEADER (same as project) ===== */
+        header {
+            background: rgba(15, 43, 70, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; border-radius: 5px; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge { position: absolute; top: -8px; right: -8px; background: #ff6a00; color: white; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 20px; }
+        .user-menu-container { position: relative; }
+        .user-profile { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; padding: 0.5rem 1rem; border-radius: 40px; background: rgba(255,255,255,0.1); transition: all 0.3s ease; }
+        .user-profile:hover { background: rgba(255,106,0,0.2); transform: scale(1.05); }
+        .user-profile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6a00; }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+        .profile-dropdown { position: absolute; top: 60px; right: 0; width: 320px; max-height: 80vh; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 1000; opacity: 0; visibility: hidden; transform: translateY(-20px) scale(0.95); transition: all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55); border: 1px solid rgba(255,106,0,0.2); overflow-y: auto; }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .avatar-container { position: relative; width: 80px; height: 80px; margin: 0 auto 1rem; }
+        .profile-header img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #ff6a00; cursor: pointer; }
+        .change-photo-btn { position: absolute; bottom: 0; right: 0; background: #ff6a00; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid white; }
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px dashed #f0f0f0; }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i { width: 30px; height: 30px; background: #fff5e6; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ff6a00; }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border-radius: 10px; cursor: pointer; transition: all 0.3s; color: #333; }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 2rem; cursor: pointer; }
+        .mobile-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #0f2b46; padding: 1rem; flex-direction: column; z-index: 101; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a { color: white; text-decoration: none; padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(255,255,255,0.1); }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+
+        /* ===== HERO ===== */
+        .hero-blog {
+            background: linear-gradient(135deg, #0f2b46 0%, #1e4976 60%, #0f2b46 100%);
+            padding: 80px 5%;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-blog::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; right: 0;
+            height: 60px;
+            background: #f8fafc;
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+        .hero-blog-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,106,0,0.2);
+            border: 1px solid rgba(255,106,0,0.4);
+            color: #ffaa66;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .hero-blog h1 { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .hero-blog h1 span { color: #ff6a00; }
+        .hero-blog p { font-size: 1.1rem; opacity: 0.85; margin-bottom: 2rem; }
+        .hero-stats { display: flex; gap: 2rem; }
+        .h-stat { text-align: center; }
+        .h-stat-num { font-size: 1.8rem; font-weight: 800; color: #ff6a00; }
+        .h-stat-label { font-size: 0.8rem; opacity: 0.7; }
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .hero-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 1.2rem;
+            backdrop-filter: blur(10px);
+        }
+        .hero-card:first-child { grid-column: span 2; }
+        .hero-card i { font-size: 1.8rem; color: #ff6a00; margin-bottom: 0.8rem; display: block; }
+        .hero-card h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .hero-card p { font-size: 0.8rem; opacity: 0.7; }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* ===== FILTER TABS ===== */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .filter-tab {
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-tab:hover { border-color: #ff6a00; color: #ff6a00; }
+        .filter-tab.active { background: #ff6a00; border-color: #ff6a00; color: white; }
+
+        /* ===== FEATURED ARTICLE ===== */
+        .featured-article {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .featured-article:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.12); border-color: #ff6a00; transform: translateY(-3px); }
+        .featured-img {
+            background: linear-gradient(135deg, #0f2b46, #1e4976);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+        .featured-img-icon { font-size: 6rem; color: rgba(255,106,0,0.3); }
+        .featured-img-bg {
+            position: absolute;
+            inset: 0;
+            background: url('images/about-image.jpeg') center/cover;
+            opacity: 0.25;
+        }
+        .featured-badge {
+            position: absolute;
+            top: 1.5rem; left: 1.5rem;
+            background: #ff6a00;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .featured-content { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .article-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #ff6a00;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .featured-content h2 { font-size: 1.8rem; font-weight: 800; color: #0f2b46; margin-bottom: 1rem; line-height: 1.3; }
+        .featured-content p { color: #475569; margin-bottom: 1.5rem; line-height: 1.8; }
+        .article-meta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .meta-item { display: flex; align-items: center; gap: 0.4rem; color: #94a3b8; font-size: 0.85rem; }
+        .meta-item i { color: #ff6a00; }
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ff6a00;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+            transition: gap 0.3s;
+        }
+        .read-more:hover { gap: 1rem; }
+
+        /* ===== ARTICLES GRID ===== */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f2b46;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: #ff6a00;
+            border-radius: 2px;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .article-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+        .article-card:hover { transform: translateY(-6px); border-color: #ff6a00; box-shadow: 0 15px 35px rgba(255,106,0,0.1); }
+        .card-img {
+            height: 180px;
+            background: linear-gradient(135deg, #0f2b46, #1e4976);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+        .card-img-overlay { position: absolute; inset: 0; opacity: 0.1; }
+        .card-cat-badge {
+            position: absolute;
+            bottom: 1rem; left: 1rem;
+            background: rgba(255,106,0,0.9);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .card-body { padding: 1.5rem; }
+        .card-body h3 { font-size: 1.05rem; font-weight: 700; color: #0f2b46; margin-bottom: 0.8rem; line-height: 1.4; }
+        .card-body p { color: #64748b; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
+        .card-footer-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid #f1f5f9; }
+        .card-read-time { color: #94a3b8; font-size: 0.82rem; display: flex; align-items: center; gap: 0.4rem; }
+        .card-read-time i { color: #ff6a00; }
+        .card-arrow { color: #ff6a00; font-size: 0.9rem; transition: transform 0.3s; }
+        .article-card:hover .card-arrow { transform: translateX(5px); }
+
+        /* ===== INVESTMENT TIPS STRIP ===== */
+        .tips-strip {
+            background: linear-gradient(135deg, #0f2b46, #1e4976);
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        .tips-strip h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .tips-strip > p { opacity: 0.8; margin-bottom: 2rem; }
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+        .tip-item {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        .tip-item:hover { background: rgba(255,106,0,0.15); border-color: rgba(255,106,0,0.3); transform: translateY(-3px); }
+        .tip-num { font-size: 2rem; font-weight: 800; color: rgba(255,106,0,0.5); margin-bottom: 0.5rem; }
+        .tip-item h4 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+        .tip-item p { font-size: 0.85rem; opacity: 0.7; line-height: 1.6; }
+
+        /* ===== ARTICLE MODAL ===== */
+        .article-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 2rem 1rem;
+            overflow-y: auto;
+        }
+        .article-modal.show { display: flex; }
+        .article-modal-content {
+            background: white;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 760px;
+            margin: auto;
+            overflow: hidden;
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-hero {
+            background: linear-gradient(135deg, #0f2b46, #1e4976);
+            padding: 3rem;
+            color: white;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            width: 36px; height: 36px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s;
+        }
+        .modal-close:hover { background: #ff6a00; }
+        .modal-cat { color: #ff6a00; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem; }
+        .modal-hero h2 { font-size: 1.8rem; font-weight: 800; line-height: 1.3; }
+        .modal-body { padding: 2.5rem; }
+        .modal-body p { color: #475569; line-height: 1.9; margin-bottom: 1.2rem; }
+        .modal-body h3 { color: #0f2b46; font-size: 1.2rem; margin: 1.8rem 0 0.8rem; }
+        .modal-body ul { padding-left: 1.5rem; color: #475569; margin-bottom: 1rem; }
+        .modal-body ul li { margin-bottom: 0.5rem; line-height: 1.7; }
+        .modal-body .callout {
+            background: #fff5e6;
+            border-left: 4px solid #ff6a00;
+            padding: 1rem 1.2rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.5rem 0;
+            color: #0f2b46;
+        }
+        .modal-cta { padding: 0 2.5rem 2.5rem; }
+        .modal-cta-inner {
+            background: linear-gradient(135deg, #fff5e6, #fff);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .modal-cta-inner p { color: #0f2b46; font-weight: 600; }
+        .modal-cta-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .modal-cta-btn:hover { background: #ff5500; transform: translateY(-2px); }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .newsletter i { font-size: 3rem; color: #ff6a00; margin-bottom: 1rem; }
+        .newsletter h3 { font-size: 1.6rem; color: #0f2b46; margin-bottom: 0.5rem; }
+        .newsletter p { color: #64748b; margin-bottom: 2rem; }
+        .newsletter-form { display: flex; max-width: 480px; margin: 0 auto; gap: 0; border-radius: 50px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .newsletter-form input { flex: 1; padding: 1rem 1.5rem; border: none; outline: none; font-size: 0.95rem; }
+        .newsletter-form button { background: #ff6a00; color: white; border: none; padding: 1rem 1.8rem; font-weight: 600; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+        .newsletter-form button:hover { background: #ff5500; }
+
+        /* ===== FOOTER ===== */
+        footer { background: #0f2b46; color: white; padding: 3rem 5% 1.5rem; margin-top: 2rem; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; font-size: 1.1rem; position: relative; padding-bottom: 0.5rem; }
+        .footer-section h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #ff6a00; }
+        .footer-section p { color: #cbd5e1; line-height: 1.8; }
+        .footer-section a { color: #cbd5e1; text-decoration: none; }
+        .footer-section a:hover { color: #ff6a00; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .social-links a:hover { background: #ff6a00; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: #94a3b8; font-size: 0.9rem; }
+
+        .toast { position: fixed; bottom: 30px; right: 30px; background: #0f2b46; color: white; padding: 1rem 2rem; border-radius: 50px; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.3s; border-left: 4px solid #ff6a00; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-blog-inner { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-visual { display: none; }
+            .featured-article { grid-template-columns: 1fr; }
+            .featured-img { min-height: 200px; }
+        }
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .hero-blog h1 { font-size: 2.2rem; }
+            .container { padding: 2rem 1rem; }
+            .tips-strip { padding: 2rem 1.5rem; }
+            .profile-dropdown { width: 280px; right: -20px; }
+        }
+        @media (max-width: 480px) {
+            .newsletter-form { flex-direction: column; border-radius: 12px; }
+            .newsletter-form button { border-radius: 0 0 12px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/logo2.png" alt="NICECHI Logo" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login-page.html" id="desktopLoginLink">Login</a>
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar">
+                            <div class="change-photo-btn"><i class="fas fa-camera"></i></div>
+                        </div>
+                        <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="login-page.html" id="mobileLoginLink"><i class="fas fa-user"></i> Login</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero-blog">
+        <div class="hero-blog-inner">
+            <div>
+                <div class="hero-badge"><i class="fas fa-book-open"></i> Investment Guide & Blog</div>
+                <h1>Grow Your Wealth Through <span>Smart Land Investment</span></h1>
+                <p>Expert insights, practical guides, and market tips to help you make confident real estate decisions in Nigeria.</p>
+                <div class="hero-stats">
+                    <div class="h-stat"><div class="h-stat-num">12+</div><div class="h-stat-label">Guides</div></div>
+                    <div class="h-stat"><div class="h-stat-num">5min</div><div class="h-stat-label">Avg. read</div></div>
+                    <div class="h-stat"><div class="h-stat-num">Free</div><div class="h-stat-label">Always</div></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card"><i class="fas fa-map-marked-alt"></i><h4>Location Research</h4><p>How to identify high-growth areas before they boom</p></div>
+                <div class="hero-card"><i class="fas fa-file-contract"></i><h4>Legal Checklist</h4><p>Documents you must verify before buying</p></div>
+                <div class="hero-card"><i class="fas fa-chart-line"></i><h4>ROI Strategies</h4><p>Maximising returns on land investment</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- FILTER TABS -->
+        <div class="filter-bar">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterArticles('all', this)">All Articles</button>
+                <button class="filter-tab" onclick="filterArticles('beginner', this)">Beginner</button>
+                <button class="filter-tab" onclick="filterArticles('legal', this)">Legal</button>
+                <button class="filter-tab" onclick="filterArticles('market', this)">Market Trends</button>
+                <button class="filter-tab" onclick="filterArticles('strategy', this)">Strategy</button>
+            </div>
+        </div>
+
+        <!-- FEATURED -->
+        <div class="featured-article" onclick="openArticle('featured')" data-cat="beginner">
+            <div class="featured-img">
+                <div class="featured-img-bg"></div>
+                <i class="fas fa-map-marked-alt featured-img-icon"></i>
+                <span class="featured-badge">⭐ Featured</span>
+            </div>
+            <div class="featured-content">
+                <div class="article-category"><i class="fas fa-star"></i> Beginner's Guide</div>
+                <h2>The Complete Guide to Buying Land in Nigeria (2026 Edition)</h2>
+                <p>Everything a first-time land buyer needs to know — from finding the right location to verifying documents and completing the deal safely.</p>
+                <div class="article-meta">
+                    <span class="meta-item"><i class="fas fa-clock"></i> 10 min read</span>
+                    <span class="meta-item"><i class="fas fa-calendar"></i> January 2026</span>
+                </div>
+                <div class="read-more">Read Full Guide <i class="fas fa-arrow-right"></i></div>
+            </div>
+        </div>
+
+        <!-- ARTICLES GRID -->
+        <h2 class="section-title">Latest Articles</h2>
+        <div class="articles-grid" id="articlesGrid">
+
+            <div class="article-card" onclick="openArticle('cofo')" data-cat="legal">
+                <div class="card-img">🏛️
+                    <span class="card-cat-badge">Legal</span>
+                </div>
+                <div class="card-body">
+                    <h3>C of O vs. Deed of Assignment: What's the Difference?</h3>
+                    <p>Understanding the most important land documents in Nigeria and when each one applies to your purchase.</p>
+                    <div class="card-footer-meta">
+                        <span class="card-read-time"><i class="fas fa-clock"></i> 6 min read</span>
+                        <i class="fas fa-arrow-right card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card" onclick="openArticle('location')" data-cat="strategy">
+                <div class="card-img">📍
+                    <span class="card-cat-badge">Strategy</span>
+                </div>
+                <div class="card-body">
+                    <h3>How to Identify High-Growth Land Locations Before Everyone Else</h3>
+                    <p>The indicators smart investors look for when scouting upcoming areas in Lagos, Abuja, and beyond.</p>
+                    <div class="card-footer-meta">
+                        <span class="card-read-time"><i class="fas fa-clock"></i> 7 min read</span>
+                        <i class="fas fa-arrow-right card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card" onclick="openArticle('scam')" data-cat="beginner">
+                <div class="card-img">🛡️
+                    <span class="card-cat-badge">Beginner</span>
+                </div>
+                <div class="card-body">
+                    <h3>5 Common Land Scams in Nigeria and How to Avoid Them</h3>
+                    <p>Real stories and practical red flags to watch out for when dealing with land sellers in Nigeria.</p>
+                    <div class="card-footer-meta">
+                        <span class="card-read-time"><i class="fas fa-clock"></i> 5 min read</span>
+                        <i class="fas fa-arrow-right card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card" onclick="openArticle('market2026')" data-cat="market">
+                <div class="card-img">📈
+                    <span class="card-cat-badge">Market Trends</span>
+                </div>
+                <div class="card-body">
+                    <h3>Nigeria Real Estate Market Outlook: What to Expect in 2026</h3>
+                    <p>A look at price trends, top investment corridors, and macroeconomic factors shaping the land market this year.</p>
+                    <div class="card-footer-meta">
+                        <span class="card-read-time"><i class="fas fa-clock"></i> 8 min read</span>
+                        <i class="fas fa-arrow-right card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card" onclick="openArticle('roi')" data-cat="strategy">
+                <div class="card-img">💰
+                    <span class="card-cat-badge">Strategy</span>
+                </div>
+                <div class="card-body">
+                    <h3>How to Calculate ROI on Land Investment</h3>
+                    <p>A step-by-step breakdown of how to evaluate if a land deal is worth your money before you commit.</p>
+                    <div class="card-footer-meta">
+                        <span class="card-read-time"><i class="fas fa-clock"></i> 6 min read</span>
+                        <i class="fas fa-arrow-right card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-card" onclick="openArticle('lawyer')" data-cat="legal">
+                <div class="card-img">⚖️
+                    <span class="card-cat-badge">Legal</span>
+                </div>
+                <div class="card-body">
+                    <h3>Do You Really Need a Lawyer to Buy Land in Nigeria?</h3>
+                    <p>The honest answer — and what happens when buyers skip this step. Real cases and what they cost.</p>
+                    <div class="card-footer-meta">
+                        <span class="card-read-time"><i class="fas fa-clock"></i> 5 min read</span>
+                        <i class="fas fa-arrow-right card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- INVESTMENT TIPS -->
+        <div class="tips-strip">
+            <h2>🏆 Golden Rules of Land Investment</h2>
+            <p>Principles every smart investor follows — whether you're buying your first plot or your fifth.</p>
+            <div class="tips-grid">
+                <div class="tip-item"><div class="tip-num">01</div><h4>Verify Before You Pay</h4><p>Always conduct a land search at the state land registry before transferring any money.</p></div>
+                <div class="tip-item"><div class="tip-num">02</div><h4>Visit the Land Physically</h4><p>Photos can be misleading. Visit the plot and confirm its exact location and boundaries.</p></div>
+                <div class="tip-item"><div class="tip-num">03</div><h4>Use a Licensed Lawyer</h4><p>A property lawyer protects you from fraudulent sales and ensures documents are valid.</p></div>
+                <div class="tip-item"><div class="tip-num">04</div><h4>Think Long-Term</h4><p>Land in developing corridors can appreciate 3–5× over 5–10 years. Patience is your edge.</p></div>
+                <div class="tip-item"><div class="tip-num">05</div><h4>Diversify Locations</h4><p>Don't put all your capital in one area. Spread risk across two or three promising zones.</p></div>
+            </div>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="newsletter">
+            <i class="fas fa-paper-plane"></i>
+            <h3>Get Investment Tips in Your Inbox</h3>
+            <p>Join thousands of smart investors who receive our weekly real estate insights. No spam, ever.</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="Enter your email address">
+                <button onclick="subscribeNewsletter()"><i class="fas fa-arrow-right"></i> Subscribe</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ARTICLE MODAL -->
+    <div class="article-modal" id="articleModal">
+        <div class="article-modal-content">
+            <div class="modal-hero">
+                <button class="modal-close" onclick="closeArticle()"><i class="fas fa-times"></i></button>
+                <div class="modal-cat" id="modalCat"></div>
+                <h2 id="modalTitle"></h2>
+                <div class="article-meta" style="margin-top:1rem;">
+                    <span class="meta-item" style="color:rgba(255,255,255,0.6);"><i class="fas fa-clock" style="color:#ff6a00;"></i> <span id="modalReadTime"></span></span>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-cta">
+                <div class="modal-cta-inner">
+                    <p>Ready to find your perfect plot of land?</p>
+                    <button class="modal-cta-btn" onclick="window.location.href='properties.html'"><i class="fas fa-building"></i> Browse Properties</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About NICECHI</h3>
+                <p>Your trusted partner in real estate investment.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p>
+                    <a href="about.html">About Us</a><br>
+                    <a href="properties.html">Our Properties</a><br>
+                    <a href="blog.html">Investment Guide</a><br>
+                    <a href="faq.html">FAQ</a><br>
+                    <a href="terms.html">Terms & Conditions</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>
+                    <i class="fas fa-phone"></i> +234 800 000 0000<br>
+                    <i class="fas fa-envelope"></i> info@nicechi.com<br>
+                    <i class="fas fa-map-marker-alt"></i> 123 Real Estate Ave, Lagos
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p></div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== ARTICLE CONTENT =====
+        const articles = {
+            featured: {
+                cat: '⭐ Beginner\'s Guide',
+                title: 'The Complete Guide to Buying Land in Nigeria (2026 Edition)',
+                readTime: '10 min read',
+                body: `
+                    <p>Buying land in Nigeria can be one of the most rewarding financial decisions you ever make — but without the right knowledge, it can also expose you to significant risk. This guide walks you through every step of the process.</p>
+                    <h3>Step 1: Define Your Purpose</h3>
+                    <p>Before you start searching, decide what you're buying the land for. Is it for residential construction, agricultural use, commercial development, or purely as an investment to resell later? Your purpose determines the type of land you need and the location that makes the most sense.</p>
+                    <h3>Step 2: Research Locations</h3>
+                    <p>Focus on areas with planned infrastructure development — new roads, bridges, government estates, or industrial zones. Land near these projects tends to appreciate significantly within 3–7 years.</p>
+                    <div class="callout">💡 <strong>Pro tip:</strong> Check the state government's master plan or development documents. Areas earmarked for expansion are prime investment targets.</div>
+                    <h3>Step 3: Verify the Seller</h3>
+                    <p>On NICECHI, all sellers are manually vetted before they can list. However, you should still confirm: the seller's identity matches the name on the title document, and they have the legal right to sell (not just a middleman without power of attorney).</p>
+                    <h3>Step 4: Conduct a Land Search</h3>
+                    <p>Visit the State Land Registry with the title number and request an official search. This confirms whether the land has any encumbrances, disputes, or government acquisition orders against it. This step is non-negotiable.</p>
+                    <h3>Step 5: Engage a Property Lawyer</h3>
+                    <p>Have a qualified property lawyer review all documents before you sign or pay anything. They will prepare the Deed of Assignment, ensure Governor's Consent is obtained where required, and guide the entire process.</p>
+                    <h3>Step 6: Complete Payment Safely</h3>
+                    <p>Always use traceable bank transfers, never cash. Get a signed receipt and ensure the Deed of Assignment is stamped at the Land Registry after payment.</p>
+                    <ul>
+                        <li>Pay in tranches if negotiating installment plans</li>
+                        <li>Never release full payment before receiving signed documents</li>
+                        <li>Register the title in your name at the Registry as the final step</li>
+                    </ul>
+                `
+            },
+            cofo: {
+                cat: '📜 Legal',
+                title: 'C of O vs. Deed of Assignment: What\'s the Difference?',
+                readTime: '6 min read',
+                body: `
+                    <p>Two documents come up in almost every land transaction in Nigeria: the Certificate of Occupancy (C of O) and the Deed of Assignment. Many buyers confuse them — here's exactly what each one means.</p>
+                    <h3>Certificate of Occupancy (C of O)</h3>
+                    <p>A Certificate of Occupancy is issued by the State Government (Governor's office) and serves as the highest form of land ownership proof in Nigeria. It's governed by the Land Use Act of 1978.</p>
+                    <ul>
+                        <li>Shows the government has granted occupancy rights to the holder</li>
+                        <li>Has a tenure of 99 years (renewable)</li>
+                        <li>Accepted by all banks as collateral for loans</li>
+                        <li>The most secure title document available</li>
+                    </ul>
+                    <h3>Deed of Assignment</h3>
+                    <p>A Deed of Assignment is the legal document that transfers ownership from a seller to a buyer. Think of it like a receipt of transfer. It must be signed by both parties, witnessed, and stamped at the Land Registry to be legally valid.</p>
+                    <div class="callout">⚠️ <strong>Important:</strong> A Deed of Assignment alone is NOT enough. It must be accompanied by Governor's Consent to be fully enforceable under Nigerian law.</div>
+                    <h3>Which One Should You Demand?</h3>
+                    <p>Ideally, demand both. The C of O confirms the land's legal standing. The Deed of Assignment confirms the transfer to you. Once you receive both documents and obtain Governor's Consent, your ownership is fully protected.</p>
+                `
+            },
+            location: {
+                cat: '📍 Strategy',
+                title: 'How to Identify High-Growth Land Locations',
+                readTime: '7 min read',
+                body: `
+                    <p>The most successful land investors have one thing in common: they buy before an area becomes popular. Here's how to spot those areas.</p>
+                    <h3>1. Follow Infrastructure Projects</h3>
+                    <p>When government announces a new road, bridge, rail line, or airport expansion, land along those corridors typically appreciates 50–300% within 5 years. Monitor state government announcements and federal budgets.</p>
+                    <h3>2. Watch Institutional Movements</h3>
+                    <p>Universities, hospitals, industrial estates, and tech hubs drive massive demand for surrounding land. A new university creates accommodation demand; a hospital creates commercial demand nearby.</p>
+                    <h3>3. Analyse Migration Patterns</h3>
+                    <p>Where are people moving to? Areas at the edge of major cities where urban expansion is heading — not the expensive parts — are often the best value plays.</p>
+                    <div class="callout">📊 <strong>Example:</strong> Areas on the outskirts of Lagos and Abuja that were considered "too far" 10 years ago are now prime real estate. The same pattern is repeating in other Nigerian cities today.</div>
+                    <h3>4. Land Price as a Signal</h3>
+                    <p>If land in an area is still very cheap but nearby areas have already appreciated, that gap often closes within 3–5 years. Low price relative to neighbours is often a signal, not a warning.</p>
+                    <h3>5. Talk to Locals</h3>
+                    <p>Visit the area. Talk to residents, local business owners, and estate agents. On-the-ground intelligence is often more valuable than online research.</p>
+                `
+            },
+            scam: {
+                cat: '🛡️ Beginner',
+                title: '5 Common Land Scams in Nigeria and How to Avoid Them',
+                readTime: '5 min read',
+                body: `
+                    <p>Land fraud is unfortunately common in Nigeria. Knowing these five scams could save you your life savings.</p>
+                    <h3>1. Selling Government-Acquired Land</h3>
+                    <p>The seller presents legitimate-looking documents, but the land was already acquired by the government for a road or housing estate. Always conduct a land search at the Registry first.</p>
+                    <h3>2. Multiple Sales (Same Land, Multiple Buyers)</h3>
+                    <p>The same plot is sold to multiple people with different documents. The fraudster vanishes after collecting payment from all parties. This is why a land search is essential — it reveals if any previous transactions exist on the same land.</p>
+                    <h3>3. Family Land Without Full Consent</h3>
+                    <p>A single family member sells communal or inherited land without the consent of all rightful heirs. Later, other family members contest your ownership. Always request a Family Consent Letter signed by all heirs and verified by a lawyer.</p>
+                    <div class="callout">🚩 <strong>Red flag:</strong> If a seller is rushing you to pay quickly or offering a price that seems too good to be true, slow down. Legitimate sellers won't pressure you.</div>
+                    <h3>4. Fake Survey Plans</h3>
+                    <p>The survey plan shows the land in one location, but the actual plot is different — in a worse area, or doesn't exist at all. Verify the survey plan at the Office of the Surveyor General of the state.</p>
+                    <h3>5. Impersonation of Real Owners</h3>
+                    <p>Someone pretends to be the landowner (using fake ID or forged power of attorney). Always cross-check the seller's identity with the name on the title document and verify at the Land Registry.</p>
+                `
+            },
+            market2026: {
+                cat: '📈 Market Trends',
+                title: 'Nigeria Real Estate Market Outlook: 2026',
+                readTime: '8 min read',
+                body: `
+                    <p>After the economic volatility of 2023–2024, Nigeria's land market has entered a new phase in 2025–2026. Here's what the data and experts are saying.</p>
+                    <h3>Price Trends</h3>
+                    <p>Urban land prices in Lagos, Abuja, and Port Harcourt have continued their upward trajectory, with some corridors seeing 15–25% year-on-year appreciation. Secondary cities like Ibadan, Enugu, and Benin are seeing renewed investor interest as prices in the major cities push buyers outward.</p>
+                    <h3>Top Investment Corridors in 2026</h3>
+                    <ul>
+                        <li><strong>Lagos:</strong> Epe, Ibeju-Lekki (Free Trade Zone proximity), and Ikorodu</li>
+                        <li><strong>Abuja:</strong> Gwagwalada, Kuje, and Lugbe (airport corridor)</li>
+                        <li><strong>South-South:</strong> Warri, Asaba corridor, and Port Harcourt outskirts</li>
+                    </ul>
+                    <h3>Key Drivers</h3>
+                    <p>Infrastructure investment remains the primary driver — the Lekki Deep Sea Port, the planned Lagos–Calabar coastal highway, and continued investment in the Abuja Mass Transit System are all creating land value surges along their routes.</p>
+                    <div class="callout">📊 <strong>Insight:</strong> Naira stabilisation in late 2025 has increased confidence among diaspora investors, with dollar-denominated land acquisitions rising significantly compared to the prior two years.</div>
+                    <h3>Risk Factors</h3>
+                    <p>Inflation and construction costs remain elevated, reducing short-term development margins. Investors looking for land to hold and resell are better positioned than those planning to build immediately.</p>
+                `
+            },
+            roi: {
+                cat: '💰 Strategy',
+                title: 'How to Calculate ROI on Land Investment',
+                readTime: '6 min read',
+                body: `
+                    <p>Before buying any plot, you should be able to answer this question: what return will this investment generate, and over what time period?</p>
+                    <h3>The Simple ROI Formula</h3>
+                    <p>ROI = (Current Value − Purchase Price) ÷ Purchase Price × 100</p>
+                    <p>For example: if you bought land for ₦5 million and it is now worth ₦8 million, your ROI = (8M − 5M) ÷ 5M × 100 = 60%.</p>
+                    <h3>Annualised ROI</h3>
+                    <p>If that 60% gain happened over 3 years, your annualised return is approximately 20% per year — significantly better than most savings accounts or fixed deposits.</p>
+                    <div class="callout">📐 <strong>Formula:</strong> Annualised ROI = ((End Value ÷ Start Value) ^ (1 ÷ Years)) − 1 × 100</div>
+                    <h3>Don't Forget Hidden Costs</h3>
+                    <ul>
+                        <li>Legal fees (typically 5–10% of land value)</li>
+                        <li>Survey and documentation costs</li>
+                        <li>Land registration fees at the Registry</li>
+                        <li>Annual ground rent (where applicable)</li>
+                        <li>Opportunity cost of capital tied up</li>
+                    </ul>
+                    <h3>When is a Deal Worth It?</h3>
+                    <p>As a general rule, a land investment in Nigeria should target at minimum a doubling of value within 5–7 years to outperform inflation and opportunity cost. The best deals in high-growth corridors can achieve this in 2–3 years.</p>
+                `
+            },
+            lawyer: {
+                cat: '⚖️ Legal',
+                title: 'Do You Really Need a Lawyer to Buy Land in Nigeria?',
+                readTime: '5 min read',
+                body: `
+                    <p>The short answer: yes, absolutely. Here's why cutting this corner is one of the most expensive mistakes land buyers make.</p>
+                    <h3>What a Property Lawyer Actually Does</h3>
+                    <ul>
+                        <li>Conducts due diligence and verifies all title documents</li>
+                        <li>Prepares the Deed of Assignment</li>
+                        <li>Applies for Governor's Consent on your behalf</li>
+                        <li>Registers the property in your name at the Land Registry</li>
+                        <li>Advises you if there are any red flags in the transaction</li>
+                    </ul>
+                    <h3>What Happens Without a Lawyer</h3>
+                    <p>We've seen buyers lose millions because a Deed of Assignment wasn't properly executed, Governor's Consent was never obtained (making the transfer legally void), or the land had a government acquisition order no one checked for.</p>
+                    <div class="callout">⚠️ <strong>Real case:</strong> A buyer paid ₦12 million for a plot and built a fence. Three years later, the state government demolished it — the land was already acquired for a road project. A proper search would have revealed this for ₦5,000 at the Registry.</div>
+                    <h3>How Much Do Property Lawyers Charge?</h3>
+                    <p>Typically 5–10% of the transaction value, or a fixed fee for straightforward transactions. On a ₦5 million deal, that's ₦250,000–₦500,000 — a small price compared to the protection it buys. Always negotiate a fixed fee upfront.</p>
+                    <h3>Finding a Trustworthy Lawyer</h3>
+                    <p>Ask for referrals from friends who have successfully purchased land. Verify their NBA (Nigerian Bar Association) membership. Avoid lawyers introduced by the seller — you need your own independent counsel.</p>
+                `
+            }
+        };
+
+        function openArticle(id) {
+            const a = articles[id];
+            if (!a) return;
+            document.getElementById('modalCat').textContent = a.cat;
+            document.getElementById('modalTitle').textContent = a.title;
+            document.getElementById('modalReadTime').textContent = a.readTime;
+            document.getElementById('modalBody').innerHTML = a.body;
+            document.getElementById('articleModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArticle() {
+            document.getElementById('articleModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('articleModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('articleModal')) closeArticle();
+        });
+
+        // ===== FILTER =====
+        function filterArticles(cat, btn) {
+            document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const cards = document.querySelectorAll('.article-card, .featured-article');
+            cards.forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+            });
+        }
+
+        // ===== NEWSLETTER =====
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value.trim();
+            if (!email || !email.includes('@')) { showToast('Please enter a valid email address'); return; }
+            showToast('🎉 You\'re subscribed! Watch your inbox.');
+            document.getElementById('newsletterEmail').value = '';
+        }
+
+        // ===== AUTH =====
+        function safeJSONParse(item, def) {
+            try { const v = localStorage.getItem(item); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+        }
+        let currentUser = safeJSONParse('currentUser', null);
+
+        function updateProfileDropdown() {
+            if (!currentUser) {
+                document.querySelector('.user-menu').style.display = 'none';
+                document.getElementById('desktopLoginLink').style.display = 'flex';
+                document.getElementById('mobileLoginLink').style.display = 'flex';
+                return;
+            }
+            document.querySelector('.user-menu').style.display = 'flex';
+            document.getElementById('desktopLoginLink').style.display = 'none';
+            document.getElementById('mobileLoginLink').style.display = 'none';
+            const desktopNav = document.querySelector('.desktop-nav');
+            if (!document.getElementById('desktopDashboardLink')) {
+                const dl = document.createElement('a');
+                dl.id = 'desktopDashboardLink';
+                dl.href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+                dl.textContent = 'Dashboard';
+                const contactLink = desktopNav.children[3];
+                contactLink.parentNode.insertBefore(dl, contactLink.nextSibling);
+            }
+            const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatar;
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = currentUser.role === 'seller' ? '🏢 Seller' : '🏠 Buyer';
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userAvatar').src = avatar;
+            document.getElementById('userName').textContent = currentUser.fullName;
+        }
+
+        function toggleProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dd.contains(e.target)) { dd.classList.remove('show'); btn.classList.remove('active'); }
+        });
+
+        function updateNotificationBadge() {
+            if (!currentUser) return;
+            const notifs = safeJSONParse('notifications', []);
+            const unread = notifs.filter(n => n.userEmail === currentUser.email && !n.read).length;
+            document.getElementById('notifBadge').textContent = unread;
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => { localStorage.removeItem('currentUser'); window.location.reload(); }, 1500);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileNav').classList.toggle('active');
+            const icon = document.getElementById('mobileMenuBtn').querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        updateProfileDropdown();
+        updateNotificationBadge();
+    </script>
+</body>
+</html>

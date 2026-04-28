@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Messages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* All styles remain exactly as in the original – no changes needed */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 10px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .plus-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .plus-btn:hover {
+            background: #ff5500;
+            transform: scale(1.05);
+        }
+        .back-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: #ff5500;
+            transform: translateX(-5px);
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .tab.active {
+            background: #ff6a00;
+            color: white;
+        }
+        .conversations-list {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .conversation-item {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .conversation-item:hover {
+            background: #fff5e6;
+            transform: translateX(5px);
+        }
+        .conversation-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 2px solid #ff6a00;
+            object-fit: cover;
+        }
+        .conversation-info {
+            flex: 1;
+        }
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .conversation-name {
+            font-weight: bold;
+            color: #0f2b46;
+        }
+        .conversation-time {
+            color: #999;
+            font-size: 0.8rem;
+        }
+        .conversation-preview {
+            color: #666;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .unread-badge {
+            background: #ff6a00;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            height: 70vh;
+        }
+        .chat-header {
+            padding: 15px;
+            background: #f8fafc;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-back {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+            object-fit: cover;
+        }
+        .chat-info {
+            flex: 1;
+        }
+        .chat-name {
+            font-weight: bold;
+            color: #0f2b46;
+            font-size: 1.1rem;
+        }
+        .chat-property {
+            font-size: 0.8rem;
+            color: #ff6a00;
+        }
+        .messages-area {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            display: flex;
+            max-width: 80%;
+        }
+        .message.sent {
+            align-self: flex-end;
+            justify-content: flex-end;
+        }
+        .message.received {
+            align-self: flex-start;
+        }
+        .message-bubble {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        .message.sent .message-bubble {
+            background: #ff6a00;
+            color: white;
+        }
+        .message-time {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+        .chat-input:focus {
+            border-color: #ff6a00;
+        }
+        .send-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            width: 50px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            background: white;
+            border-radius: 15px;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            color: #ff6a00;
+            opacity: 0.5;
+            margin-bottom: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .modal-header h3 {
+            color: #0f2b46;
+        }
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .user-list-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .user-list-item:hover {
+            background: #fff5e6;
+        }
+        .user-list-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+            object-fit: cover;
+        }
+        .user-list-info {
+            flex: 1;
+        }
+        .user-list-name {
+            font-weight: bold;
+            color: #0f2b46;
+        }
+        .user-list-role {
+            font-size: 0.8rem;
+            color: #ff6a00;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+        }
+        .toast.show {
+            display: block;
+            animation: slideUp 0.3s;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">NICECHI</div>
+        <div class="header-actions">
+            <button class="plus-btn" id="newChatBtn"><i class="fas fa-plus"></i></button>
+            <a href="javascript:history.back()" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" id="messagesTab">Messages</button>
+        <button class="tab" id="inquiriesTab">Inquiries</button>
+    </div>
+
+    <div id="conversationsList" class="conversations-list"></div>
+    <div id="chatContainer" class="chat-container"></div>
+
+    <!-- New conversation modal (for buyers to start chat with sellers) -->
+    <div class="modal" id="newChatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start a new conversation</h3>
+                <span class="close-modal" onclick="closeNewChatModal()">&times;</span>
+            </div>
+            <div id="userList"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+
+    <script src ="js/config.js"></script>
+    <script>
+    // ========== API CONFIGURATION ==========
+
+    // ========== GLOBAL VARIABLES ==========
+    let currentUser = null;
+    let allConversations = [];
+    let activeConversation = null;
+    let currentTab = 'messages';
+    let refreshInterval = null;
+
+    // ========== HELPER FUNCTIONS ==========
+    function getToken() {
+        return localStorage.getItem('token');
+    }
+
+    function getHeaders() {
+        const token = getToken();
+        return {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Bearer ${token}` })
+        };
+    }
+
+    function showToast(msg, type = 'info') {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ========== AUTH CHECK ==========
+    async function fetchCurrentUser() {
+        const token = getToken();
+        if (!token) {
+            window.location.href = 'index.html';
+            return null;
+        }
+        try {
+            const res = await fetch(`${API_URL}/auth/me`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.ok) {
+                const user = await res.json();
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                return user;
+            } else {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+                return null;
+            }
+        } catch (err) {
+            console.error(err);
+            window.location.href = 'index.html';
+            return null;
+        }
+    }
+
+    // ========== FETCH ALL CONVERSATIONS ==========
+    async function fetchConversations() {
+        const token = getToken();
+        if (!token) return [];
+        try {
+            const res = await fetch(`${API_URL}/messages`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.ok) {
+                return await res.json();
+            } else {
+                showToast('Failed to load conversations', 'error');
+                return [];
+            }
+        } catch (err) {
+            console.error(err);
+            return [];
+        }
+    }
+
+    // ========== FETCH A SINGLE CONVERSATION (with messages) ==========
+    async function fetchConversation(convId) {
+        const token = getToken();
+        try {
+            const res = await fetch(`${API_URL}/messages/${convId}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.ok) {
+                return await res.json();
+            } else {
+                return null;
+            }
+        } catch (err) {
+            console.error(err);
+            return null;
+        }
+    }
+
+    // ========== SEND MESSAGE ==========
+    async function sendMessageAPI(convId, text, recipientId, propertyId, propertyTitle) {
+        const token = getToken();
+        const body = { conversationId: convId, text, recipientId, propertyId, propertyTitle };
+        try {
+            const res = await fetch(`${API_URL}/messages`, {
+                method: 'POST',
+                headers: getHeaders(),
+                body: JSON.stringify(body)
+            });
+            if (res.ok) {
+                return await res.json();
+            } else {
+                const err = await res.json();
+                showToast(err.msg || 'Failed to send message', 'error');
+                return null;
+            }
+        } catch (err) {
+            console.error(err);
+            showToast('Server error', 'error');
+            return null;
+        }
+    }
+
+    // ========== FETCH ALL SELLERS (new endpoint) ==========
+    async function fetchSellers() {
+        const token = getToken();
+        try {
+            const res = await fetch(`${API_URL}/users/sellers`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.ok) {
+                return await res.json();
+            } else {
+                showToast('Failed to load sellers', 'error');
+                return [];
+            }
+        } catch (err) {
+            console.error(err);
+            return [];
+        }
+    }
+
+    // ========== GET SELLER ID BY EMAIL ==========
+    async function getSellerIdByEmail(email) {
+        const sellers = await fetchSellers();
+        const seller = sellers.find(s => s.email === email);
+        return seller ? seller._id : null;
+    }
+
+    // ========== DISPLAY CONVERSATIONS ==========
+    function displayConversations(conversations) {
+        const container = document.getElementById('conversationsList');
+        let filtered = conversations;
+
+        if (currentTab === 'inquiries') {
+            // Inquiries: only conversations where current user is the seller of the property
+            filtered = conversations.filter(conv => {
+                return conv.participants.some(p => p._id === currentUser._id) && 
+                       conv.propertyId && conv.propertyId.seller && conv.propertyId.seller.email === currentUser.email;
+            });
+        }
+
+        if (filtered.length === 0) {
+            const msg = currentTab === 'messages'
+                ? 'No messages yet. Click the + button to start a conversation with a seller.'
+                : 'No inquiries yet. When buyers contact you about your properties, they will appear here.';
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-comments"></i>
+                    <h3>${msg}</h3>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        for (let conv of filtered) {
+            const otherParticipant = conv.participants.find(p => p._id !== currentUser._id);
+            const name = otherParticipant ? (otherParticipant.fullName || otherParticipant.firstName || otherParticipant.email) : 'Unknown';
+            const avatar = otherParticipant?.avatar || `https://ui-avatars.com/api/?name=${name}`;
+            const propertyTitle = conv.propertyTitle || (conv.propertyId ? conv.propertyId.title : 'General Chat');
+            const unread = conv.unreadCount?.[currentUser._id] || 0;
+            const lastMsg = conv.messages && conv.messages.length ? conv.messages[conv.messages.length - 1] : null;
+            const lastMessageText = lastMsg ? lastMsg.text : 'No messages yet';
+            const lastMessageTime = lastMsg ? new Date(lastMsg.timestamp).toISOString() : conv.updatedAt;
+
+            html += `
+                <div class="conversation-item" onclick="openChat('${conv._id}')">
+                    <img src="${avatar}" class="conversation-avatar">
+                    <div class="conversation-info">
+                        <div class="conversation-header">
+                            <span class="conversation-name">${escapeHtml(name)}</span>
+                            <span class="conversation-time">${formatTime(lastMessageTime)}</span>
+                        </div>
+                        <div class="conversation-preview">
+                            ${escapeHtml(lastMessageText)}
+                            ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
+                        </div>
+                        <small style="color:#ff6a00;">Property: ${escapeHtml(propertyTitle)}</small>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    function formatTime(timestamp) {
+        const date = new Date(timestamp);
+        const now = new Date();
+        if (date.toDateString() === now.toDateString()) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } else {
+            return date.toLocaleDateString();
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // ========== OPEN CHAT ==========
+    async function openChat(convId) {
+        const conv = await fetchConversation(convId);
+        if (!conv) {
+            showToast('Could not load conversation', 'error');
+            return;
+        }
+        activeConversation = conv;
+
+        const otherParticipant = conv.participants.find(p => p._id !== currentUser._id);
+        const name = otherParticipant ? (otherParticipant.fullName || otherParticipant.firstName) : 'User';
+        const avatar = otherParticipant?.avatar || `https://ui-avatars.com/api/?name=${name}`;
+        const propertyTitle = conv.propertyTitle || (conv.propertyId ? conv.propertyId.title : 'General Chat');
+
+        document.getElementById('conversationsList').style.display = 'none';
+        const chatContainer = document.getElementById('chatContainer');
+        chatContainer.style.display = 'flex';
+
+        let messagesHtml = '';
+        if (conv.messages && conv.messages.length) {
+            conv.messages.forEach(msg => {
+                const isSent = msg.from === currentUser._id;
+                messagesHtml += `
+                    <div class="message ${isSent ? 'sent' : 'received'}">
+                        <div class="message-bubble">
+                            ${escapeHtml(msg.text)}
+                            <div class="message-time">${formatTime(msg.timestamp)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        chatContainer.innerHTML = `
+            <div class="chat-header">
+                <div class="chat-back" onclick="closeChat()">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <img src="${avatar}" class="chat-avatar">
+                <div class="chat-info">
+                    <div class="chat-name">${escapeHtml(name)}</div>
+                    <div class="chat-property">${escapeHtml(propertyTitle)}</div>
+                </div>
+            </div>
+            <div class="messages-area" id="messagesArea">
+                ${messagesHtml}
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        `;
+
+        setTimeout(() => {
+            const area = document.getElementById('messagesArea');
+            area.scrollTop = area.scrollHeight;
+        }, 100);
+    }
+
+    function closeChat() {
+        document.getElementById('chatContainer').style.display = 'none';
+        document.getElementById('conversationsList').style.display = 'block';
+        activeConversation = null;
+        loadAllConversations();
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text || !activeConversation) return;
+
+        const otherParticipant = activeConversation.participants.find(p => p._id !== currentUser._id);
+        const recipientId = otherParticipant._id;
+        const propertyId = activeConversation.propertyId ? activeConversation.propertyId._id : null;
+        const propertyTitle = activeConversation.propertyTitle || 'General Chat';
+
+        const updatedConv = await sendMessageAPI(activeConversation._id, text, recipientId, propertyId, propertyTitle);
+        if (updatedConv) {
+            activeConversation = updatedConv;
+            const area = document.getElementById('messagesArea');
+            area.innerHTML += `
+                <div class="message sent">
+                    <div class="message-bubble">
+                        ${escapeHtml(text)}
+                        <div class="message-time">${formatTime(new Date().toISOString())}</div>
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            area.scrollTop = area.scrollHeight;
+            loadAllConversations();
+        }
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    // ========== NEW CONVERSATION (buyers only) ==========
+    async function openNewChatModal() {
+        if (currentUser.role !== 'buyer') {
+            showToast('Only buyers can start new conversations', 'error');
+            return;
+        }
+        const sellers = await fetchSellers();
+        const userListDiv = document.getElementById('userList');
+        if (sellers.length === 0) {
+            userListDiv.innerHTML = '<div class="empty-state">No sellers found</div>';
+        } else {
+            let html = '';
+            sellers.forEach(seller => {
+                const name = seller.fullName || seller.firstName;
+                const avatar = seller.avatar || `https://ui-avatars.com/api/?name=${name}`;
+                html += `
+                    <div class="user-list-item" onclick="startNewConversationWith('${seller._id}')">
+                        <img src="${avatar}" class="user-list-avatar">
+                        <div class="user-list-info">
+                            <div class="user-list-name">${escapeHtml(name)}</div>
+                            <div class="user-list-role">Seller</div>
+                        </div>
+                    </div>
+                `;
+            });
+            userListDiv.innerHTML = html;
+        }
+        document.getElementById('newChatModal').classList.add('show');
+    }
+
+    function closeNewChatModal() {
+        document.getElementById('newChatModal').classList.remove('show');
+    }
+
+    async function startNewConversationWith(sellerId) {
+        closeNewChatModal();
+        const result = await sendMessageAPI(null, 'Hello!', sellerId, null, 'General Chat');
+        if (result) {
+            await loadAllConversations();
+            openChat(result._id);
+        }
+    }
+
+    // ========== START CONVERSATION FROM PROPERTIES PAGE ==========
+    window.startConversation = async function(sellerEmail, propertyId, propertyTitle) {
+        const sellerId = await getSellerIdByEmail(sellerEmail);
+        if (!sellerId) {
+            showToast('Seller not found', 'error');
+            return;
+        }
+        const result = await sendMessageAPI(null, `I'm interested in ${propertyTitle}`, sellerId, propertyId, propertyTitle);
+        if (result) {
+            await loadAllConversations();
+            openChat(result._id);
+        }
+    };
+
+    // ========== LOAD AND REFRESH ==========
+    async function loadAllConversations() {
+        const conversations = await fetchConversations();
+        allConversations = conversations;
+        displayConversations(allConversations);
+    }
+
+    async function refreshData() {
+        await loadAllConversations();
+        if (activeConversation) {
+            const updated = await fetchConversation(activeConversation._id);
+            if (updated) {
+                activeConversation = updated;
+                const area = document.getElementById('messagesArea');
+                if (area) {
+                    let messagesHtml = '';
+                    updated.messages.forEach(msg => {
+                        const isSent = msg.from === currentUser._id;
+                        messagesHtml += `
+                            <div class="message ${isSent ? 'sent' : 'received'}">
+                                <div class="message-bubble">
+                                    ${escapeHtml(msg.text)}
+                                    <div class="message-time">${formatTime(msg.timestamp)}</div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    area.innerHTML = messagesHtml;
+                    area.scrollTop = area.scrollHeight;
+                }
+            }
+        }
+    }
+
+    // ========== TAB SWITCHING ==========
+    function switchTab(tab) {
+        currentTab = tab;
+        const messagesTab = document.getElementById('messagesTab');
+        const inquiriesTab = document.getElementById('inquiriesTab');
+        if (tab === 'messages') {
+            messagesTab.classList.add('active');
+            inquiriesTab.classList.remove('active');
+        } else {
+            messagesTab.classList.remove('active');
+            inquiriesTab.classList.add('active');
+        }
+        closeChat();
+        displayConversations(allConversations);
+    }
+
+
+
+    
+// Socket.io connection with error handling
+let socket = null;
+try {
+  socket = io('SOCKET_URL', {
+    transports: ['websocket', 'polling'],
+    reconnectionAttempts: 3,
+    timeout: 10000
+  });
+  
+  socket.on('connect', () => {
+    console.log('✅ Socket connected');
+  });
+  
+  socket.on('connect_error', (err) => {
+    console.log('⚠️ Socket connection error:', err.message);
+    console.log('Messages will still work via polling');
+  });
+  
+  socket.on('new_message', (data) => {
+    console.log('New message received:', data);
+    // Refresh conversations
+    loadAllConversations();
+    // If chat is open, refresh messages
+    if (activeConversation && data.conversationId === activeConversation._id) {
+      refreshData();
+    }
+  });
+} catch(e) {
+  console.log('Socket not available, using polling only');
+}
+
+
+// Listen for property sold events (for buyers)
+socket.on('property_sold', (data) => {
+  console.log('Property sold:', data);
+  showToast(`Property "${data.title}" has been sold!`, 'info');
+  // Optionally refresh wishlist or property list
+});
+
+
+async function loadConversations() {
+  await loadAllConversations();
+}
+
+
+
+    // ========== INITIALIZE ==========
+    async function init() {
+        currentUser = await fetchCurrentUser();
+        if (!currentUser) return;
+        await loadAllConversations();
+
+        document.getElementById('messagesTab').addEventListener('click', () => switchTab('messages'));
+        document.getElementById('inquiriesTab').addEventListener('click', () => switchTab('inquiries'));
+        document.getElementById('newChatBtn').addEventListener('click', openNewChatModal);
+        window.closeNewChatModal = closeNewChatModal;
+
+        if (refreshInterval) clearInterval(refreshInterval);
+        refreshInterval = setInterval(refreshData, 5000);
+
+        const tempStart = localStorage.getItem('temp_start_conversation');
+        if (tempStart) {
+            localStorage.removeItem('temp_start_conversation');
+            const { sellerEmail, propertyId, propertyTitle } = JSON.parse(tempStart);
+            setTimeout(() => {
+                if (window.startConversation) {
+                    window.startConversation(sellerEmail, propertyId, propertyTitle);
+                }
+            }, 500);
+        }
+    }
+    init();
+</script>
+</body>
+</html>

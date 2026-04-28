@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+        }
+        .user-menu-container { position: relative; }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .user-profile:hover { background: rgba(255, 106, 0, 0.2); transform: scale(1.05); }
+        .user-profile img {
+            width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+            border: 2px solid #ff6a00;
+        }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 106, 0, 0.2);
+            overflow-y: auto;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        .profile-header img {
+            width: 80px; height: 80px; border-radius: 50%; border: 3px solid #ff6a00;
+            cursor: pointer;
+        }
+        .change-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ff6a00;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i {
+            width: 30px; height: 30px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+        }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-btn.upload { background: #ff6a00; color: white; }
+        .modal-btn.cancel { background: #f0f0f0; color: #333; }
+
+        .report-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10001;
+            align-items: center;
+            justify-content: center;
+        }
+        .report-modal.show { display: flex; }
+        .report-modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        .report-modal-content h3 { color: #0f2b46; margin-bottom: 1rem; }
+        .report-modal-content textarea, .report-modal-content select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+        .mobile-nav a.active { background: #ff6a00; }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+        .dashboard-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .dashboard-btn:hover { background: #ff5500; transform: translateX(-3px); }
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .nav-tab {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #64748b;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 40px;
+        }
+        .nav-tab:hover { color: #ff6a00; }
+        .nav-tab.active { background: #ff6a00; color: white; }
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+        }
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 40px;
+            font-size: 1rem;
+        }
+        .search-box input:focus { border-color: #ff6a00; outline: none; }
+        .search-box button {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .search-box button:hover { background: #ff5500; transform: translateY(-2px); }
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-row select {
+            padding: 0.6rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 40px;
+            background: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .property-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            border-color: #ff6a00;
+        }
+        .property-images {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        .main-slide {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .property-card:hover .main-slide { transform: scale(1.05); }
+        .slide-nav {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 5;
+        }
+        .slide-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .slide-dot.active { background: #ff6a00; width: 20px; border-radius: 4px; }
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #ff6a00;
+            color: white;
+            z-index: 2;
+        }
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: white;
+            color: #ff4444;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .wishlist-btn.active { background: #ff4444; color: white; }
+        .report-icon {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: 0.3s;
+        }
+        .report-icon:hover { background: #f44336; }
+        .seller-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 2;
+        }
+        .seller-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+        .seller-action-btn.edit { background: #2196F3; color: white; }
+        .seller-action-btn.delete { background: #f44336; color: white; }
+        .property-info { padding: 1.2rem; }
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .property-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0f2b46;
+            flex: 1;
+            word-break: break-word;
+        }
+        .property-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff6a00;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 0.6rem;
+        }
+        .property-location i { color: #ff6a00; }
+        .property-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .feature-tag {
+            background: #fff5e6;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #ff6a00;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        .property-description {
+            color: #475569;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .seller-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 16px;
+            margin-bottom: 0.8rem;
+        }
+        .seller-details {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .seller-avatar-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+            object-fit: cover;
+        }
+        .seller-name {
+            font-weight: 600;
+            color: #0f2b46;
+            font-size: 0.85rem;
+        }
+        .seller-phone { font-size: 0.7rem; color: #64748b; }
+        .contact-buttons { display: flex; gap: 0.5rem; }
+        .contact-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .contact-icon.call { background: #52c41a; color: white; }
+        .contact-icon.message { background: #2196F3; color: white; }
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.6rem;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        /* Slide animation */
+.slide-out-left {
+    animation: slideLeft 0.3s ease forwards;
+}
+.slide-out-right {
+    animation: slideRight 0.3s ease forwards;
+}
+.slide-in-left {
+    animation: slideInLeft 0.3s ease forwards;
+}
+.slide-in-right {
+    animation: slideInRight 0.3s ease forwards;
+}
+@keyframes slideLeft {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes slideRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+        .view-count i { margin-right: 0.2rem; }
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            animation: fadeSlideUp 0.5s;
+        }
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .form-header h2 { color: #0f2b46; font-size: 1.3rem; }
+        .close-form {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-form:hover { background: #ff6a00; color: white; }
+        .form-group { margin-bottom: 1.2rem; }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        label i { color: #ff6a00; margin-right: 0.3rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #ff6a00; outline: none; }
+        .file-upload-btn {
+            background: #fff5e6;
+            border: 2px dashed #ff6a00;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .file-upload-btn i { font-size: 2rem; color: #ff6a00; margin-bottom: 0.5rem; }
+        .preview-collage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin-top: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .collage-item { position: relative; aspect-ratio: 1; }
+        .collage-item img { width: 100%; height: 100%; object-fit: cover; }
+        .remove-img {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #f44336;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            border: 2px solid white;
+        }
+        .video-container { margin-top: 1rem; position: relative; }
+        .video-preview { width: 100%; border-radius: 16px; }
+        .remove-video-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6a00, #ff5500);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255,106,0,0.2); }
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: 30px;
+        }
+        .empty-state i { font-size: 4rem; color: #cbd5e1; margin-bottom: 1rem; }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b46;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6a00;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+        }
+        @media (max-width: 1024px) {
+            .properties-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .container { padding: 0 1rem; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .nav-tabs { justify-content: center; }
+            .profile-dropdown { width: 280px; right: -20px; }
+            .property-header { flex-direction: column; align-items: flex-start; }
+            .property-price { white-space: normal; }
+        }
+        @media (max-width: 480px) {
+            .property-title { font-size: 1rem; }
+            .property-price { font-size: 1.2rem; }
+            .search-box { flex-direction: column; }
+            .search-box button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties.html" class="active">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" id="desktopDashboardLink">Dashboard</a>
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar" onclick="openImageModal()">
+                            <div class="change-photo-btn" onclick="openImageModal()"><i class="fas fa-camera"></i></div>
+                        </div>
+                        <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                        <div class="info-item"><i class="fas fa-chart-line"></i><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="userLoginCount">0</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html" class="active"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#" id="mobileDashboardLink"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="javascript:history.back()" class="dashboard-btn"><i class="fas fa-arrow-left"></i> Back</a>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showView('properties')"><i class="fas fa-building"></i> Browse Properties</button>
+            <button class="nav-tab" id="addPropertyTab" onclick="showView('add')" style="display:none;"><i class="fas fa-plus-circle"></i> List New Property</button>
+        </div>
+
+        <!-- Add Property Form -->
+        <div id="formSection" style="display: none;">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2><i class="fas fa-plus-circle"></i> List New Property</h2>
+                    <div class="close-form" onclick="showView('properties')"><i class="fas fa-times"></i></div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Title *</label>
+                    <input type="text" id="title" placeholder="e.g., Beachfront Land">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location *</label>
+                    <select id="location">
+                        <option value="">Select Location</option>
+                        <option value="Lekki">Lekki</option>
+                        <option value="Ajah">Ajah</option>
+                        <option value="Epe">Epe</option>
+                        <option value="Ikeja">Ikeja</option>
+                        <option value="Victoria Island">Victoria Island</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill"></i> Price (₦) *</label>
+                    <input type="number" id="price" placeholder="3500000">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-vector-square"></i> Land Size (sqm)</label>
+                    <input type="number" id="landSize" placeholder="e.g., 500">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Property Type</label>
+                    <select id="propertyType">
+                        <option value="Residential">Residential</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Agricultural">Agricultural</option>
+                        <option value="Industrial">Industrial</option>
+                        <option value="Mixed Use">Mixed Use</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> Documents Available</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                        <label><input type="checkbox" value="C of O"> C of O</label>
+                        <label><input type="checkbox" value="Survey"> Survey</label>
+                        <label><input type="checkbox" value="Governor's Consent"> Governor's Consent</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="description" rows="3" placeholder="Describe your property..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-images"></i> Images *</label>
+                    <div class="file-upload-btn" id="imageUploadBtn">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Tap to select images</span>
+                        <small>You can select multiple images (Max 5)</small>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                    <div class="preview-collage" id="imagePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-video"></i> Video (Optional)</label>
+                    <div class="file-upload-btn" id="videoUploadBtn">
+                        <i class="fas fa-video"></i>
+                        <span>Tap to select video</span>
+                        <small>MP4, MOV (Max 50MB)</small>
+                    </div>
+                    <input type="file" id="videoInput" accept="video/*" style="display: none;">
+                    <div class="video-container" id="videoContainer" style="display: none;">
+                        <video id="videoPreview" class="video-preview" controls></video>
+                        <button class="remove-video-btn" onclick="removeVideo()">Remove Video</button>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="saveProperty()"><i class="fas fa-cloud-upload-alt"></i> List Property</button>
+            </div>
+        </div>
+
+        <!-- Search & Filter Section -->
+        <div id="propertiesSection">
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search by title, location, or description...">
+                    <button onclick="filterProperties()"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="filter-row">
+                    <select id="filterLocation" onchange="filterProperties()">
+                        <option value="">All Locations</option>
+                        <option value="Lekki">Lekki</option>
+                        <option value="Ajah">Ajah</option>
+                        <option value="Epe">Epe</option>
+                        <option value="Ikeja">Ikeja</option>
+                        <option value="Victoria Island">Victoria Island</option>
+                    </select>
+                    <select id="sortBy" onchange="filterProperties()">
+                        <option value="newest">Newest First</option>
+                        <option value="priceLow">Price: Low to High</option>
+                        <option value="priceHigh">Price: High to Low</option>
+                        <option value="mostViewed">Most Viewed</option>
+                    </select>
+                </div>
+            </div>
+            <div id="propertiesList" class="properties-grid">
+                <div class="loading-spinner"><i class="fas fa-spinner fa-spin fa-2x"></i> Loading properties...</div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Report Modal -->
+    <div class="report-modal" id="reportModal">
+        <div class="report-modal-content">
+            <h3><i class="fas fa-flag"></i> Report Property</h3>
+            <select id="reportReason">
+                <option value="Spam">Spam or misleading content</option>
+                <option value="Fake">Fake or fraudulent listing</option>
+                <option value="Inappropriate">Inappropriate content</option>
+                <option value="Duplicate">Duplicate listing</option>
+                <option value="Other">Other</option>
+            </select>
+            <textarea id="reportDetails" rows="3" placeholder="Additional details (optional)"></textarea>
+            <div style="display: flex; gap: 1rem;">
+                <button class="modal-btn upload" onclick="submitReport()" style="background:#ff6a00;">Submit Report</button>
+                <button class="modal-btn cancel" onclick="closeReportModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <h3>📸 Upload Profile Picture</h3>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div class="modal-buttons">
+                <button class="modal-btn upload" onclick="uploadProfileImage()">Upload</button>
+                <button class="modal-btn cancel" onclick="closeImageModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src ="js/config.js"></script>
+    <script>
+          // ========== API CONFIGURATION ==========
+
+        // ========== GLOBAL VARIABLES ==========
+        let currentUser = null;
+        let allProperties = [];
+        let wishlistIds = [];
+        let uploadedImages = [];
+        let uploadedVideo = null;
+        let currentPage = 1;
+        let itemsPerPage = 6;
+        let filteredProperties = [];
+        let currentImageIndexes = {};
+
+        // ========== HELPER FUNCTIONS ==========
+        function getToken() { return localStorage.getItem('token'); }
+        function getHeaders() {
+            const token = getToken();
+            return { 'Content-Type': 'application/json', ...(token && { 'Authorization': `Bearer ${token}` }) };
+        }
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = type === 'error' ? '#f44336' : (type === 'success' ? '#4CAF50' : '#ff6a00');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ========== USER / AUTH ==========
+        async function fetchCurrentUser() {
+            const token = getToken();
+            if (!token) return null;
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const user = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return user;
+                } else {
+                    localStorage.removeItem('token'); localStorage.removeItem('currentUser');
+                    return null;
+                }
+            } catch (err) { console.error(err); return null; }
+        }
+
+        function updateProfileDropdown() {
+            if (!currentUser) {
+                document.querySelector('.user-menu').style.display = 'none';
+                document.getElementById('desktopDashboardLink').style.display = 'none';
+                document.getElementById('mobileDashboardLink').style.display = 'none';
+                return;
+            }
+            document.querySelector('.user-menu').style.display = 'flex';
+            document.getElementById('desktopDashboardLink').style.display = 'flex';
+            document.getElementById('mobileDashboardLink').style.display = 'flex';
+            document.getElementById('desktopDashboardLink').href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+            document.getElementById('mobileDashboardLink').href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = currentUser.role === 'seller' ? '🏢 Seller' : '🏠 Buyer';
+            const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatar;
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userLoginCount').textContent = currentUser.loginCount || 1;
+            document.getElementById('userAvatar').src = avatar;
+            document.getElementById('userName').textContent = currentUser.fullName;
+
+            const addTab = document.getElementById('addPropertyTab');
+            if (addTab) addTab.style.display = currentUser.role === 'seller' ? 'inline-flex' : 'none';
+        }
+
+        function toggleProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+                btn.classList.remove('active');
+            }
+        });
+
+        function openImageModal() { document.getElementById('imageModal').classList.add('show'); }
+        function closeImageModal() { document.getElementById('imageModal').classList.remove('show'); }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => localStorage.setItem('tempAvatar', e.target.result);
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        async function uploadProfileImage() {
+            if (!currentUser) return;
+            const temp = localStorage.getItem('tempAvatar');
+            if (!temp) { showToast('Select an image first'); return; }
+            currentUser.avatar = temp;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            document.getElementById('userAvatar').src = temp;
+            document.getElementById('dropdownAvatar').src = temp;
+            localStorage.removeItem('tempAvatar');
+            closeImageModal();
+            showToast('Profile picture updated! 📸');
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.reload();
+            }, 1500);
+        }
+
+        // ========== REPORT SYSTEM ==========
+        let reportPropertyId = null;
+        function openReportModal(propertyId, event) {
+            event.stopPropagation();
+            reportPropertyId = propertyId;
+            document.getElementById('reportModal').classList.add('show');
+        }
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('show');
+            reportPropertyId = null;
+        }
+        async function submitReport() {
+            if (!currentUser) { showToast('Please login to report', 'error'); closeReportModal(); return; }
+            const reason = document.getElementById('reportReason').value;
+            const details = document.getElementById('reportDetails').value;
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/reports`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ propertyId: reportPropertyId, reason, details })
+                });
+                if (res.ok) {
+                    showToast('Report submitted. Thank you!', 'success');
+                    closeReportModal();
+                } else { showToast('Failed to submit report', 'error'); }
+            } catch (err) { console.error(err); showToast('Server error', 'error'); }
+        }
+
+
+
+ 
+// Start auto‑slide for a single property card
+let autoSlideIntervals = {};
+
+// Start auto‑slide for a single property card with random direction
+function startAutoSlide(propertyId, totalImages) {
+    if (autoSlideIntervals[propertyId]) clearInterval(autoSlideIntervals[propertyId]);
+    if (totalImages <= 1) return;
+    autoSlideIntervals[propertyId] = setInterval(() => {
+        const card = document.querySelector(`.property-card[data-id="${propertyId}"]`);
+        if (!card) return;
+
+        const currentIndex = currentImageIndexes[propertyId] || 0;
+        const images = JSON.parse(card.getAttribute('data-images'));
+        const total = images.length;
+        let nextIndex = (currentIndex + 1) % total;
+        // Random direction: 0 = left, 1 = right
+        const direction = Math.random() < 0.5 ? 'left' : 'right';
+        
+        const mainImg = card.querySelector('.main-slide');
+        const dots = card.querySelectorAll('.slide-dot');
+        
+        // Apply slide-out animation
+        mainImg.classList.add(direction === 'left' ? 'slide-out-left' : 'slide-out-right');
+        
+        // After animation ends, change image and slide in
+        const onTransitionEnd = () => {
+            mainImg.classList.remove('slide-out-left', 'slide-out-right');
+            // Update image source
+            mainImg.src = images[nextIndex];
+            // Apply slide-in animation
+            mainImg.classList.add(direction === 'left' ? 'slide-in-left' : 'slide-in-right');
+            mainImg.addEventListener('animationend', () => {
+                mainImg.classList.remove('slide-in-left', 'slide-in-right');
+            }, { once: true });
+            
+            // Update dots
+            if (dots.length) {
+                dots.forEach((dot, idx) => {
+                    if (idx === nextIndex) dot.classList.add('active');
+                    else dot.classList.remove('active');
+                });
+            }
+            currentImageIndexes[propertyId] = nextIndex;
+            mainImg.removeEventListener('animationend', onTransitionEnd);
+        };
+        mainImg.addEventListener('animationend', onTransitionEnd, { once: true });
+    }, 3000); // 3 seconds interval
+}
+
+// Stop auto‑slide for a property
+function stopAutoSlide(propertyId) {
+    if (autoSlideIntervals[propertyId]) {
+        clearInterval(autoSlideIntervals[propertyId]);
+        delete autoSlideIntervals[propertyId];
+    }
+}
+
+// Stop all auto‑slides
+function stopAllAutoSlides() {
+    Object.keys(autoSlideIntervals).forEach(id => {
+        clearInterval(autoSlideIntervals[id]);
+        delete autoSlideIntervals[id];
+    });
+}
+
+
+
+        // ========== PROPERTIES API ==========
+        async function loadProperties() {
+            document.getElementById('propertiesList').innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin fa-2x"></i> Loading properties...</div>';
+            const searchTerm = document.getElementById('searchInput').value;
+            const location = document.getElementById('filterLocation').value;
+            const sort = document.getElementById('sortBy').value;
+            let url = `${API_URL}/properties?`;
+            if (searchTerm) url += `search=${encodeURIComponent(searchTerm)}&`;
+            if (location) url += `location=${encodeURIComponent(location)}&`;
+            if (sort) url += `sort=${encodeURIComponent(sort)}&`;
+            try {
+                const res = await fetch(url);
+                if (res.ok) {
+                    allProperties = await res.json();
+                    filteredProperties = [...allProperties];
+                    currentPage = 1;
+                    displayProperties();
+                } else { showToast('Failed to load properties', 'error'); }
+            } catch (err) { console.error(err); showToast('Server error', 'error'); }
+        }
+
+        function filterProperties() { loadProperties(); }
+
+      function changeCardImage(propertyId, newIndex, event) {
+    event.stopPropagation();
+    stopAutoSlide(propertyId);   // stop automatic sliding when user interacts
+    
+    const card = document.querySelector(`.property-card[data-id="${propertyId}"]`);
+    if (!card) return;
+    
+    const images = JSON.parse(card.getAttribute('data-images'));
+    const total = images.length;
+    if (newIndex < 0 || newIndex >= total) return;
+    
+    const currentIndex = currentImageIndexes[propertyId] || 0;
+    const direction = newIndex > currentIndex ? 'right' : 'left';
+    
+    const mainImg = card.querySelector('.main-slide');
+    const dots = card.querySelectorAll('.slide-dot');
+    
+    // Slide out
+    mainImg.classList.add(direction === 'left' ? 'slide-out-left' : 'slide-out-right');
+    mainImg.addEventListener('animationend', () => {
+        mainImg.classList.remove('slide-out-left', 'slide-out-right');
+        mainImg.src = images[newIndex];
+        mainImg.classList.add(direction === 'left' ? 'slide-in-left' : 'slide-in-right');
+        mainImg.addEventListener('animationend', () => {
+            mainImg.classList.remove('slide-in-left', 'slide-in-right');
+        }, { once: true });
+        
+        if (dots.length) {
+            dots.forEach((dot, idx) => {
+                if (idx === newIndex) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+        currentImageIndexes[propertyId] = newIndex;
+    }, { once: true });
+}
+
+
+        function displayProperties() {
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const paginated = filteredProperties.slice(start, end);
+    const container = document.getElementById('propertiesList');
+    if (filteredProperties.length === 0) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-building"></i><h3>No Properties Found</h3><p>Try adjusting your search or be the first to list!</p></div>`;
+        const existingPagination = document.querySelector('.pagination-container');
+        if (existingPagination) existingPagination.remove();
+        return;
+    }
+
+    // Clear all existing auto‑slide intervals before rebuilding grid
+    stopAllAutoSlides();
+
+    let html = '';
+    for (const p of paginated) {
+        const isOwner = currentUser && p.seller && p.seller.email === currentUser.email;
+        const isInWishlist = wishlistIds.includes(p._id);
+        if (!currentImageIndexes[p._id]) currentImageIndexes[p._id] = 0;
+        const currentImgIndex = currentImageIndexes[p._id];
+        const imageList = p.images && p.images.length ? p.images : [];
+        const totalImgs = imageList.length;
+        const currentImage = imageList[currentImgIndex] || 'https://via.placeholder.com/400x300/ff6a00/ffffff?text=No+Image';
+        
+        // Features HTML (unchanged)
+        let featuresHtml = '';
+        if (p.landSize) featuresHtml += `<span class="feature-tag"><i class="fas fa-vector-square"></i> ${p.landSize} sqm</span>`;
+        if (p.propertyType) featuresHtml += `<span class="feature-tag"><i class="fas fa-tag"></i> ${p.propertyType}</span>`;
+        if (p.documents && p.documents.length) {
+            p.documents.forEach(doc => { featuresHtml += `<span class="feature-tag"><i class="fas fa-file-alt"></i> ${doc}</span>`; });
+        }
+        
+        // Slide dots
+        let slideDotsHtml = '';
+        if (totalImgs > 1) {
+            for (let i = 0; i < Math.min(totalImgs, 5); i++) {
+                slideDotsHtml += `<div class="slide-dot ${i === currentImgIndex ? 'active' : ''}" data-index="${i}" onclick="changeCardImage('${p._id}', ${i}, event)"></div>`;
+            }
+        }
+        
+        html += `
+            <div class="property-card" data-id="${p._id}" data-images='${JSON.stringify(imageList)}'
+                 onmouseenter="stopAutoSlide('${p._id}')" 
+                 onmouseleave="startAutoSlide('${p._id}', ${totalImgs})">
+                <div class="property-images">
+                    <img src="${currentImage}" class="main-slide" alt="${escapeHtml(p.title)}">
+                    ${totalImgs > 1 ? `<div class="slide-nav">${slideDotsHtml}</div>` : ''}
+                    <span class="card-badge">${p.badge || (p.status === 'sold' ? 'Sold' : 'For Sale')}</span>
+                    ${currentUser && currentUser.role === 'buyer' ? `
+                        <div class="wishlist-btn ${isInWishlist ? 'active' : ''}" onclick="toggleWishlist('${p._id}', event)">
+                            <i class="${isInWishlist ? 'fas' : 'far'} fa-heart"></i>
+                        </div>
+                    ` : ''}
+                    <div class="report-icon" onclick="openReportModal('${p._id}', event)"><i class="fas fa-flag"></i></div>
+                    ${isOwner ? `
+                        <div class="seller-actions">
+                            <button class="seller-action-btn edit" onclick="editProperty('${p._id}', event)"><i class="fas fa-edit"></i></button>
+                            <button class="seller-action-btn delete" onclick="deleteProperty('${p._id}', event)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="property-info">
+                    <div class="property-header">
+                        <div class="property-title">${escapeHtml(p.title)}</div>
+                        <div class="property-price">₦${Number(p.price).toLocaleString()}</div>
+                    </div>
+                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(p.location)}</div>
+                    ${featuresHtml ? `<div class="property-features">${featuresHtml}</div>` : ''}
+                    <div class="property-description">${p.description && p.description.length > 100 ? escapeHtml(p.description.substring(0,100))+'...' : escapeHtml(p.description || 'No description')}</div>
+                    <div class="seller-info">
+                        <div class="seller-details">
+                            <img src="${p.seller?.avatar || 'https://ui-avatars.com/api/?name=' + (p.seller?.name || 'Seller')}" class="seller-avatar-small">
+                            <div>
+                                <div class="seller-name">${escapeHtml(p.seller?.name || 'Property Seller')}</div>
+                                <div class="seller-phone">${p.seller?.phone || 'Contact for details'}</div>
+                            </div>
+                        </div>
+                        ${currentUser && currentUser.role === 'buyer' ? `
+                            <div class="contact-buttons">
+                                <button class="contact-icon call" onclick="callSeller('${p.seller?.phone}', event)"><i class="fas fa-phone"></i></button>
+                                <button class="contact-icon message" onclick="startConversation('${p.seller?.email}', '${p._id}', '${escapeHtml(p.title).replace(/'/g, "\\'")}'); event.stopPropagation();"><i class="fas fa-envelope"></i></button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="property-footer">
+                        <span class="view-count"><i class="fas fa-eye"></i> ${p.views || 0} views</span>
+                        <span><i class="fas fa-calendar"></i> ${p.date || 'Recently added'}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+
+    // Start auto‑slide for each card that has more than one image
+    document.querySelectorAll('.property-card').forEach(card => {
+        const propertyId = card.getAttribute('data-id');
+        const images = JSON.parse(card.getAttribute('data-images'));
+        if (images.length > 1) {
+            startAutoSlide(propertyId, images.length);
+        }
+    });
+
+    // Pagination (unchanged)
+    const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
+    if (totalPages > 1) {
+        let paginationHtml = '<div class="pagination-container" style="display:flex; justify-content:center; gap:0.5rem; margin-top:1.5rem;">';
+        for (let i = 1; i <= totalPages; i++) {
+            paginationHtml += `<button class="page-item" style="width:40px;height:40px;border-radius:8px;border:1px solid #e0e0e0;background:white;cursor:pointer;${i === currentPage ? 'background:#ff6a00;color:white;border-color:#ff6a00;' : ''}" onclick="changePage(${i})">${i}</button>`;
+        }
+        paginationHtml += '</div>';
+        container.insertAdjacentHTML('afterend', paginationHtml);
+    }
+}
+
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            displayProperties();
+        }
+
+        function viewProperty(id) { window.location.href = `property-details.html?id=${id}`; }
+        function callSeller(phone, event) { event.stopPropagation(); if (phone) window.location.href = `tel:${phone}`; else showToast('Phone number not available'); }
+        function startConversation(sellerEmail, propertyId, propertyTitle) {
+            if (!currentUser) { showToast('Please login to message seller'); return; }
+            localStorage.setItem('temp_start_conversation', JSON.stringify({ sellerEmail, propertyId, propertyTitle }));
+            window.location.href = 'messages.html';
+        }
+        function editProperty(id, event) { event.stopPropagation(); window.location.href = `add-property.html?edit=${id}`; }
+        async function deleteProperty(id, event) {
+            event.stopPropagation();
+            if (!confirm('Are you sure you want to delete this property?')) return;
+            const token = getToken();
+            if (!token) { showToast('You must be logged in'); return; }
+            try {
+                const res = await fetch(`${API_URL}/properties/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) { showToast('Property deleted'); loadProperties(); }
+                else { showToast('Failed to delete property'); }
+            } catch (err) { console.error(err); showToast('Server error'); }
+        }
+        
+        // ========== WISHLIST API ==========
+        async function loadWishlist() {
+            const token = getToken();
+            if (!token || !currentUser || currentUser.role !== 'buyer') return;
+            try {
+                const res = await fetch(`${API_URL}/wishlist`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) { const wishlist = await res.json(); wishlistIds = wishlist.map(p => p._id); }
+            } catch (err) { console.error(err); }
+        }
+        async function toggleWishlist(propertyId, event) {
+            event.stopPropagation();
+            const token = getToken();
+            if (!token || !currentUser || currentUser.role !== 'buyer') { showToast('Please login to use wishlist'); return; }
+            const isIn = wishlistIds.includes(propertyId);
+            try {
+                if (isIn) {
+                    await fetch(`${API_URL}/wishlist/${propertyId}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+                    wishlistIds = wishlistIds.filter(id => id !== propertyId);
+                    showToast('Removed from wishlist');
+                } else {
+                    await fetch(`${API_URL}/wishlist/${propertyId}`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
+                    wishlistIds.push(propertyId);
+                    showToast('Added to wishlist ❤️');
+                }
+                displayProperties();
+            } catch (err) { console.error(err); showToast('Wishlist update failed'); }
+        }
+
+        // ========== ADD PROPERTY ==========
+        function dataURLtoBlob(dataURL) {
+            const arr = dataURL.split(','); const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]); let n = bstr.length; const u8arr = new Uint8Array(n);
+            while (n--) u8arr[n] = bstr.charCodeAt(n);
+            return new Blob([u8arr], { type: mime });
+        }
+        async function compressImage(file) {
+            if (typeof imageCompression === 'undefined') return file;
+            const options = { maxSizeMB: 0.3, maxWidthOrHeight: 800, useWebWorker: true, initialQuality: 0.7 };
+            try { return await imageCompression(file, options); }
+            catch (error) { console.error('Compression error:', error); return file; }
+        }
+        function updateImagePreview() {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            if (uploadedImages.length === 0) return;
+            preview.className = uploadedImages.length === 1 ? 'preview-collage single' : 'preview-collage';
+            uploadedImages.forEach((img, idx) => {
+                const div = document.createElement('div'); div.className = 'collage-item';
+                div.innerHTML = `<img src="${img}"><div class="remove-img" onclick="removeImage(${idx})">×</div>`;
+                preview.appendChild(div);
+            });
+        }
+        function removeImage(idx) { uploadedImages.splice(idx, 1); updateImagePreview(); }
+        async function handleImageUpload(e) {
+            const files = Array.from(e.target.files);
+            if (uploadedImages.length + files.length > 5) { showToast('Maximum 5 images allowed'); e.target.value = ''; return; }
+            for (const file of files) {
+                if (!file.type.startsWith('image/')) { showToast('Only images allowed', 'error'); continue; }
+                if (file.size > 10 * 1024 * 1024) { showToast(`Image "${file.name}" is larger than 10 MB`, 'error'); continue; }
+                const compressed = await compressImage(file);
+                const reader = new FileReader();
+                reader.onload = ev => { uploadedImages.push(ev.target.result); updateImagePreview(); };
+                reader.readAsDataURL(compressed);
+            }
+            e.target.value = '';
+        }
+        async function handleVideoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('video/')) { showToast('Please select a video', 'error'); return; }
+            if (file.size > 100 * 1024 * 1024) { showToast('Video too large (max 100MB)', 'error'); return; }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                uploadedVideo = ev.target.result;
+                const container = document.getElementById('videoContainer');
+                const preview = document.getElementById('videoPreview');
+                preview.src = ev.target.result;
+                container.style.display = 'block';
+                showToast('Video added!');
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+        function removeVideo() { uploadedVideo = null; document.getElementById('videoContainer').style.display = 'none'; document.getElementById('videoPreview').src = ''; document.getElementById('videoInput').value = ''; }
+
+        async function saveProperty() {
+            if (!currentUser || currentUser.role !== 'seller') { showToast('Only sellers can list properties'); return; }
+            const title = document.getElementById('title').value.trim();
+            const location = document.getElementById('location').value;
+            const price = document.getElementById('price').value.trim();
+            const landSize = document.getElementById('landSize').value.trim();
+            const propertyType = document.getElementById('propertyType').value;
+            const description = document.getElementById('description').value.trim();
+            const documents = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            if (!title || !location || !price) { showToast('Please fill required fields'); return; }
+            if (uploadedImages.length === 0) { showToast('Please add at least one image'); return; }
+
+            const formData = new FormData();
+            for (let i = 0; i < uploadedImages.length; i++) {
+                const blob = dataURLtoBlob(uploadedImages[i]);
+                formData.append('images', blob, `image${i}.jpg`);
+            }
+            let imageUrls = [];
+            try {
+                const uploadRes = await fetch(`${API_URL}/upload/images`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${getToken()}` },
+                    body: formData
+                });
+                if (!uploadRes.ok) { const err = await uploadRes.json(); throw new Error(err.msg || 'Upload failed'); }
+                const data = await uploadRes.json();
+                imageUrls = data.urls;
+            } catch (err) { console.error(err); showToast('Image upload failed: ' + err.message, 'error'); return; }
+
+            let videoUrl = null;
+            if (uploadedVideo) {
+                const videoBlob = dataURLtoBlob(uploadedVideo);
+                const videoFormData = new FormData();
+                videoFormData.append('video', videoBlob, 'video.mp4');
+                try {
+                    const videoRes = await fetch(`${API_URL}/upload/video`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${getToken()}` },
+                        body: videoFormData
+                    });
+                    if (videoRes.ok) { const data = await videoRes.json(); videoUrl = data.url; }
+                } catch (err) { console.error('Video upload failed:', err); }
+            }
+
+            const propertyData = { title, location, price: Number(price), landSize: landSize ? Number(landSize) : null, propertyType, documents, description: description || 'No description', images: imageUrls, video: videoUrl };
+            try {
+                const res = await fetch(`${API_URL}/properties`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${getToken()}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(propertyData)
+                });
+                if (res.ok) {
+                    showToast('Property listed successfully!', 'success');
+                    document.getElementById('title').value = ''; document.getElementById('location').value = ''; document.getElementById('price').value = '';
+                    document.getElementById('landSize').value = ''; document.getElementById('propertyType').value = 'Residential'; document.getElementById('description').value = '';
+                    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                    uploadedImages = []; uploadedVideo = null;
+                    document.getElementById('imagePreview').innerHTML = ''; document.getElementById('videoContainer').style.display = 'none'; document.getElementById('videoInput').value = '';
+                    showView('properties');
+                    loadProperties();
+                } else { const err = await res.json(); showToast(err.msg || 'Failed to list property', 'error'); }
+            } catch (err) { console.error(err); showToast('Server error', 'error'); }
+        }
+
+        function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m] || m)); }
+        function showView(view) {
+            const form = document.getElementById('formSection');
+            const properties = document.getElementById('propertiesSection');
+            const tabs = document.querySelectorAll('.nav-tab');
+            if (view === 'add') { form.style.display = 'block'; properties.style.display = 'none'; tabs[0].classList.remove('active'); tabs[1].classList.add('active'); }
+            else { form.style.display = 'none'; properties.style.display = 'block'; tabs[0].classList.add('active'); tabs[1].classList.remove('active'); loadProperties(); }
+        }
+
+        // ========== INITIALIZATION ==========
+        async function init() {
+            const token = getToken();
+            if (token) {
+                currentUser = await fetchCurrentUser();
+                if (currentUser && currentUser.role === 'buyer') await loadWishlist();
+            }
+            updateProfileDropdown();
+            loadProperties();
+            document.getElementById('imageUploadBtn').onclick = () => document.getElementById('imageInput').click();
+            document.getElementById('imageInput').onchange = handleImageUpload;
+            document.getElementById('videoUploadBtn').onclick = () => document.getElementById('videoInput').click();
+            document.getElementById('videoInput').onchange = handleVideoUpload;
+            window.openReportModal = openReportModal;
+            window.closeReportModal = closeReportModal;
+            window.submitReport = submitReport;
+            window.addEventListener('beforeunload', () => {
+    stopAllAutoSlides();
+});
+
+            
+        }
+        init();
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+</html>

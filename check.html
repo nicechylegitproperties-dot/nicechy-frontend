@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 10px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0f2b46, #1e3a5f);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===== USER PROFILE ===== */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .user-profile:hover {
+            background: rgba(255,106,0,0.3);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+            object-fit: cover;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: #ff6a00;
+        }
+
+        .user-profile i {
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .user-profile.active i {
+            transform: rotate(180deg);
+        }
+
+        /* ===== PROFILE DROPDOWN ===== */
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 250px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #0f2b46, #1e3a5f);
+            color: white;
+            text-align: center;
+        }
+
+        .dropdown-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #ff6a00;
+            margin-bottom: 10px;
+        }
+
+        .dropdown-item {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown-item:hover {
+            background: #fff5e6;
+            color: #ff6a00;
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            color: #ff6a00;
+        }
+
+        .dropdown-item.logout {
+            color: #f44336;
+        }
+
+        .dropdown-item.logout i {
+            color: #f44336;
+        }
+
+        /* ===== NAVIGATION BUTTONS ===== */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #ff6a00;
+            border-color: #ff6a00;
+        }
+
+        .nav-btn.active {
+            background: #ff6a00;
+            border-color: #ff6a00;
+        }
+
+        .nav-btn i {
+            font-size: 1rem;
+        }
+
+        /* ===== FORM CARD ===== */
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideDown 0.3s;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-header h2 {
+            color: #0f2b46;
+            font-size: 1.3rem;
+        }
+
+        .close-form {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-form:hover {
+            background: #ff6a00;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        label i {
+            color: #ff6a00;
+            margin-right: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #ff6a00;
+            outline: none;
+        }
+
+        /* ===== FILE UPLOAD ===== */
+        .file-upload-btn {
+            display: block;
+            width: 100%;
+            background: #fff5e6;
+            border: 2px dashed #ff6a00;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-upload-btn:active {
+            background: #ffe6d5;
+            transform: scale(0.98);
+        }
+
+        .file-upload-btn i {
+            font-size: 2.5rem;
+            color: #ff6a00;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-btn span {
+            color: #ff6a00;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .file-upload-btn small {
+            display: block;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* ===== IMAGE PREVIEW COLLAGE ===== */
+        .preview-collage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .preview-collage.single {
+            grid-template-columns: 1fr;
+        }
+
+        .preview-collage.double {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .collage-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .collage-item .remove-img {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 25px;
+            height: 25px;
+            background: #f44336;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            border: 2px solid white;
+            z-index: 2;
+        }
+
+        .more-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* ===== VIDEO PREVIEW ===== */
+        .video-container {
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .video-preview {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .remove-video-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6a00, #ff5500);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== SEARCH SECTION ===== */
+        .search-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            flex: 1;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-row select {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* ===== PROPERTY GRID ===== */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* ===== PROPERTY CARD ===== */
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255,106,0,0.2);
+        }
+
+        /* ===== IMAGE COLLAGE ===== */
+        .property-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            height: 200px;
+            position: relative;
+        }
+
+        .property-images.single {
+            grid-template-columns: 1fr;
+        }
+
+        .property-images.two {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .property-images.three {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .property-images.four {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+        }
+
+        .image-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-item:first-child {
+            grid-row: span 2;
+        }
+
+        .property-images.three .image-item:first-child {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .video-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6a00;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* ===== WISHLIST BUTTON ===== */
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            color: #ff4444;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .wishlist-btn.active {
+            background: #ff4444;
+            color: white;
+        }
+
+        /* ===== SELLER ACTIONS ===== */
+        .seller-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .seller-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .seller-action-btn.edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .seller-action-btn.delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .seller-action-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* ===== PROPERTY INFO ===== */
+        .property-info {
+            padding: 15px;
+        }
+
+        .property-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .property-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0f2b46;
+        }
+
+        .property-price {
+            color: #ff6a00;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .property-location {
+            color: #666;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .property-location i {
+            color: #ff6a00;
+        }
+
+        .property-description {
+            color: #444;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+
+        /* ===== SELLER INFO ===== */
+        .seller-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .seller-details {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .seller-avatar-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+        }
+
+        .seller-name {
+            font-weight: 600;
+            color: #0f2b46;
+        }
+
+        .seller-phone {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-icon.call {
+            background: #52c41a;
+            color: white;
+        }
+
+        .contact-icon.message {
+            background: #2196F3;
+            color: white;
+        }
+
+        .contact-icon:active {
+            transform: scale(0.9);
+        }
+
+        /* ===== PROPERTY FOOTER ===== */
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .view-count i {
+            color: #ff6a00;
+            margin-right: 3px;
+        }
+
+        /* ===== DASHBOARD BUTTON ===== */
+        .dashboard-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+            transition: 0.3s;
+        }
+
+        .dashboard-btn:hover {
+            background: #ff5500;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .no-properties {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+        }
+
+        .no-properties i {
+            font-size: 3rem;
+            color: #ff6a00;
+            opacity: 0.5;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">NICECHI</div>
+        
+        <!-- User Profile -->
+        <div class="user-profile" id="userProfileBtn">
+            <img src="" alt="User" class="user-avatar" id="userAvatar">
+            <div class="user-details">
+                <span class="user-name" id="userName">Loading...</span>
+                <span class="user-role" id="userRole">Guest</span>
+            </div>
+            <i class="fas fa-chevron-down"></i>
+            
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="dropdown-header">
+                    <img src="" alt="Profile" id="dropdownAvatar">
+                    <h3 id="dropdownName">Loading...</h3>
+                    <p id="dropdownEmail">Loading...    </div>
+                <div class="dropdown-item" onclick="goToDashboard()">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </div>
+                <div class="dropdown-item" onclick="showMyProperties()">
+                    <i class="fas fa-building"></i> My Properties
+                </div>
+                <div class="dropdown-item" onclick="showWishlist()">
+                    <i class="fas fa-heart"></i> Wishlist
+                </div>
+                <div class="dropdown-item" onclick="editProfile()">
+                    <i class="fas fa-user-edit"></i> Edit Profile
+                </div>
+                <div class="dropdown-item logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <button class="nav-btn active" id="viewPropertiesBtn" onclick="showView('properties')">
+                <i class="fas fa-building"></i> Properties
+            </button>
+            <button class="nav-btn" id="addPropertyBtn" onclick="showView('add')">
+                <i class="fas fa-plus"></i> Add Property
+            </button>
+        </div>
+    </div>
+
+    <!-- Back to Dashboard Button -->
+    <button class="dashboard-btn" onclick="goToDashboard()">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </button>
+
+    <!-- Add Property Form -->
+    <div id="formSection" style="display: none;">
+        <div class="form-card">
+            <div class="form-header">
+                <h2><i class="fas fa-plus-circle"></i> List New Property</h2>
+                <div class="close-form" onclick="showView('properties')">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Title *</label>
+                <input type="text" id="title" placeholder="e.g., Beachfront Land">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Location *</label>
+                <select id="location">
+                    <option value="">Select Location</option>
+                    <option value="Lekki">Lekki</option>
+                    <option value="Ajah">Ajah</option>
+                    <option value="Epe">Epe</option>
+                    <option value="Ikeja">Ikeja</option>
+                    <option value="Victoria Island">Victoria Island</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-money-bill"></i> Price (₦) *</label>
+                <input type="number" id="price" placeholder="3500000">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-align-left"></i> Description</label>
+                <textarea id="description" rows="3" placeholder="Describe your property..."></textarea>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group">
+                <label><i class="fas fa-images"></i> Images *</label>
+                <div class="file-upload-btn" id="imageUploadBtn">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Tap to select images</span>
+                    <small>You can select multiple images (Max 5)</small>
+                </div>
+                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                <div class="preview-collage" id="imagePreview"></div>
+            </div>
+
+            <!-- Video Upload -->
+            <div class="form-group">
+                <label><i class="fas fa-video"></i> Video (Optional)</label>
+                <div class="file-upload-btn" id="videoUploadBtn">
+                    <i class="fas fa-video"></i>
+                    <span>Tap to select video</span>
+                    <small>MP4, MOV (Max 50MB)</small>
+                </div>
+                <input type="file" id="videoInput" accept="video/*" style="display: none;">
+                <div class="video-container" id="videoContainer" style="display: none;">
+                    <video id="videoPreview" class="video-preview" controls></video>
+                    <button class="remove-video-btn" onclick="removeVideo()">
+                        <i class="fas fa-trash"></i> Remove Video
+                    </button>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="saveProperty()">
+                <i class="fas fa-cloud-upload-alt"></i> List Property
+            </button>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search by title or location...">
+            <button class="nav-btn" onclick="filterProperties()" style="background: #ff6a00;">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+        
+        <div class="filter-row">
+            <select id="filterLocation" onchange="filterProperties()">
+                <option value="">All Locations</option>
+                <option value="Lekki">Lekki</option>
+                <option value="Ajah">Ajah</option>
+                <option value="Epe">Epe</option>
+                <option value="Ikeja">Ikeja</option>
+                <option value="Victoria Island">Victoria Island</option>
+            </select>
+            
+            <select id="sortBy" onchange="filterProperties()">
+                <option value="newest">Newest First</option>
+                <option value="priceLow">Price: Low to High</option>
+                <option value="priceHigh">Price: High to Low</option>
+                <option value="mostViewed">Most Viewed</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Properties List -->
+    <div id="propertiesSection">
+        <div id="propertiesList" class="properties-grid"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+         // ===== GLOBAL VARIABLES =====
+        let currentUser = null;
+        let uploadedImages = [];
+        let uploadedVideo = null;
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded');
+            loadUser();
+            loadProperties();
+            setupEventListeners();
+        });
+
+        // ===== SETUP EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Profile dropdown
+            const profileBtn = document.getElementById('userProfileBtn');
+            const dropdown = document.getElementById('profileDropdown');
+            
+            if (profileBtn) {
+                profileBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('show');
+                    profileBtn.classList.toggle('active');
+                };
+            }
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                    profileBtn.classList.remove('active');
+                }
+            });
+            
+            // Image upload
+            document.getElementById('imageUploadBtn').onclick = function(e) {
+                e.preventDefault();
+                document.getElementById('imageInput').click();
+            };
+            
+            document.getElementById('imageInput').onchange = handleImageUpload;
+            
+            // Video upload
+            document.getElementById('videoUploadBtn').onclick = function(e) {
+                e.preventDefault();
+                document.getElementById('videoInput').click();
+            };
+            
+            document.getElementById('videoInput').onchange = handleVideoUpload;
+        }
+
+        // ===== LOAD USER =====
+        function loadUser() {
+            currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+                
+                document.getElementById('userName').textContent = currentUser.fullName || currentUser.firstName;
+                document.getElementById('userAvatar').src = avatar;
+                document.getElementById('userRole').textContent = currentUser.role === 'seller' ? 'Seller' : 'Buyer';
+                
+                document.getElementById('dropdownAvatar').src = avatar;
+                document.getElementById('dropdownName').textContent = currentUser.fullName || currentUser.firstName;
+                document.getElementById('dropdownEmail').textContent = currentUser.email;
+                
+                // Hide add property for buyers
+                if (currentUser.role !== 'seller') {
+                    document.getElementById('addPropertyBtn').style.display = 'none';
+                }
+            } else {
+                document.getElementById('userName').textContent = 'Guest';
+                document.getElementById('userRole').textContent = 'Guest';
+                document.getElementById('userAvatar').src = 'https://ui-avatars.com/api/?name=Guest&background=ff6a00&color=fff&size=128';
+                document.getElementById('addPropertyBtn').style.display = 'none';
+            }
+        }
+
+        // ===== SHOW VIEW =====
+        window.showView = function(view) {
+            const form = document.getElementById('formSection');
+            const properties = document.getElementById('propertiesSection');
+            const viewBtn = document.getElementById('viewPropertiesBtn');
+            const addBtn = document.getElementById('addPropertyBtn');
+            
+            if (view === 'add') {
+                form.style.display = 'block';
+                properties.style.display = 'none';
+                viewBtn.classList.remove('active');
+                addBtn.classList.add('active');
+            } else {
+                form.style.display = 'none';
+                properties.style.display = 'block';
+                viewBtn.classList.add('active');
+                addBtn.classList.remove('active');
+                loadProperties();
+            }
+        };
+
+        // ===== GO TO DASHBOARD =====
+        window.goToDashboard = function() {
+            if (currentUser) {
+                if (currentUser.role === 'seller') {
+                    window.location.href = 'seller-dashboard.html';
+                } else if (currentUser.role === 'buyer') {
+                    window.location.href = 'buyer-dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                window.location.href = 'index.html';
+            }
+        };
+
+        // ===== IMAGE UPLOAD =====
+        function handleImageUpload(e) {
+            const files = Array.from(e.target.files);
+            
+            if (files.length === 0) return;
+
+            if (uploadedImages.length + files.length > 5) {
+                showToast('Maximum 5 images allowed');
+                return;
+            }
+
+            let processed = 0;
+            
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) {
+                    showToast('Please select only images');
+                    return;
+                }
+
+                const reader = new FileReader();
+                
+                reader.onload = function(event) {
+                    uploadedImages.push(event.target.result);
+                    processed++;
+                    
+                    if (processed === files.length) {
+                        updateImagePreview();
+                        showToast(`${processed} image(s) added`);
+                    }
+                };
+                
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function updateImagePreview() {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            if (uploadedImages.length === 0) return;
+            
+            let collageClass = '';
+            if (uploadedImages.length === 1) collageClass = 'single';
+            else if (uploadedImages.length === 2) collageClass = 'double';
+            
+            preview.className = `preview-collage ${collageClass}`;
+            
+            uploadedImages.forEach((img, index) => {
+                const item = document.createElement('div');
+                item.className = 'collage-item';
+                item.innerHTML = `
+                    <img src="${img}">
+                    <div class="remove-img" onclick="removeImage(${index})">×</div>
+                `;
+                preview.appendChild(item);
+            });
+        }
+
+        window.removeImage = function(index) {
+            uploadedImages.splice(index, 1);
+            updateImagePreview();
+        };
+
+        // ===== VIDEO UPLOAD =====
+        function handleVideoUpload(e) {
+            const file = e.target.files[0];
+            
+            if (!file) return;
+
+            if (!file.type.startsWith('video/')) {
+                showToast('Please select a video');
+                return;
+            }
+
+            if (file.size > 50 * 1024 * 1024) {
+                showToast('Video too large (max 50MB)');
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(event) {
+                uploadedVideo = event.target.result;
+                
+                const videoContainer = document.getElementById('videoContainer');
+                const videoPreview = document.getElementById('videoPreview');
+                videoPreview.src = event.target.result;
+                videoContainer.style.display = 'block';
+                showToast('Video added!');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        window.removeVideo = function() {
+            uploadedVideo = null;
+            document.getElementById('videoContainer').style.display = 'none';
+            document.getElementById('videoPreview').src = '';
+            document.getElementById('videoInput').value = '';
+        };
+
+        // ===== SAVE PROPERTY =====
+        window.saveProperty = function() {
+            if (!currentUser || currentUser.role !== 'seller') {
+                showToast('Only sellers can list properties');
+                return;
+            }
+
+            const title = document.getElementById('title').value.trim();
+            const location = document.getElementById('location').value;
+            const price = document.getElementById('price').value.trim();
+
+            if (!title || !location || !price) {
+                showToast('Please fill required fields');
+                return;
+            }
+
+            if (uploadedImages.length === 0) {
+                showToast('Please add at least one image');
+                return;
+            }
+
+            let properties = JSON.parse(localStorage.getItem('properties')) || [];
+
+            const property = {
+                id: Date.now(),
+                title: title,
+                location: location,
+                price: price,
+                description: document.getElementById('description').value.trim() || 'No description',
+                images: uploadedImages,
+                video: uploadedVideo,
+                seller: {
+                    name: currentUser.fullName,
+                    email: currentUser.email,
+                    phone: currentUser.phone || '08000000000',
+                    avatar: currentUser.avatar
+                },
+                date: new Date().toLocaleDateString(),
+                views: 0
+            };
+
+            properties.push(property);
+            
+            // Keep only last 20
+            if (properties.length > 20) {
+                properties = properties.slice(-20);
+            }
+
+            localStorage.setItem('properties', JSON.stringify(properties));
+            
+            showToast('Property listed successfully!');
+            
+            // Reset form
+            document.getElementById('title').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('imagePreview').innerHTML = '';
+            document.getElementById('videoContainer').style.display = 'none';
+            document.getElementById('videoPreview').src = '';
+            
+            uploadedImages = [];
+            uploadedVideo = null;
+            
+            showView('properties');
+        };
+        
+        // ===== FILTER PROPERTIES =====
+        window.filterProperties = function() {
+            loadProperties();
+        };
+
+        // ===== LOAD PROPERTIES =====
+        function loadProperties() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const location = document.getElementById('filterLocation').value;
+            const sortBy = document.getElementById('sortBy').value;
+            
+            let properties = JSON.parse(localStorage.getItem('properties')) || [];
+            
+            // Filter by search
+            if (searchTerm) {
+                properties = properties.filter(p => 
+                    p.title.toLowerCase().includes(searchTerm) ||
+                    p.location.toLowerCase().includes(searchTerm) ||
+                    (p.description && p.description.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Filter by location
+            if (location) {
+                properties = properties.filter(p => p.location === location);
+            }
+            
+            // Sort
+            if (sortBy === 'priceLow') {
+                properties.sort((a, b) => Number(a.price) - Number(b.price));
+            } else if (sortBy === 'priceHigh') {
+                properties.sort((a, b) => Number(b.price) - Number(a.price));
+            } else if (sortBy === 'mostViewed') {
+                properties.sort((a, b) => (b.views || 0) - (a.views || 0));
+            } else {
+                properties.sort((a, b) => b.id - a.id);
+            }
+            
+            displayProperties(properties);
+        }
+
+        function displayProperties(properties) {
+            const container = document.getElementById('propertiesList');
+
+            if (properties.length === 0) {
+                container.innerHTML = `
+                    <div class="no-properties">
+                        <i class="fas fa-building"></i>
+                        <h3>No Properties Found</h3>
+                        <p>Try adjusting your search or be the first to list!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            properties.forEach(p => {
+                const isOwner = currentUser && p.seller && p.seller.email === currentUser.email;
+                const isInWishlist = wishlist.includes(p.id);
+                
+                // Determine collage class based on number of images
+                let collageClass = '';
+                if (p.images.length === 1) collageClass = 'single';
+                else if (p.images.length === 2) collageClass = 'two';
+                else if (p.images.length === 3) collageClass = 'three';
+                else if (p.images.length >= 4) collageClass = 'four';
+                
+                html += `
+                    <div class="property-card">
+                        <div class="property-images ${collageClass}">
+                            ${generateImageCollage(p.images, p.id)}
+                            ${p.video ? '<div class="video-indicator"><i class="fas fa-video"></i></div>' : ''}
+                            
+                            <!-- Wishlist Button -->
+                            ${currentUser && currentUser.role === 'buyer' ? `
+                                <div class="wishlist-btn ${isInWishlist ? 'active' : ''}" onclick="toggleWishlist(${p.id}, event)">
+                                    <i class="${isInWishlist ? 'fas' : 'far'} fa-heart"></i>
+                                </div>
+                            ` : ''}
+                            
+                            <!-- Seller Actions -->
+                            ${isOwner ? `
+                                <div class="seller-actions">
+                                    <button class="seller-action-btn edit" onclick="editProperty(${p.id}, event)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="seller-action-btn delete" onclick="deleteProperty(${p.id}, event)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="property-info">
+                            <div class="property-header">
+                                <div class="property-title">${p.title}</div>
+                                <div class="property-price">₦${Number(p.price).toLocaleString()}</div>
+                            </div>
+                            
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i> ${p.location}
+                            </div>
+                            
+                            <div class="property-description">
+                                ${p.description.length > 100 ? p.description.substring(0, 100) + '...' : p.description}
+                            </div>
+                            
+                            <!-- Seller Info with Contact Buttons -->
+                            ${p.seller ? `
+                                <div class="seller-info">
+                                    <div class="seller-details">
+                                        <img src="${p.seller.avatar || 'https://ui-avatars.com/api/?name=' + p.seller.name}" class="seller-avatar-small">
+                                        <div>
+                                            <div class="seller-name">${p.seller.name}</div>
+                                            <div class="seller-phone">${p.seller.phone || 'Contact for details'}</div>
+                                        </div>
+                                    </div>
+                                    
+                                    ${currentUser && currentUser.role === 'buyer' ? `
+                                        <div class="contact-buttons">
+                                            <button class="contact-icon call" onclick="callSeller('${p.seller.phone}', event)">
+                                                <i class="fas fa-phone"></i>
+                                            </button>
+                                            <button class="contact-icon message" onclick="messageSeller('${p.seller.email}', '${p.title}', event)">
+                                                <i class="fas fa-envelope"></i>
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+                            
+                            <div class="property-footer">
+                                <span class="view-count">
+                                    <i class="fas fa-eye"></i> ${p.views || 0} views
+                                </span>
+                                <span>
+                                    <i class="fas fa-calendar"></i> ${p.date}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function generateImageCollage(images, propertyId) {
+            if (images.length === 0) {
+                return `<div class="image-item"><img src="https://via.placeholder.com/400x300/ff6a00/ffffff?text=No+Image"></div>`;
+            }
+            
+            let html = '';
+            
+            if (images.length === 1) {
+                html += `<div class="image-item"><img src="${images[0]}" alt="Property"></div>`;
+            } else if (images.length === 2) {
+                html += `<div class="image-item"><img src="${images[0]}"></div>`;
+                html += `<div class="image-item"><img src="${images[1]}"></div>`;
+            } else if (images.length === 3) {
+                html += `<div class="image-item"><img src="${images[0]}"></div>`;
+                html += `<div class="image-item"><img src="${images[1]}"></div>`;
+                html += `<div class="image-item"><img src="${images[2]}"></div>`;
+            } else {
+                html += `<div class="image-item"><img src="${images[0]}"></div>`;
+                html += `<div class="image-item"><img src="${images[1]}"></div>`;
+                html += `<div class="image-item"><img src="${images[2]}"></div>`;
+                html += `<div class="image-item"><img src="${images[3]}"></div>`;
+                
+                if (images.length > 4) {
+                    html += `<div class="image-overlay">+${images.length - 4}</div>`;
+                }
+            }
+            
+            return html;
+        }
+
+        // ===== WISHLIST =====
+        window.toggleWishlist = function(id, event) {
+            event.stopPropagation();
+            
+            const index = wishlist.indexOf(id);
+            if (index === -1) {
+                wishlist.push(id);
+                showToast('Added to wishlist ❤️');
+            } else {
+                wishlist.splice(index, 1);
+                showToast('Removed from wishlist');
+            }
+            
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            loadProperties();
+        };
+
+        window.showWishlist = function() {
+            showToast('Showing your wishlist');
+            // Filter to show only wishlist items
+        };
+
+        // ===== CONTACT FUNCTIONS =====
+        window.callSeller = function(phone, event) {
+            event.stopPropagation();
+            if (phone) {
+                window.location.href = `tel:${phone}`;
+            } else {
+                showToast('Phone number not available');
+            }
+        };
+
+        window.messageSeller = function(email, property, event) {
+            event.stopPropagation();
+            if (email) {
+                window.location.href = `mailto:${email}?subject=Inquiry about ${property}`;
+            } else {
+                showToast('Email not available');
+            }
+        };
+
+        // ===== EDIT/DELETE =====
+        window.editProperty = function(id, event) {
+            event.stopPropagation();
+            showToast('Edit feature coming soon');
+        };
+
+        window.deleteProperty = function(id, event) {
+            event.stopPropagation();
+            if (confirm('Are you sure you want to delete this property?')) {
+                let properties = JSON.parse(localStorage.getItem('properties')) || [];
+                properties = properties.filter(p => p.id !== id);
+                localStorage.setItem('properties', JSON.stringify(properties));
+                showToast('Property deleted');
+                loadProperties();
+            }
+        };
+
+        // ===== PROFILE ACTIONS =====
+        window.showMyProperties = function() {
+            if (currentUser && currentUser.role === 'seller') {
+                const properties = JSON.parse(localStorage.getItem('properties')) || [];
+                const myProperties = properties.filter(p => p.seller && p.seller.email === currentUser.email);
+                displayProperties(myProperties);
+                showView('properties');
+            } else {
+                showToast('Only sellers have properties');
+            }
+        };
+
+        window.editProfile = function() {
+            window.location.href = 'profile.html';
+        };
+
+        window.logout = function() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        };
+
+        // ===== TOAST =====
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // ===== ADD SAMPLE DATA =====
+        function addSampleData() {
+            if (!localStorage.getItem('properties') || JSON.parse(localStorage.getItem('properties')).length === 0) {
+                const sampleProperties = [
+                    {
+                        id: 1,
+                        title: 'Beachfront Paradise',
+                        location: 'Lekki',
+                        price: '3500000',
+                        description: 'Beautiful beachfront land with direct ocean access. Perfect for luxury resort or private estate. Located in the most exclusive area of Lekki Phase 1.',
+                        images: [
+                            'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format&fit=crop',
+                            'https://images.unsplash.com/photo-1503174971373-b1f69850bded?q=80&w=1974&auto=format&fit=crop',
+                            'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=2070&auto=format&fit=crop'
+                        ],
+                        seller: {
+                            name: 'John Doe',
+                            email: 'john@example.com',
+                            phone: '08012345678',
+                            avatar: 'https://ui-avatars.com/api/?name=John+Doe&background=ff6a00&color=fff'
+                        },
+                        date: new Date().toLocaleDateString(),
+                        views: 24
+                    },
+                    {
+                        id: 2,
+                        title: 'Commercial Plaza',
+                        location: 'Ikeja',
+                        price: '2800000',
+                        description: 'Prime commercial land in the heart of Ikeja. High traffic location perfect for business, retail, or office development.',
+                        images: [
+                            'https://images.unsplash.com/photo-1503174971373-b1f69850bded?q=80&w=1974&auto=format&fit=crop',
+                            'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format&fit=crop'
+                        ],
+                        seller: {
+                            name: 'Jane Smith',
+                            email: 'jane@example.com',
+                            phone: '08087654321',
+                            avatar: 'https://ui-avatars.com/api/?name=Jane+Smith&background=ff6a00&color=fff'
+                        },
+                        date: new Date().toLocaleDateString(),
+                        views: 18
+                    },
+                    {
+                        id: 3,
+                        title: 'Agricultural Land',
+                        location: 'Epe',
+                        price: '1900000',
+                        description: 'Vast agricultural land suitable for farming. Fertile soil with natural water source.',
+                        images: [
+                            'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=2070&auto=format&fit=crop'
+                        ],
+                        seller: {
+                            name: 'Mike Johnson',
+                            email: 'mike@example.com',
+                            phone: '08011223344',
+                            avatar: 'https://ui-avatars.com/api/?name=Mike+Johnson&background=ff6a00&color=fff'
+                        },
+                        date: new Date().toLocaleDateString(),
+                        views: 12
+                    }
+                ];
+                localStorage.setItem('properties', JSON.stringify(sampleProperties));
+            }
+        }
+
+        addSampleData();
+        window.showToast = showToast;
+    </script>
+</body>
+</html>

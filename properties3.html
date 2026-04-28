@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 10px;
+        }
+
+        .header {
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #ff6a00;
+            object-fit: cover;
+        }
+
+        .change-avatar {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ff6a00;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            color: #0f2b46;
+        }
+
+        .profile-role {
+            color: #ff6a00;
+            margin-top: 5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6a00;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .info-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #0f2b46;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+            margin-right: 15px;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .info-value {
+            font-weight: bold;
+            color: #0f2b46;
+        }
+
+        .edit-btn {
+            color: #ff6a00;
+            cursor: pointer;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            background: #fff5e6;
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            background: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+            margin-right: 15px;
+        }
+
+        .menu-content {
+            flex: 1;
+        }
+
+        .menu-title {
+            font-weight: bold;
+            color: #0f2b46;
+        }
+
+        .menu-subtitle {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        .menu-arrow {
+            color: #999;
+        }
+
+        .logout-btn {
+            background: #ffebee;
+            color: #f44336;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">NICECHI</div>
+        <a href="javascript:history.back()" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar-container">
+                <img src="" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                <div class="change-avatar" onclick="changeAvatar()">
+                    <i class="fas fa-camera"></i>
+                </div>
+            </div>
+            <h2 class="profile-name" id="profileName">Loading...</h2>
+            <div class="profile-role" id="profileRole">Loading...</div>
+        </div>
+
+        <div class="stats-grid" id="profileStats">
+            <div class="stat-box">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Properties</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Views</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Wishlist</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3 class="section-title"><i class="fas fa-info-circle"></i> Personal Information</h3>
+            
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Email</div>
+                    <div class="info-value" id="profileEmail">Loading...</div>
+                </div>
+                <div class="edit-btn" onclick="editField('email')">
+                    <i class="fas fa-pen"></i>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-phone"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Phone</div>
+                    <div class="info-value" id="profilePhone">Loading...</div>
+                </div>
+                <div class="edit-btn" onclick="editField('phone')">
+                    <i class="fas fa-pen"></i>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Location</div>
+                    <div class="info-value" id="profileLocation">Loading...</div>
+                </div>
+                <div class="edit-btn" onclick="editField('location')">
+                    <i class="fas fa-pen"></i>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-calendar"></i></div>
+                <div class="info-content">
+                    <div class="info-label">Member Since</div>
+                    <div class="info-value" id="profileJoined">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3 class="section-title"><i class="fas fa-cog"></i> Settings</h3>
+            
+            <div class="menu-item" onclick="changePassword()">
+                <div class="menu-icon"><i class="fas fa-lock"></i></div>
+                <div class="menu-content">
+                    <div class="menu-title">Change Password</div>
+                    <div class="menu-subtitle">Update your password regularly</div>
+                </div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="menu-item" onclick="notifications()">
+                <div class="menu-icon"><i class="fas fa-bell"></i></div>
+                <div class="menu-content">
+                    <div class="menu-title">Notifications</div>
+                    <div class="menu-subtitle">Manage your alerts</div>
+                </div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="menu-item" onclick="privacy()">
+                <div class="menu-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="menu-content">
+                    <div class="menu-title">Privacy</div>
+                    <div class="menu-subtitle">Control your data</div>
+                </div>
+                <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Load user data
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+        if (!currentUser) {
+            window.location.href = 'index.html';
+        }
+
+        // Display profile
+        function loadProfile() {
+            document.getElementById('profileName').textContent = currentUser.fullName || currentUser.firstName + ' ' + currentUser.lastName;
+            document.getElementById('profileAvatar').src = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('profileRole').textContent = currentUser.role === 'seller' ? 'Property Seller' : 'Property Buyer';
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profilePhone').textContent = currentUser.phone || 'Not provided';
+            document.getElementById('profileLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('profileJoined').textContent = currentUser.joinedDate || 'January 2026';
+
+            // Load stats
+            const properties = JSON.parse(localStorage.getItem('properties')) || [];
+            const userProperties = properties.filter(p => p.seller?.email === currentUser.email);
+            const totalViews = userProperties.reduce((sum, p) => sum + (p.views || 0), 0);
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+            document.querySelector('.stats-grid').innerHTML = `
+                <div class="stat-box">
+                    <div class="stat-number">${userProperties.length}</div>
+                    <div class="stat-label">Properties</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">${totalViews}</div>
+                    <div class="stat-label">Views</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">${wishlist.length}</div>
+                    <div class="stat-label">Wishlist</div>
+                </div>
+            `;
+        }
+
+        function changeAvatar() {
+            showToast('Avatar change coming soon');
+        }
+
+        function editField(field) {
+            showToast(`Edit ${field} coming soon`);
+        }
+
+        function changePassword() {
+            showToast('Change password coming soon');
+        }
+
+        function notifications() {
+            showToast('Notifications settings coming soon');
+        }
+
+        function privacy() {
+            showToast('Privacy settings coming soon');
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== HEADER (identical to dashboards) ========== */
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+        }
+        .user-menu-container { position: relative; }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .user-profile:hover { background: rgba(255, 106, 0, 0.2); transform: scale(1.05); }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6a00;
+        }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 106, 0, 0.2);
+            overflow-y: auto;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #ff6a00;
+            cursor: pointer;
+        }
+        .change-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ff6a00;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i {
+            width: 30px;
+            height: 30px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+        }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-btn.upload { background: #ff6a00; color: white; }
+        .modal-btn.cancel { background: #f0f0f0; color: #333; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+        .mobile-nav a.active { background: #ff6a00; }
+
+        /* ========== PROPERTIES PAGE STYLES ========== */
+        .properties-hero {
+            background: linear-gradient(rgba(15,43,70,0.9), rgba(15,43,70,0.9)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1973&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .properties-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .save-search-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .save-search-btn:hover {
+            background: #ff6a00;
+            border-color: #ff6a00;
+        }
+
+        .search-section {
+            background: white;
+            padding: 2rem 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            top: 0;
+            z-index: 90;
+        }
+
+        .search-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .search-box input,
+        .filter-select {
+            width: 100%;
+            padding: 1rem 1rem 1rem 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .filter-select {
+            padding: 1rem;
+        }
+
+        .search-box input:focus,
+        .filter-select:focus {
+            border-color: #ff6a00;
+            outline: none;
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: #ff6a00;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: #ff5500;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,106,0,0.3);
+        }
+
+        .advanced-filters {
+            max-width: 1400px;
+            margin: 1rem auto 0;
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .advanced-filters.show {
+            display: grid;
+        }
+
+        .filter-range {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-range label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .range-inputs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .range-inputs input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+        }
+
+        .toggle-advanced {
+            color: #ff6a00;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 1rem;
+        }
+
+        .filter-tags {
+            max-width: 1400px;
+            margin: 1rem auto 0;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 0.5rem 1.5rem;
+            background: #f0f0f0;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: #ff6a00;
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .properties-section {
+            flex: 1;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #0f2b46;
+        }
+
+        .saved-searches-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .saved-searches-btn {
+            background: white;
+            border: 2px solid #ff6a00;
+            color: #ff6a00;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .saved-searches-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: white;
+            min-width: 300px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+            z-index: 10;
+            padding: 1rem;
+        }
+
+        .saved-searches-content.show {
+            display: block;
+        }
+
+        .saved-search-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .saved-search-item:last-child {
+            border-bottom: none;
+        }
+
+        .saved-search-info {
+            flex: 1;
+        }
+
+        .saved-search-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .saved-search-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .saved-search-actions i {
+            margin: 0 5px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .saved-search-actions i:hover {
+            color: #ff6a00;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 0.5rem;
+            background: #f0f0f0;
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+
+        .view-option {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .view-option.active {
+            background: white;
+            color: #ff6a00;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .property-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .badge.hot { background: #ff4444; color: white; }
+        .badge.new { background: #00C851; color: white; }
+        .badge.featured { background: #ff6a00; color: white; }
+
+        .card-wishlist {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 2;
+        }
+
+        .card-wishlist i {
+            color: #999;
+            transition: 0.3s;
+        }
+
+        .card-wishlist:hover i,
+        .card-wishlist.active i {
+            color: #ff4444;
+        }
+
+        .card-content {
+            padding: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f2b46;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-location i {
+            color: #ff6a00;
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6a00;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-features {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .feature i {
+            color: #ff6a00;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .card-agent {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .agent-img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .agent-name {
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .card-actions i {
+            margin: 0 5px;
+            cursor: pointer;
+            color: #999;
+            transition: 0.3s;
+        }
+
+        .card-actions i:hover {
+            color: #ff6a00;
+        }
+
+        .map-container {
+            position: sticky;
+            top: 200px;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+      #map {
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .page-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .page-item:hover,
+        .page-item.active {
+            background: #ff6a00;
+            color: white;
+            border-color: #ff6a00;
+        }
+
+        footer {
+            background: #0f2b46;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 9999;
+            transition: 0.3s;
+            transform: translateY(100px);
+            opacity: 0;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .map-container {
+                position: relative;
+                top: 0;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .search-container { grid-template-columns: 1fr; }
+            .properties-hero h1 { font-size: 2rem; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .profile-dropdown { width: 280px; right: -20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties-page.html" class="active">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" id="desktopDashboardLink">Dashboard</a>
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar" onclick="openImageModal()">
+                            <div class="change-photo-btn" onclick="openImageModal()"><i class="fas fa-camera"></i></div>
+                        </div>
+                        <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                        <div class="info-item"><i class="fas fa-chart-line"></i><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="userLoginCount">0</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties-page.html" class="active"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#" id="mobileDashboardLink"><i class="fas fa-user"></i> Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="properties-hero">
+        <h1>Find Your Perfect Land</h1>
+        <p>Discover premium real estate opportunities across Nigeria</p>
+        <button class="save-search-btn" onclick="showSaveSearchModal()">
+            <i class="fas fa-bookmark"></i> Save Current Search
+        </button>
+    </div>
+
+    <div class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by location, price, or type...">
+            </div>
+            <select class="filter-select" id="locationFilter">
+                <option value="">All Locations</option>
+                <option value="Lekki">Lekki</option>
+                <option value="Ajah">Ajah</option>
+                <option value="Epe">Epe</option>
+                <option value="Ikeja">Ikeja</option>
+                <option value="Victoria Island">Victoria Island</option>
+                <option value="Badagry">Badagry</option>
+            </select>
+            <select class="filter-select" id="typeFilter">
+                <option value="">All Types</option>
+                <option value="Residential">Residential</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Agricultural">Agricultural</option>
+                <option value="Industrial">Industrial</option>
+                <option value="Mixed Use">Mixed Use</option>
+            </select>
+            <select class="filter-select" id="priceFilter">
+                <option value="">Price Range</option>
+                <option value="0-2000000">₦0 - ₦2M</option>
+                <option value="2000000-5000000">₦2M - ₦5M</option>
+                <option value="5000000-10000000">₦5M - ₦10M</option>
+                <option value="10000000-0">₦10M+</option>
+            </select>
+            <button class="search-btn" onclick="filterProperties()">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+
+        <div class="toggle-advanced" onclick="toggleAdvancedFilters()">
+            <i class="fas fa-sliders-h"></i> Advanced Filters
+        </div>
+
+        <div class="advanced-filters" id="advancedFilters">
+            <div class="filter-range">
+                <label>Land Size (sqm)</label>
+                <div class="range-inputs">
+                    <input type="number" id="minSize" placeholder="Min" value="0">
+                    <span>-</span>
+                    <input type="number" id="maxSize" placeholder="Max" value="10000">
+                </div>
+            </div>
+            <div class="filter-range">
+                <label>Document Type</label>
+                <div>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="C of O"> C of O
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="Survey"> Survey
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="Governor's Consent"> Governor's Consent
+                    </label>
+                </div>
+            </div>
+            <div class="filter-range">
+                <label>Amenities</label>
+                <div>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="Road"> Road Access
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="Electricity"> Electricity
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="Water"> Water
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="Fenced"> Fenced
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-tags" id="filterTags">
+            <span class="filter-tag active" onclick="filterByTag('all', this)">All Properties</span>
+            <span class="filter-tag" onclick="filterByTag('hot', this)"><i class="fas fa-fire"></i> Hot Deals</span>
+            <span class="filter-tag" onclick="filterByTag('featured', this)"><i class="fas fa-star"></i> Featured</span>
+            <span class="filter-tag" onclick="filterByTag('new', this)"><i class="fas fa-clock"></i> Just Added</span>
+            <span class="filter-tag" onclick="filterByTag('investment', this)"><i class="fas fa-chart-line"></i> Investment</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="properties-section">
+            <div class="section-header">
+                <div>
+                    <h2>Available Properties</h2>
+                    <p id="resultCount">Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> properties</p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div class="saved-searches-dropdown">
+                        <button class="saved-searches-btn" onclick="toggleSavedSearches()">
+                            <i class="fas fa-bookmark"></i> Saved Searches
+                        </button>
+                        <div class="saved-searches-content" id="savedSearches">
+                            <!-- Saved searches will appear here -->
+                        </div>
+                    </div>
+                    <div class="view-options">
+                        <span class="view-option active" onclick="changeView('grid', this)"><i class="fas fa-grid"></i></span>
+                        <span class="view-option" onclick="changeView('list', this)"><i class="fas fa-list"></i></span>
+                        <span class="view-option" onclick="changeView('map', this)"><i class="fas fa-map"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="properties-grid" id="propertiesGrid">
+                <!-- Properties will be loaded here by JavaScript -->
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <div class="map-container" id="mapContainer">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Save Search Modal -->
+    <div class="modal" id="saveSearchModal">
+        <div class="modal-content">
+            <h3>Save Search</h3>
+            <input type="text" id="searchName" placeholder="Enter search name (e.g., Lekki under 5M)">
+            <div class="modal-buttons">
+                <button class="modal-btn save" onclick="saveSearch()">Save</button>
+                <button class="modal-btn cancel" onclick="hideSaveSearchModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <h3>📸 Upload Profile Picture</h3>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div class="modal-buttons">
+                <button class="modal-btn upload" onclick="uploadProfileImage()">Upload</button>
+                <button class="modal-btn cancel" onclick="closeImageModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+          // ========== SAFE JSON PARSER ==========
+        function safeJSONParse(item, defaultValue) {
+            try {
+                const value = localStorage.getItem(item);
+                return value ? JSON.parse(value) : defaultValue;
+            } catch (e) {
+                console.error(`Error parsing ${item}:`, e);
+                return defaultValue;
+            }
+        }
+
+        // ========== NOTIFICATION FUNCTIONS ==========
+        function addNotification(userEmail, title, message, type = 'system') {
+            const notifications = safeJSONParse('notifications', []);
+            notifications.push({
+                id: Date.now(),
+                userEmail: userEmail,
+                title: title,
+                message: message,
+                type: type,
+                date: new Date().toISOString(),
+                read: false
+            });
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationBadge();
+        }
+
+        function updateNotificationBadge() {
+            const currentUser = safeJSONParse('currentUser', null);
+            if (!currentUser) return;
+            const allNotifications = safeJSONParse('notifications', []);
+            const unread = allNotifications.filter(n => n.userEmail === currentUser.email && !n.read).length;
+            const badge = document.getElementById('notifBadge');
+            if (badge) badge.textContent = unread;
+        }
+
+        // ========== PROFILE DROPDOWN ==========
+        let currentUser = safeJSONParse('currentUser', null);
+
+        function toggleProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+                btn.classList.remove('active');
+            }
+        });
+
+        function updateProfileDropdown() {
+            if (!currentUser) {
+                // Hide user menu and show login link
+                document.querySelector('.user-menu').style.display = 'none';
+                document.getElementById('desktopDashboardLink').style.display = 'none';
+                document.getElementById('mobileDashboardLink').style.display = 'none';
+                return;
+            }
+            document.querySelector('.user-menu').style.display = 'flex';
+            document.getElementById('desktopDashboardLink').style.display = 'flex';
+            document.getElementById('mobileDashboardLink').style.display = 'flex';
+            document.getElementById('desktopDashboardLink').href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+            document.getElementById('mobileDashboardLink').href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = currentUser.role === 'seller' ? '🏢 Seller' : '🏠 Buyer';
+            const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatar;
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userLoginCount').textContent = currentUser.loginCount || 1;
+            document.getElementById('userAvatar').src = avatar;
+            document.getElementById('userName').textContent = currentUser.fullName;
+        }
+
+        function openImageModal() { document.getElementById('imageModal').classList.add('show'); }
+        function closeImageModal() { document.getElementById('imageModal').classList.remove('show'); }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => localStorage.setItem('tempAvatar', e.target.result);
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function uploadProfileImage() {
+            if (!currentUser) return;
+            const temp = localStorage.getItem('tempAvatar');
+            if (!temp) { showToast('Select an image first'); return; }
+            currentUser.avatar = temp;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            const users = safeJSONParse('users', []);
+            const idx = users.findIndex(u => u.email === currentUser.email);
+            if (idx !== -1) users[idx] = currentUser;
+            localStorage.setItem('users', JSON.stringify(users));
+            document.getElementById('userAvatar').src = temp;
+            document.getElementById('dropdownAvatar').src = temp;
+            localStorage.removeItem('tempAvatar');
+            closeImageModal();
+            addNotification(currentUser.email, 'Profile Updated', 'Your profile picture was changed.', 'profile');
+            showToast('Profile picture updated! 📸');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('currentUser');
+                window.location.reload();
+            }, 1500);
+        }
+
+        // ========== PROPERTIES LOGIC ==========
+        let allProperties = safeJSONParse('properties', []);
+        let filteredProperties = [];
+        let wishlist = safeJSONParse('wishlist', []);
+        let savedSearches = safeJSONParse('savedSearches', []);
+        let map = null;
+        let markers = [];
+        let currentView = 'grid';
+        let currentPage = 1;
+        let itemsPerPage = 6;
+
+        // Helper: get coordinates from location name (rough)
+        function getCoordinates(location) {
+            const coords = {
+                'Lekki': [6.4478, 3.4723],
+                'Ajah': [6.4678, 3.5823],
+                'Epe': [6.3878, 3.9923],
+                'Ikeja': [6.4578, 3.3523],
+                'Victoria Island': [6.4278, 3.4223],
+                'Badagry': [6.2178, 3.8823]
+            };
+            return coords[location] || [6.4548, 3.3947];
+        }
+
+        // Initialize map
+        function initMap() {
+            map = L.map('map').setView([6.4548, 3.3947], 10);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+        }
+
+        function updateMapMarkers(propertiesToShow) {
+            if (!map) initMap();
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+            propertiesToShow.forEach(p => {
+                const coords = getCoordinates(p.location);
+                const marker = L.marker(coords).addTo(map);
+                const popupContent = `
+                    <div style="cursor: pointer;" onclick="viewPropertyDetails(${p.id})">
+                        <img src="${p.images?.[0] || 'https://via.placeholder.com/200x100'}" style="width: 200px; height: 100px; object-fit: cover; border-radius: 5px;">
+                        <h4 style="margin: 5px 0;">${p.title}</h4>
+                        <p>${p.location}</p>
+                        <p style="color: #ff6a00; font-weight: bold;">₦${Number(p.price).toLocaleString()}</p>
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+                markers.push(marker);
+            });
+            if (markers.length > 0) {
+                const group = L.featureGroup(markers);
+                map.fitBounds(group.getBounds().pad(0.1));
+            }
+        }
+
+        function formatPrice(price) {
+            if (price >= 1000000) return (price / 1000000).toFixed(1) + 'M';
+            return price.toLocaleString();
+        }
+
+        function createPropertyCard(p) {
+            const isWishlisted = wishlist.includes(p.id);
+            const firstImage = p.images?.[0] || 'https://via.placeholder.com/400x200/ff6a00/ffffff?text=No+Image';
+            const badge = p.badge || (p.tags?.[0] === 'hot' ? 'hot' : (p.tags?.[0] === 'featured' ? 'featured' : ''));
+            return `
+                <div class="property-card" onclick="viewPropertyDetails(${p.id})">
+                    <div class="card-image">
+                        <img src="${firstImage}" alt="${p.title}">
+                        ${badge ? `<span class="card-badge badge ${badge}">${badge.toUpperCase()}</span>` : ''}
+                        <div class="card-wishlist" onclick="toggleWishlist(${p.id}, event)">
+                            <i class="${isWishlisted ? 'fas' : 'far'} fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${p.title}</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${p.location}</span>
+                        </div>
+                        <div class="card-price">₦${formatPrice(p.price)}</div>
+                        <div class="card-features">
+                            <span class="feature"><i class="fas fa-vector-square"></i> ${p.size || 'N/A'} sqm</span>
+                            <span class="feature"><i class="fas fa-tag"></i> ${p.type || 'Land'}</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-agent">
+                                <img src="${p.seller?.avatar || 'https://ui-avatars.com/api/?name=' + (p.seller?.name || 'Seller')}" class="agent-img">
+                                <span class="agent-name">${p.seller?.name || 'Property Seller'}</span>
+                            </div>
+                            <div class="card-actions">
+                                <i class="fas fa-phone" onclick="callAgent('${p.seller?.name}', event)"></i>
+                                <i class="fas fa-envelope" onclick="emailAgent('${p.seller?.email}', '${p.title.replace(/'/g, "\\'")}', event)"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayProperties() {
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = filteredProperties.slice(start, end);
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '';
+            if (filteredProperties.length === 0) {
+                grid.innerHTML = '<div style="text-align: center; padding: 3rem; grid-column: 1/-1;">No properties match your filters</div>';
+            } else {
+                paginated.forEach(p => { grid.innerHTML += createPropertyCard(p); });
+            }
+            document.getElementById('showingCount').textContent = paginated.length;
+            document.getElementById('totalCount').textContent = filteredProperties.length;
+            updatePagination();
+            updateMapMarkers(filteredProperties);
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            let html = '<span class="page-item" onclick="changePage(currentPage - 1)"><i class="fas fa-chevron-left"></i></span>';
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<span class="page-item ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</span>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += '<span class="page-item">...</span>';
+                }
+            }
+            html += '<span class="page-item" onclick="changePage(currentPage + 1)"><i class="fas fa-chevron-right"></i></span>';
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            displayProperties();
+        }
+
+        function filterProperties() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const location = document.getElementById('locationFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            const minSize = parseInt(document.getElementById('minSize')?.value) || 0;
+            const maxSize = parseInt(document.getElementById('maxSize')?.value) || 10000;
+            // Get selected documents
+            const docs = [];
+            document.querySelectorAll('#advancedFilters .filter-range:nth-child(2) input:checked').forEach(cb => {
+                docs.push(cb.value);
+            });
+            // Get selected amenities
+            const amenities = [];
+            document.querySelectorAll('#advancedFilters .filter-range:last-child input:checked').forEach(cb => {
+                amenities.push(cb.value);
+            });
+            
+            filteredProperties = allProperties.filter(p => {
+                if (searchTerm && !p.title.toLowerCase().includes(searchTerm) && !p.location.toLowerCase().includes(searchTerm) && !(p.description && p.description.toLowerCase().includes(searchTerm))) return false;
+                if (location && !p.location.includes(location)) return false;
+                if (type && p.type !== type) return false;
+                if (priceRange) {
+                    const [min, max] = priceRange.split('-').map(Number);
+                    if (max === 0 && p.price < min) return false;
+                    if (max > 0 && (p.price < min || p.price > max)) return false;
+                }
+                const size = p.size || 0;
+                if (size < minSize || size > maxSize) return false;
+                // documents (if any selected)
+                if (docs.length > 0 && !docs.every(d => p.documents?.includes(d))) return false;
+                if (amenities.length > 0 && !amenities.every(a => p.amenities?.includes(a))) return false;
+                return true;
+            });
+            currentPage = 1;
+            displayProperties();
+            showToast(`Found ${filteredProperties.length} properties`);
+        }
+
+        function filterByTag(tag, element) {
+            document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            if (tag === 'all') filteredProperties = [...allProperties];
+            else filteredProperties = allProperties.filter(p => p.tags?.includes(tag));
+            currentPage = 1;
+            displayProperties();
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('minSize').value = '0';
+            document.getElementById('maxSize').value = '10000';
+            document.querySelectorAll('#advancedFilters input:checked').forEach(cb => cb.checked = false);
+            filteredProperties = [...allProperties];
+            currentPage = 1;
+            displayProperties();
+            document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+            document.querySelector('.filter-tag').classList.add('active');
+        }
+
+        function toggleAdvancedFilters() {
+            document.getElementById('advancedFilters').classList.toggle('show');
+        }
+
+        function changeView(view, element) {
+            currentView = view;
+            document.querySelectorAll('.view-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+            const grid = document.getElementById('propertiesGrid');
+            const mapContainer = document.getElementById('mapContainer');
+            if (view === 'grid') {
+                grid.style.display = 'grid';
+                mapContainer.style.display = 'block';
+                grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(280px, 1fr))';
+            } else if (view === 'list') {
+                grid.style.display = 'grid';
+                mapContainer.style.display = 'block';
+                grid.style.gridTemplateColumns = '1fr';
+            } else if (view === 'map') {
+                grid.style.display = 'none';
+                mapContainer.style.display = 'block';
+                setTimeout(() => map?.invalidateSize(), 100);
+            }
+        }
+
+        function toggleWishlist(propertyId, event) {
+            event.stopPropagation();
+            const idx = wishlist.indexOf(propertyId);
+            if (idx === -1) {
+                wishlist.push(propertyId);
+                showToast('Added to wishlist ❤️');
+            } else {
+                wishlist.splice(idx, 1);
+                showToast('Removed from wishlist');
+            }
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            displayProperties(); // re-render to update heart icons
+        }
+
+        function showSaveSearchModal() {
+            document.getElementById('saveSearchModal').classList.add('show');
+        }
+        function hideSaveSearchModal() {
+            document.getElementById('saveSearchModal').classList.remove('show');
+        }
+        function saveSearch() {
+            const name = document.getElementById('searchName').value;
+            if (!name) { showToast('Please enter a name'); return; }
+            const searchCriteria = {
+                id: Date.now(),
+                name: name,
+                term: document.getElementById('searchInput').value,
+                location: document.getElementById('locationFilter').value,
+                type: document.getElementById('typeFilter').value,
+                price: document.getElementById('priceFilter').value,
+                date: new Date().toLocaleDateString()
+            };
+            savedSearches.push(searchCriteria);
+            localStorage.setItem('savedSearches', JSON.stringify(savedSearches));
+            updateSavedSearchesList();
+            hideSaveSearchModal();
+            document.getElementById('searchName').value = '';
+            showToast('Search saved!');
+        }
+        function updateSavedSearchesList() {
+            const container = document.getElementById('savedSearches');
+            if (savedSearches.length === 0) {
+                container.innerHTML = '<p style="padding: 1rem; text-align: center;">No saved searches yet</p>';
+                return;
+            }
+            container.innerHTML = savedSearches.map(s => `
+                <div class="saved-search-item">
+                    <div class="saved-search-info">
+                        <div class="saved-search-name">${s.name}</div>
+                        <div class="saved-search-desc">${s.term || 'All'} • Saved ${s.date}</div>
+                    </div>
+                    <div class="saved-search-actions">
+                        <i class="fas fa-search" onclick="applySavedSearch(${s.id})"></i>
+                        <i class="fas fa-trash" onclick="deleteSavedSearch(${s.id})"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+        function toggleSavedSearches() {
+            document.getElementById('savedSearches').classList.toggle('show');
+        }
+        function applySavedSearch(searchId) {
+            const search = savedSearches.find(s => s.id === searchId);
+            if (search) {
+                document.getElementById('searchInput').value = search.term || '';
+                document.getElementById('locationFilter').value = search.location || '';
+                document.getElementById('typeFilter').value = search.type || '';
+                document.getElementById('priceFilter').value = search.price || '';
+                filterProperties();
+                document.getElementById('savedSearches').classList.remove('show');
+                showToast(`Applied search: ${search.name}`);
+            }
+        }
+        function deleteSavedSearch(searchId) {
+            savedSearches = savedSearches.filter(s => s.id !== searchId);
+            localStorage.setItem('savedSearches', JSON.stringify(savedSearches));
+            updateSavedSearchesList();
+            showToast('Search deleted');
+        }
+
+        function viewPropertyDetails(id) {
+            sessionStorage.setItem('selectedProperty', id);
+            window.location.href = `property-details.html?id=${id}`;
+        }
+
+        function callAgent(agentName, event) {
+            event.stopPropagation();
+            showToast(`Calling ${agentName}... 📞`);
+            // window.location.href = 'tel:+2348000000000';
+        }
+        function emailAgent(agentEmail, propertyTitle, event) {
+            event.stopPropagation();
+            if (agentEmail) {
+                localStorage.setItem('temp_start_conversation', JSON.stringify({
+                    sellerEmail: agentEmail,
+                    propertyId: null,
+                    propertyTitle: propertyTitle
+                }));
+                window.location.href = 'messages.html';
+            } else {
+                showToast('Email not available');
+            }
+        }
+
+        // Initialize
+        function init() {
+            updateProfileDropdown();
+            updateNotificationBadge();
+            if (allProperties.length === 0) {
+                // Fallback sample data if localStorage empty
+                const sample = [
+                    { id: 1, title: 'Premium Beachfront Land', location: 'Lekki', price: 3500000, size: 500, type: 'Residential', tags: ['featured'], images: ['images/image1.jpeg'], seller: { name: 'Sarah Johnson', avatar: 'https://randomuser.me/api/portraits/women/44.jpg' }, description: 'Beautiful beachfront land...' },
+                    { id: 2, title: 'Commercial Development Land', location: 'Ajah', price: 2800000, size: 350, type: 'Commercial', tags: ['hot'], images: ['images/image2.jpeg'], seller: { name: 'Mike Peters', avatar: 'https://randomuser.me/api/portraits/men/32.jpg' } },
+                    { id: 3, title: 'Agricultural Farm Land', location: 'Epe', price: 1900000, size: 1000, type: 'Agricultural', tags: ['new'], images: ['images/image3.jpeg'], seller: { name: 'David Okafor', avatar: 'https://randomuser.me/api/portraits/men/75.jpg' } },
+                    { id: 4, title: 'Prime Residential Plot', location: 'Victoria Island', price: 5200000, size: 450, type: 'Residential', tags: ['featured'], images: ['images/image4.jpeg'], seller: { name: 'Amara Nwosu', avatar: 'https://randomuser.me/api/portraits/women/68.jpg' } },
+                    { id: 5, title: 'Commercial Mixed-Use Land', location: 'Ikeja', price: 4100000, size: 600, type: 'Mixed Use', tags: ['hot'], images: ['images/image5.jpeg'], seller: { name: 'Chidi Eze', avatar: 'https://randomuser.me/api/portraits/men/22.jpg' } }
+                ];
+                localStorage.setItem('properties', JSON.stringify(sample));
+                allProperties = sample;
+            }
+            filteredProperties = [...allProperties];
+            initMap();
+            displayProperties();
+            updateSavedSearchesList();
+        }
+        init();
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+</html>

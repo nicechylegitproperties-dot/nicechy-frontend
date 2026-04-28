@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Terms and Conditions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .desktop-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .desktop-nav a:hover {
+            color: #ff6a00;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mobile-nav a i {
+            width: 24px;
+            color: #ff6a00;
+        }
+
+        .mobile-nav a.active {
+            background: #ff6a00;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .terms-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .terms-header h1 {
+            font-size: 2rem;
+            color: #0f2b46;
+            margin-bottom: 0.5rem;
+        }
+
+        .terms-header p {
+            color: #64748b;
+        }
+
+        .last-updated {
+            text-align: right;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section h2 {
+            color: #0f2b46;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section h2 i {
+            color: #ff6a00;
+            font-size: 1.3rem;
+        }
+
+        .section p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            color: #475569;
+        }
+
+        .section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #ff5500;
+            transform: translateX(-3px);
+        }
+
+        footer {
+            background: #0f2b46;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .container { padding: 0 1rem; }
+            .terms-card { padding: 1.5rem; }
+            .terms-header h1 { font-size: 1.5rem; }
+            .section h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+
+        <div class="terms-card">
+            <div class="terms-header">
+                <h1>Terms and Conditions</h1>
+                <p>Please read these terms carefully before using our platform</p>
+            </div>
+
+            <div class="last-updated">
+                Last Updated: April 6, 2026
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-info-circle"></i> 1. Acceptance of Terms</h2>
+                <p>By accessing or using the NICECHI platform, you agree to be bound by these Terms and Conditions, our Privacy Policy, and all applicable laws and regulations. If you do not agree with any part of these terms, you must not use our services.</p>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-user-check"></i> 2. User Accounts</h2>
+                <p>To use certain features of our platform, you must register for an account. You agree to:</p>
+                <ul>
+                    <li>Provide accurate, current, and complete information during registration.</li>
+                    <li>Maintain the security of your password and accept all risks of unauthorized access.</li>
+                    <li>Notify us immediately of any security breach.</li>
+                    <li>Be fully responsible for all activities that occur under your account.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-store"></i> 3. Property Listings</h2>
+                <p>As a seller, you agree that:</p>
+                <ul>
+                    <li>All property information you provide is accurate, complete, and not misleading.</li>
+                    <li>You have the legal right to sell the property you list.</li>
+                    <li>You will promptly update property status (sold, pending, available).</li>
+                    <li>NICECHI reserves the right to remove any listing that violates our policies.</li>
+                </ul>
+                <p>As a buyer, you acknowledge that property information is provided by sellers and NICECHI does not independently verify all details. You are encouraged to conduct your own due diligence.</p>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-hand-holding-usd"></i> 4. Transactions</h2>
+                <p>NICECHI is a platform that connects buyers and sellers. We are not a party to any transaction between users. We do not handle payments directly. Any payment arrangements are strictly between the buyer and seller. You agree to:</p>
+                <ul>
+                    <li>Conduct transactions at your own risk.</li>
+                    <li>Inspect properties and verify documents before making any payment.</li>
+                    <li>Not hold NICECHI liable for any disputes arising from transactions.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-ban"></i> 5. Prohibited Activities</h2>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Post false, misleading, or fraudulent property listings.</li>
+                    <li>Use the platform to harass, abuse, or harm other users.</li>
+                    <li>Attempt to bypass our security measures or interfere with the platform's operation.</li>
+                    <li>Copy, scrape, or reproduce any content without permission.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-trash-alt"></i> 6. Account Termination</h2>
+                <p>We reserve the right to suspend or terminate your account at our sole discretion, without notice, for conduct that violates these Terms or is harmful to other users, us, or third parties. You may also delete your account at any time.</p>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-shield-alt"></i> 7. Intellectual Property</h2>
+                <p>All content on the NICECHI platform, including text, graphics, logos, and software, is the property of NICECHI or its licensors and is protected by copyright and other intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-gavel"></i> 8. Limitation of Liability</h2>
+                <p>To the maximum extent permitted by law, NICECHI shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from:</p>
+                <ul>
+                    <li>Your use or inability to use the platform.</li>
+                    <li>Any conduct or content of any third party on the platform.</li>
+                    <li>Unauthorized access, use, or alteration of your transmissions or content.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-file-signature"></i> 9. Changes to Terms</h2>
+                <p>We may modify these Terms at any time. If we make material changes, we will notify you by email or through the platform. Your continued use of the platform after the changes become effective constitutes your acceptance of the revised Terms.</p>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-envelope"></i> 10. Contact Us</h2>
+                <p>If you have any questions about these Terms, please contact us at:</p>
+                <p><i class="fas fa-envelope"></i> legal@nicechi.com<br><i class="fas fa-phone"></i> +234 800 000 0000</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                const icon = mobileBtn.querySelector('i');
+                if (icon) {
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

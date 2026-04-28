@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | My Wishlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* All existing styles remain exactly as provided – no changes needed */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+        }
+        .user-menu-container { position: relative; }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        .user-profile:hover { background: rgba(255,106,0,0.2); transform: scale(1.05); }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6a00;
+        }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
+            border: 1px solid rgba(255,106,0,0.2);
+            overflow-y: auto;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #ff6a00;
+            cursor: pointer;
+        }
+        /* Removed change-photo-btn from dropdown */
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i {
+            width: 30px; height: 30px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+        }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-btn.upload { background: #ff6a00; color: white; }
+        .modal-btn.cancel { background: #f0f0f0; color: #333; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+        .mobile-nav a.active { background: #ff6a00; }
+
+        /* ===== WISHLIST PAGE STYLES (same as before) ===== */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h1 {
+            color: #0f2b46;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .page-header h1 i { color: #ff6a00; }
+        .wishlist-stats {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+        }
+        .stat-value { font-size: 1.8rem; font-weight: 700; color: #ff6a00; }
+        .stat-label { color: #64748b; font-size: 0.9rem; }
+        .stat-item { text-align: center; }
+        .control-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .sort-select {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .sort-select:focus { outline: none; border-color: #ff6a00; }
+        .action-buttons { display: flex; gap: 1rem; }
+        .action-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .action-btn:hover { background: #fff5e6; border-color: #ff6a00; color: #ff6a00; }
+        .clear-all-btn {
+            background: #ffebee;
+            border-color: #f44336;
+            color: #f44336;
+        }
+        .clear-all-btn:hover { background: #f44336; color: white; }
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+        .property-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.2,0.9,0.4,1.1);
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            border-color: #ff6a00;
+        }
+        .card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .property-card:hover .card-image img { transform: scale(1.08); }
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #ff6a00;
+            color: white;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+        .remove-wishlist {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #f44336;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            z-index: 2;
+        }
+        .remove-wishlist:hover {
+            background: #f44336;
+            color: white;
+            transform: scale(1.05);
+        }
+        .card-content { padding: 1.2rem; }
+        .card-title { font-size: 1.2rem; font-weight: 600; color: #0f2b46; margin-bottom: 0.3rem; }
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 0.6rem;
+        }
+        .card-location i { color: #ff6a00; }
+        .card-price { font-size: 1.4rem; font-weight: 700; color: #ff6a00; margin-bottom: 0.5rem; }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #f0f0f0;
+        }
+        .roi {
+            font-size: 0.8rem;
+            color: #52c41a;
+            background: #f6ffed;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .views {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        .views i { margin-right: 3px; }
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 30px;
+            animation: fadeSlideUp 0.5s;
+        }
+        .empty-state i {
+            font-size: 5rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+        .empty-state h3 { color: #0f2b46; margin-bottom: 0.5rem; }
+        .empty-state p { color: #64748b; margin-bottom: 1.5rem; }
+        .browse-btn {
+            display: inline-block;
+            background: #ff6a00;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .browse-btn:hover { background: #ff5500; transform: translateY(-2px); }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b46;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6a00;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .container { padding: 0 1rem; }
+            .page-header h1 { font-size: 1.5rem; }
+            .wishlist-grid { grid-template-columns: 1fr; }
+            .control-bar { flex-direction: column; align-items: stretch; }
+            .action-buttons { justify-content: space-between; }
+            .wishlist-stats { flex-direction: column; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .stat-value { font-size: 1.4rem; }
+            .card-title { font-size: 1rem; }
+            .card-price { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Dashboard</a>
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar">
+                        </div>
+                        <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                        <div class="info-item"><i class="fas fa-chart-line"></i><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="userLoginCount">0</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#" class="active"><i class="fas fa-user"></i> Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-heart"></i> My Wishlist</h1>
+            <div style="display: flex; gap: 1rem;">
+                <a href="javascript:history.back()" class="action-btn"><i class="fas fa-arrow-left"></i> Back</a>
+            </div>
+        </div>
+
+        <div id="wishlistStats" class="wishlist-stats"></div>
+
+        <div class="control-bar">
+            <div>
+                <select id="sortSelect" class="sort-select">
+                    <option value="newest">Newest First</option>
+                    <option value="priceLow">Price: Low to High</option>
+                    <option value="priceHigh">Price: High to Low</option>
+                    <option value="roi">Highest ROI</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button id="clearAllBtn" class="action-btn clear-all-btn" style="display: none;"><i class="fas fa-trash-alt"></i> Clear All</button>
+            </div>
+        </div>
+
+        <div id="wishlistGrid" class="wishlist-grid"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <h3>📸 Upload Profile Picture</h3>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div class="modal-buttons">
+                <button class="modal-btn upload" onclick="uploadProfileImage()">Upload</button>
+                <button class="modal-btn cancel" onclick="closeImageModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src ="js/config.js"></script>
+    <script>
+        // ========== API CONFIGURATION ==========
+
+        // ========== GLOBAL VARIABLES ==========
+        let currentUser = null;
+        let wishlistProperties = [];
+        let allProperties = [];
+
+        // ========== HELPER FUNCTIONS ==========
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function getHeaders() {
+            const token = getToken();
+            return {
+                'Content-Type': 'application/json',
+                ...(token && { 'Authorization': `Bearer ${token}` })
+            };
+        }
+
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = type === 'error' ? '#f44336' : (type === 'success' ? '#4CAF50' : '#ff6a00');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ========== USER / AUTH ==========
+        async function fetchCurrentUser() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return null;
+            }
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const user = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return user;
+                } else {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                    return null;
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+                return null;
+            }
+        }
+
+        function updateProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = currentUser.role === 'seller' ? '🏢 Seller' : '🏠 Buyer';
+            const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatar;
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userLoginCount').textContent = currentUser.loginCount || 1;
+            document.getElementById('userAvatar').src = avatar;
+            document.getElementById('userName').textContent = currentUser.fullName;
+        }
+
+        function toggleProfileDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+                btn.classList.remove('active');
+            }
+        });
+
+        function openImageModal() { document.getElementById('imageModal').classList.add('show'); }
+        function closeImageModal() { document.getElementById('imageModal').classList.remove('show'); }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => localStorage.setItem('tempAvatar', e.target.result);
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        async function uploadProfileImage() {
+            if (!currentUser) return;
+            const temp = localStorage.getItem('tempAvatar');
+            if (!temp) { showToast('Select an image first'); return; }
+            currentUser.avatar = temp;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            document.getElementById('userAvatar').src = temp;
+            document.getElementById('dropdownAvatar').src = temp;
+            localStorage.removeItem('tempAvatar');
+            closeImageModal();
+            showToast('Profile picture updated! 📸');
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // ========== FETCH WISHLIST FROM BACKEND ==========
+        async function fetchWishlist() {
+            const token = getToken();
+            if (!token || !currentUser) return [];
+            try {
+                const res = await fetch(`${API_URL}/wishlist`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const wishlist = await res.json();
+                    return wishlist;
+                } else {
+                    showToast('Failed to load wishlist', 'error');
+                    return [];
+                }
+            } catch (err) {
+                console.error(err);
+                return [];
+            }
+        }
+        
+        // ========== FETCH ALL PROPERTIES (for fallback) ==========
+        async function fetchAllProperties() {
+            try {
+                const res = await fetch(`${API_URL}/properties`);
+                if (res.ok) {
+                    return await res.json();
+                }
+                return [];
+            } catch (err) {
+                console.error(err);
+                return [];
+            }
+        }
+
+        // ========== REMOVE FROM WISHLIST ==========
+        async function removeFromWishlist(propertyId) {
+            const token = getToken();
+            if (!token || !currentUser) return false;
+            try {
+                const res = await fetch(`${API_URL}/wishlist/${propertyId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    showToast('Removed from wishlist');
+                    return true;
+                } else {
+                    showToast('Failed to remove', 'error');
+                    return false;
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error', 'error');
+                return false;
+            }
+        }
+
+        // ========== CLEAR ALL WISHLIST ==========
+        async function clearAllWishlist() {
+            if (!confirm('Remove all properties from your wishlist? This action cannot be undone.')) return;
+            const token = getToken();
+            if (!token || !currentUser) return;
+            // Loop through each property and remove individually (no bulk endpoint)
+            let success = true;
+            for (let prop of wishlistProperties) {
+                try {
+                    const res = await fetch(`${API_URL}/wishlist/${prop._id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (!res.ok) success = false;
+                } catch (err) {
+                    success = false;
+                }
+            }
+            if (success) {
+                showToast('Wishlist cleared');
+                await loadWishlist();
+            } else {
+                showToast('Some items could not be removed', 'error');
+            }
+        }
+
+        // ========== CALCULATE STATS ==========
+        function calculateStats() {
+            const totalValue = wishlistProperties.reduce((sum, p) => sum + Number(p.price), 0);
+            const avgPrice = wishlistProperties.length ? totalValue / wishlistProperties.length : 0;
+            const avgROI = wishlistProperties.length ? 15 : 0;
+            return { totalValue, avgPrice, avgROI };
+        }
+
+        function updateStats() {
+            const { totalValue, avgPrice, avgROI } = calculateStats();
+            const statsHtml = `
+                <div class="stat-item"><div class="stat-value">${wishlistProperties.length}</div><div class="stat-label">Properties</div></div>
+                <div class="stat-item"><div class="stat-value">₦${totalValue.toLocaleString()}</div><div class="stat-label">Total Value</div></div>
+                <div class="stat-item"><div class="stat-value">₦${Math.round(avgPrice).toLocaleString()}</div><div class="stat-label">Avg. Price</div></div>
+                <div class="stat-item"><div class="stat-value">+${avgROI}%</div><div class="stat-label">Est. ROI</div></div>
+            `;
+            document.getElementById('wishlistStats').innerHTML = statsHtml;
+        }
+
+        // ========== SORT & RENDER ==========
+        function sortWishlist(properties, sortBy) {
+            const sorted = [...properties];
+            switch (sortBy) {
+                case 'priceLow':
+                    sorted.sort((a, b) => Number(a.price) - Number(b.price));
+                    break;
+                case 'priceHigh':
+                    sorted.sort((a, b) => Number(b.price) - Number(a.price));
+                    break;
+                case 'roi':
+                    sorted.sort((a, b) => (b.roi || 0) - (a.roi || 0));
+                    break;
+                default: // newest
+                    sorted.sort((a, b) => new Date(b.date) - new Date(a.date));
+            }
+            return sorted;
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlistGrid');
+            const sortBy = document.getElementById('sortSelect').value;
+            let sorted = sortWishlist(wishlistProperties, sortBy);
+
+            if (sorted.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-heart-broken"></i>
+                        <h3>Your wishlist is empty</h3>
+                        <p>Start adding properties to your wishlist from the properties page.</p>
+                        <a href="properties.html" class="browse-btn"><i class="fas fa-search"></i> Browse Properties</a>
+                    </div>
+                `;
+                document.getElementById('clearAllBtn').style.display = 'none';
+                updateStats();
+                return;
+            }
+
+            document.getElementById('clearAllBtn').style.display = 'flex';
+            let html = '';
+            sorted.forEach(prop => {
+                const firstImage = prop.images?.[0] || 'https://via.placeholder.com/300x180/ff6a00/ffffff?text=No+Image';
+                const roi = prop.roi || '12-15%';
+                const views = prop.views || 0;
+                html += `
+                    <div class="property-card" onclick="viewProperty('${prop._id}')">
+                        <div class="card-image">
+                            <img src="${firstImage}" alt="${escapeHtml(prop.title)}">
+                            <span class="card-badge">${prop.badge || 'For Sale'}</span>
+                            <button class="remove-wishlist" onclick="removeItem('${prop._id}', event)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">${escapeHtml(prop.title)}</h3>
+                            <div class="card-location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(prop.location)}</div>
+                            <div class="card-price">₦${Number(prop.price).toLocaleString()}</div>
+                            <div class="card-footer">
+                                <span class="roi"><i class="fas fa-chart-line"></i> ROI ${roi}</span>
+                                <span class="views"><i class="fas fa-eye"></i> ${views}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            updateStats();
+        }
+
+        async function removeItem(propertyId, event) {
+            event.stopPropagation();
+            const success = await removeFromWishlist(propertyId);
+            if (success) {
+                wishlistProperties = wishlistProperties.filter(p => p._id !== propertyId);
+                renderWishlist();
+            }
+        }
+
+        async function loadWishlist() {
+            const token = getToken();
+            if (!token || !currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            wishlistProperties = await fetchWishlist();
+            renderWishlist();
+        }
+
+        function viewProperty(id) {
+            window.location.href = `property-details.html?id=${id}`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m] || m));
+        }
+
+        // ========== INITIALIZATION ==========
+        async function init() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = await fetchCurrentUser();
+            if (!currentUser) return;
+            updateProfileDropdown();
+            await loadWishlist();
+
+            document.getElementById('sortSelect').addEventListener('change', () => renderWishlist());
+            document.getElementById('clearAllBtn').addEventListener('click', clearAllWishlist);
+        }
+        init();
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+</html>

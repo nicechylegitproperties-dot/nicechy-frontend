@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* All styles remain exactly as provided – no changes needed */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+        }
+        .user-menu-container { position: relative; }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .user-profile:hover { background: rgba(255, 106, 0, 0.2); transform: scale(1.05); }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6a00;
+        }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 106, 0, 0.2);
+            overflow-y: auto;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #ff6a00;
+            cursor: pointer;
+        }
+        .change-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ff6a00;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i {
+            width: 30px;
+            height: 30px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+        }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-btn.upload { background: #ff6a00; color: white; }
+        .modal-btn.cancel { background: #f0f0f0; color: #333; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+        .mobile-nav a.active { background: #ff6a00; }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h1 {
+            color: #0f2b46;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+        .filter-tab {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+        .filter-tab:hover { background: #fff5e6; border-color: #ff6a00; }
+        .filter-tab.active {
+            background: #ff6a00;
+            color: white;
+            border-color: #ff6a00;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-left: auto;
+        }
+        .action-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .action-btn:hover { background: #fff5e6; border-color: #ff6a00; color: #ff6a00; }
+        .back-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #ff5500; transform: translateX(-3px); }
+
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .notification-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+            animation: fadeSlideUp 0.4s ease;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .notification-card:hover {
+            transform: translateX(5px);
+            border-color: #ff6a00;
+            box-shadow: 0 10px 25px -12px rgba(0,0,0,0.2);
+        }
+        .notification-card.unread {
+            background: #fffaf5;
+            border-left: 4px solid #ff6a00;
+        }
+        .notification-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #fff5e6;
+            color: #ff6a00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .notification-content {
+            flex: 1;
+        }
+        .notification-title {
+            font-weight: 600;
+            color: #0f2b46;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .notification-badge {
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .notification-message {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        .notification-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .notification-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .mark-read-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: #ff6a00;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+        .mark-read-btn:hover { background: #fff5e6; }
+        .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #cbd5e1;
+            transition: 0.2s;
+            font-size: 1rem;
+            padding: 0.3rem;
+        }
+        .delete-btn:hover {
+            color: #f44336;
+            transform: scale(1.1);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 20px;
+        }
+        .empty-state i {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+        .empty-state h3 { color: #0f2b46; margin-bottom: 0.5rem; }
+        .empty-state p { color: #64748b; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b46;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6a00;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .container { padding: 0 1rem; margin: 1rem auto; }
+            .page-header h1 { font-size: 1.5rem; }
+            .filter-bar { flex-wrap: wrap; }
+            .action-buttons { margin-left: 0; width: 100%; justify-content: space-between; }
+            .notification-card { flex-direction: column; align-items: flex-start; }
+            .notification-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+            .notification-actions { align-self: flex-end; }
+        }
+        @media (max-width: 480px) {
+            .filter-tab { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
+            .action-btn { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Dashboard</a>
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar" onclick="openImageModal()">
+                            <div class="change-photo-btn" onclick="openImageModal()"><i class="fas fa-camera"></i></div>
+                        </div>
+                        <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                        <div class="info-item"><i class="fas fa-chart-line"></i><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="userLoginCount">0</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#" class="active"><i class="fas fa-user"></i> Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-bell"></i> Notifications</h1>
+            <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-tab active" data-filter="all">All</div>
+            <div class="filter-tab" data-filter="unread">Unread</div>
+            <div class="filter-tab" data-filter="message"><i class="fas fa-envelope"></i> Messages</div>
+            <div class="filter-tab" data-filter="profile"><i class="fas fa-user-edit"></i> Profile</div>
+            <div class="filter-tab" data-filter="system"><i class="fas fa-cog"></i> System</div>
+            <div class="action-buttons">
+                <button class="action-btn" id="markAllReadBtn"><i class="fas fa-check-double"></i> Mark all read</button>
+                <button class="action-btn" id="clearAllBtn"><i class="fas fa-trash-alt"></i> Clear all</button>
+            </div>
+        </div>
+
+        <div id="notificationsList" class="notifications-list"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <h3>📸 Upload Profile Picture</h3>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div class="modal-buttons">
+                <button class="modal-btn upload" onclick="uploadProfileImage()">Upload</button>
+                <button class="modal-btn cancel" onclick="closeImageModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src ="js/config.js"></script>
+    <script>
+           // ========== API CONFIGURATION ==========
+
+        // ========== GLOBAL VARIABLES ==========
+        let currentUser = null;
+        let allNotifications = [];
+        let currentFilter = 'all';
+
+        // ========== HELPER FUNCTIONS ==========
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function getHeaders() {
+            const token = getToken();
+            return {
+                'Content-Type': 'application/json',
+                ...(token && { 'Authorization': `Bearer ${token}` })
+            };
+        }
+
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = type === 'error' ? '#f44336' : (type === 'success' ? '#4CAF50' : '#ff6a00');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ========== USER / AUTH ==========
+        async function fetchCurrentUser() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return null;
+            }
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const user = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return user;
+                } else {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                    return null;
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+                return null;
+            }
+        }
+
+        function updateProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = currentUser.role === 'seller' ? '🏢 Seller' : '🏠 Buyer';
+            const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatar;
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userLoginCount').textContent = currentUser.loginCount || 1;
+            document.getElementById('userAvatar').src = avatar;
+            document.getElementById('userName').textContent = currentUser.fullName;
+        }
+
+        function toggleProfileDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+                btn.classList.remove('active');
+            }
+        });
+
+        function openImageModal() { document.getElementById('imageModal').classList.add('show'); }
+        function closeImageModal() { document.getElementById('imageModal').classList.remove('show'); }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => localStorage.setItem('tempAvatar', e.target.result);
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        async function uploadProfileImage() {
+            if (!currentUser) return;
+            const temp = localStorage.getItem('tempAvatar');
+            if (!temp) { showToast('Select an image first'); return; }
+            // In a real backend you would have an endpoint to update avatar.
+            currentUser.avatar = temp;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            document.getElementById('userAvatar').src = temp;
+            document.getElementById('dropdownAvatar').src = temp;
+            localStorage.removeItem('tempAvatar');
+            closeImageModal();
+            showToast('Profile picture updated! 📸');
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // ========== NOTIFICATION API ==========
+        async function fetchNotifications() {
+            const token = getToken();
+            if (!token || !currentUser) return [];
+            try {
+                const res = await fetch(`${API_URL}/notifications`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    return await res.json();
+                } else {
+                    showToast('Failed to load notifications', 'error');
+                    return [];
+                }
+            } catch (err) {
+                console.error(err);
+                return [];
+            }
+        }
+
+        async function markNotificationRead(notificationId) {
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/notifications/${notificationId}/read`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    return true;
+                } else {
+                    showToast('Failed to mark as read', 'error');
+                    return false;
+                }
+            } catch (err) {
+                console.error(err);
+                return false;
+            }
+        }
+
+        async function deleteNotification(notificationId) {
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/notifications/${notificationId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    return true;
+                } else {
+                    showToast('Failed to delete notification', 'error');
+                    return false;
+                }
+            } catch (err) {
+                console.error(err);
+                return false;
+            }
+        }
+
+        async function clearAllNotifications() {
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/notifications`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    return true;
+                } else {
+                    showToast('Failed to clear notifications', 'error');
+                    return false;
+                }
+            } catch (err) {
+                console.error(err);
+                return false;
+            }
+        }
+
+        async function markAllNotificationsRead() {
+            const token = getToken();
+            // We need to mark each unread individually because there's no bulk endpoint
+            const unread = allNotifications.filter(n => !n.read);
+            let success = true;
+            for (let notif of unread) {
+                const ok = await markNotificationRead(notif._id);
+                if (!ok) success = false;
+            }
+            return success;
+        }
+
+        // ========== UPDATE BADGE (bell icon) ==========
+        async function updateNotificationBadge() {
+            const token = getToken();
+            if (!token || !currentUser) return;
+            try {
+                const res = await fetch(`${API_URL}/notifications`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const notifications = await res.json();
+                    const unread = notifications.filter(n => !n.read).length;
+                    document.getElementById('notifBadge').textContent = unread;
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        // ========== RENDER NOTIFICATIONS ==========
+        function renderNotifications() {
+            let filtered = [...allNotifications];
+            if (currentFilter === 'unread') {
+                filtered = filtered.filter(n => !n.read);
+            } else if (currentFilter === 'message') {
+                filtered = filtered.filter(n => n.type === 'message');
+            } else if (currentFilter === 'profile') {
+                filtered = filtered.filter(n => n.type === 'profile');
+            } else if (currentFilter === 'system') {
+                filtered = filtered.filter(n => n.type === 'system');
+            }
+            // Sort by date descending
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const container = document.getElementById('notificationsList');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <h3>No notifications</h3>
+                        <p>You're all caught up!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(notif => {
+                let iconClass = 'fa-bell';
+                if (notif.type === 'message') iconClass = 'fa-envelope';
+                else if (notif.type === 'profile') iconClass = 'fa-user-edit';
+                else if (notif.type === 'property') iconClass = 'fa-building';
+                else if (notif.type === 'system') iconClass = 'fa-cog';
+
+                html += `
+                    <div class="notification-card ${!notif.read ? 'unread' : ''}" data-id="${notif._id}">
+                        <div class="notification-icon"><i class="fas ${iconClass}"></i></div>
+                        <div class="notification-content">
+                            <div class="notification-title">
+                                ${escapeHtml(notif.title)}
+                                ${!notif.read ? '<span class="notification-badge">New</span>' : ''}
+                            </div>
+                            <div class="notification-message">${escapeHtml(notif.message)}</div>
+                            <div class="notification-time">
+                                <i class="far fa-clock"></i> ${formatDate(notif.date)}
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            ${!notif.read ? `<button class="mark-read-btn" onclick="markRead('${notif._id}')"><i class="fas fa-check-circle"></i> Mark read</button>` : ''}
+                            <button class="delete-btn" onclick="deleteNotif('${notif._id}')"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diff = now - date;
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)} minutes ago`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)} hours ago`;
+            if (diff < 604800000) return `${Math.floor(diff / 86400000)} days ago`;
+            return date.toLocaleDateString();
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m] || m));
+        }
+
+        // ========== ACTION HANDLERS ==========
+        async function markRead(notificationId) {
+            const success = await markNotificationRead(notificationId);
+            if (success) {
+                // Update local array
+                const notif = allNotifications.find(n => n._id === notificationId);
+                if (notif) notif.read = true;
+                renderNotifications();
+                await updateNotificationBadge();
+                showToast('Marked as read');
+            }
+        }
+
+        async function deleteNotif(notificationId) {
+            if (confirm('Delete this notification?')) {
+                const success = await deleteNotification(notificationId);
+                if (success) {
+                    allNotifications = allNotifications.filter(n => n._id !== notificationId);
+                    renderNotifications();
+                    await updateNotificationBadge();
+                    showToast('Notification deleted');
+                }
+            }
+        }
+
+        async function markAllRead() {
+            const unread = allNotifications.filter(n => !n.read);
+            if (unread.length === 0) {
+                showToast('No unread notifications');
+                return;
+            }
+            let success = true;
+            for (let notif of unread) {
+                const ok = await markNotificationRead(notif._id);
+                if (!ok) success = false;
+            }
+            if (success) {
+                allNotifications.forEach(n => n.read = true);
+                renderNotifications();
+                await updateNotificationBadge();
+                showToast('All notifications marked as read');
+            } else {
+                showToast('Some notifications could not be marked', 'error');
+            }
+        }
+
+        async function clearAll() {
+            if (confirm('Delete all your notifications? This cannot be undone.')) {
+                const success = await clearAllNotifications();
+                if (success) {
+                    allNotifications = [];
+                    renderNotifications();
+                    await updateNotificationBadge();
+                    showToast('All notifications cleared');
+                }
+            }
+        }
+
+        // ========== LOAD DATA ==========
+        async function loadNotifications() {
+            const notifs = await fetchNotifications();
+            allNotifications = notifs;
+            renderNotifications();
+            await updateNotificationBadge();
+        }
+        
+        // ========== INITIALIZATION ==========
+        async function init() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return;
+            }
+            currentUser = await fetchCurrentUser();
+            if (!currentUser) return;
+            updateProfileDropdown();
+            await loadNotifications();
+
+            // Filter tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentFilter = tab.dataset.filter;
+                    renderNotifications();
+                });
+            });
+
+            document.getElementById('markAllReadBtn').addEventListener('click', markAllRead);
+            document.getElementById('clearAllBtn').addEventListener('click', clearAll);
+        }
+        init();
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+</html>

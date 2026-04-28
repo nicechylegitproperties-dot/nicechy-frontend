@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | About Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* All styles identical to the previous version (keep as is) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        /* Header styles (same as before) */
+        header {
+            background: rgba(15, 43, 70, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 40px; width: auto; border-radius: 5px; }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 2rem; }
+        .desktop-nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #ff6a00; }
+
+        .user-menu { display: flex; align-items: center; gap: 1.5rem; }
+        .notifications { position: relative; cursor: pointer; }
+        .notifications i { font-size: 1.3rem; color: white; transition: 0.3s; }
+        .notifications:hover i { color: #ff6a00; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6a00;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+        }
+        .user-menu-container { position: relative; }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .user-profile:hover { background: rgba(255, 106, 0, 0.2); transform: scale(1.05); }
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6a00;
+        }
+        .user-profile span { font-weight: 500; color: white; }
+        .user-profile i { font-size: 0.8rem; color: #ff6a00; transition: transform 0.4s; }
+        .user-profile.active i { transform: rotate(180deg); }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 320px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255, 106, 0, 0.2);
+            overflow-y: auto;
+        }
+        .profile-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+        }
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #ff6a00;
+            cursor: pointer;
+        }
+        .change-photo-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ff6a00;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        .profile-header h3 { color: #0f2b46; margin-bottom: 0.3rem; }
+        .profile-header p { color: #666; font-size: 0.9rem; }
+        .profile-header .email { color: #ff6a00; font-size: 0.85rem; margin-top: 0.3rem; }
+        .profile-info { padding: 1rem 1.5rem; border-bottom: 1px solid #f0f0f0; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item i {
+            width: 30px;
+            height: 30px;
+            background: #fff5e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6a00;
+        }
+        .info-content { flex: 1; }
+        .info-label { font-size: 0.8rem; color: #666; }
+        .info-value { font-weight: 600; color: #0f2b46; }
+        .profile-menu { padding: 0.5rem; }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .profile-menu-item:hover { background: #fff5e6; color: #ff6a00; }
+        .profile-menu-item i { width: 20px; color: #ff6a00; }
+        .profile-menu-item.logout { color: #f44336; }
+        .profile-menu-item.logout i { color: #f44336; }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+        }
+        .modal-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-btn.upload { background: #ff6a00; color: white; }
+        .modal-btn.cancel { background: #f0f0f0; color: #333; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 101;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .mobile-nav.active { display: flex; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-nav a i { width: 24px; color: #ff6a00; }
+        .mobile-nav a.active { background: #ff6a00; }
+
+        /* Page specific styles (same as before) */
+        .hero-about {
+            background: linear-gradient(rgba(15,43,70,0.8), rgba(15,43,70,0.8)), url('images/background.jpeg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+        .hero-about h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero-about p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .about-text h2 {
+            color: #0f2b46;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        .about-text p {
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        }
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .card-mv {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .card-mv:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(255,106,0,0.1);
+        }
+        .card-mv i {
+            font-size: 3rem;
+            color: #ff6a00;
+            margin-bottom: 1rem;
+        }
+        .card-mv h3 {
+            color: #0f2b46;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .card-mv p {
+            color: #64748b;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .value-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .value-item i {
+            font-size: 2rem;
+            color: #ff6a00;
+            margin-bottom: 1rem;
+        }
+        .value-item h4 {
+            color: #0f2b46;
+            margin-bottom: 0.5rem;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .team-member {
+            text-align: center;
+        }
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #ff6a00;
+        }
+        .team-member h4 {
+            color: #0f2b46;
+            margin-bottom: 0.3rem;
+        }
+        .team-member p {
+            color: #64748b;
+        }
+        footer {
+            background: #0f2b46;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6a00;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .user-profile span { display: none; }
+            .about-grid, .mission-vision { grid-template-columns: 1fr; }
+            .hero-about h1 { font-size: 2.5rem; }
+            .container { padding: 2rem 1rem; }
+            .profile-dropdown { width: 280px; right: -20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/logo2.png" alt="NICECHI Logo" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <nav class="desktop-nav" id="desktopNav">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html" class="active">About</a>
+            <a href="contact.html">Contact</a>
+            <!-- Dynamic Login/Dashboard injected by JS -->
+        </nav>
+        <div class="user-menu">
+            <div class="notifications" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">0</span>
+            </div>
+            <div class="user-menu-container">
+                <div class="user-profile" id="userProfileBtn" onclick="toggleProfileDropdown()">
+                    <img src="" alt="User" id="userAvatar">
+                    <span id="userName">Loading...</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile" id="dropdownAvatar" onclick="openImageModal()">
+                            <div class="change-photo-btn" onclick="openImageModal()"><i class="fas fa-camera"></i></div>
+                        </div>
+                        <h3 id="dropdownFullName">Loading...</h3>
+                        <p id="dropdownRole">Loading...</p>
+                        <div class="email" id="dropdownEmail">Loading...</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item"><i class="fas fa-calendar"></i><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="memberSince">Loading...</div></div></div>
+                        <div class="info-item"><i class="fas fa-map-marker-alt"></i><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="userLocation">Lagos, Nigeria</div></div></div>
+                        <div class="info-item"><i class="fas fa-chart-line"></i><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="userLoginCount">0</div></div></div>
+                    </div>
+                    <div class="profile-menu">
+                        <div class="profile-menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> My Profile</div>
+                        <div class="profile-menu-item" onclick="window.location.href='messages.html'"><i class="fas fa-envelope"></i> Messages</div>
+                        <div class="profile-menu-item" onclick="window.location.href='wishlist.html'"><i class="fas fa-heart"></i> Wishlist</div>
+                        <div class="profile-menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="properties.html"><i class="fas fa-building"></i> Properties</a>
+            <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            <!-- Dynamic Login/Dashboard injected by JS -->
+        </nav>
+    </header>
+
+    <div class="hero-about">
+        <h1>About NICECHI</h1>
+        <p>Your trusted partner in real estate investment</p>
+    </div>
+
+    <div class="container">
+        <!-- Existing content unchanged -->
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>Founded in 2020, NICECHI LANDING SOLUTION began with a simple mission: to make land investment accessible and secure for every Nigerian. What started as a small team of real estate enthusiasts has grown into one of the most trusted land solution platforms in the country.</p>
+                <p>We believe that land is the foundation of generational wealth. Our platform connects verified sellers with serious buyers, ensuring transparency, security, and fair deals for all parties involved.</p>
+                <p>With over 500 successfully transacted properties and a network of 50+ verified sellers, we are proud to be a catalyst for wealth creation through real estate.</p>
+            </div>
+            <div class="about-image">
+                <img src="images/about-image.jpeg" alt="About NICECHI">
+            </div>
+        </div>
+
+        <div class="mission-vision">
+            <div class="card-mv">
+                <i class="fas fa-bullseye"></i>
+                <h3>Our Mission</h3>
+                <p>To democratize land investment by providing a transparent, secure, and user-friendly platform where anyone can buy or sell land with confidence.</p>
+            </div>
+            <div class="card-mv">
+                <i class="fas fa-eye"></i>
+                <h3>Our Vision</h3>
+                <p>To become the leading digital marketplace for land transactions in Africa, empowering individuals and families to build lasting wealth through real estate.</p>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color:#0f2b46; margin-bottom: 2rem;">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Integrity</h4>
+                <p>We uphold the highest standards of honesty and transparency in every transaction.</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-handshake"></i>
+                <h4>Trust</h4>
+                <p>We build lasting relationships through reliable service and verified listings.</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Growth</h4>
+                <p>We are committed to helping our clients grow their wealth through strategic land investments.</p>
+            </div>
+            <div class="value-item">
+                <i class="fas fa-users"></i>
+                <h4>Community</h4>
+                <p>We foster a community of informed investors and trustworthy sellers.</p>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color:#0f2b46; margin-bottom: 2rem;">Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="CEO">
+                <h4>Chidi Okonkwo</h4>
+                <p>Founder & CEO</p>
+            </div>
+            <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="COO">
+                <h4>Amara Nwosu</h4>
+                <p>Chief Operations Officer</p>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Head of Sales">
+                <h4>Oluwaseun Adebayo</h4>
+                <p>Head of Sales</p>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Lead Developer">
+                <h4>Sarah Johnson</h4>
+                <p>Lead Developer</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <h3>📸 Upload Profile Picture</h3>
+            <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(this)">
+            <div class="modal-buttons">
+                <button class="modal-btn upload" onclick="uploadProfileImage()">Upload</button>
+                <button class="modal-btn cancel" onclick="closeImageModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src ="js/config.js"></script>
+    <script>
+        // ========== API ==========
+        let currentUser = null;
+
+        function getToken() { return localStorage.getItem('token'); }
+
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = type === 'error' ? '#f44336' : (type === 'success' ? '#4CAF50' : '#ff6a00');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ========== AUTH ==========
+        async function fetchCurrentUser() {
+            const token = getToken();
+            if (!token) return null;
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const user = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return user;
+                } else {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('currentUser');
+                    return null;
+                }
+            } catch (err) { console.error(err); return null; }
+        }
+
+        // ========== NAVIGATION ==========
+        function updateNavigation() {
+            const desktopNav = document.getElementById('desktopNav');
+            const mobileNav  = document.getElementById('mobileNav');
+            desktopNav.querySelectorAll('.dynamic-nav').forEach(el => el.remove());
+            mobileNav.querySelectorAll('.dynamic-nav').forEach(el => el.remove());
+
+            if (currentUser) {
+                const dashLink = document.createElement('a');
+                dashLink.href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+                dashLink.textContent = 'Dashboard';
+                dashLink.className = 'dynamic-nav';
+                desktopNav.children[3].insertAdjacentElement('afterend', dashLink);
+
+                const mobileDash = document.createElement('a');
+                mobileDash.href = currentUser.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html';
+                mobileDash.innerHTML = '<i class="fas fa-tachometer-alt"></i> Dashboard';
+                mobileDash.className = 'dynamic-nav';
+                mobileNav.appendChild(mobileDash);
+
+                document.querySelector('.user-menu').style.display = 'flex';
+            } else {
+                const loginLink = document.createElement('a');
+                loginLink.href = 'login-page.html';
+                loginLink.textContent = 'Login';
+                loginLink.className = 'dynamic-nav';
+                const signupLink = document.createElement('a');
+                signupLink.href = 'login-page.html?tab=signup';
+                signupLink.textContent = 'Sign Up';
+                signupLink.className = 'dynamic-nav';
+                desktopNav.children[3].insertAdjacentElement('afterend', loginLink);
+                loginLink.insertAdjacentElement('afterend', signupLink);
+
+                const mobileLogin = document.createElement('a');
+                mobileLogin.href = 'login-page.html';
+                mobileLogin.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                mobileLogin.className = 'dynamic-nav';
+                const mobileSignup = document.createElement('a');
+                mobileSignup.href = 'login-page.html?tab=signup';
+                mobileSignup.innerHTML = '<i class="fas fa-user-plus"></i> Sign Up';
+                mobileSignup.className = 'dynamic-nav';
+                mobileNav.appendChild(mobileLogin);
+                mobileNav.appendChild(mobileSignup);
+
+                document.querySelector('.user-menu').style.display = 'none';
+            }
+        }
+
+        function updateProfileDropdown() {
+            if (!currentUser) return;
+            const avatar = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=128`;
+            document.getElementById('dropdownAvatar').src = avatar;
+            document.getElementById('dropdownFullName').textContent = currentUser.fullName;
+            document.getElementById('dropdownEmail').textContent = currentUser.email;
+            document.getElementById('dropdownRole').textContent = currentUser.role === 'seller' ? '🏢 Seller' : '🏠 Buyer';
+            document.getElementById('memberSince').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('userLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('userLoginCount').textContent = currentUser.loginCount || 1;
+            document.getElementById('userAvatar').src = avatar;
+            document.getElementById('userName').textContent = currentUser.fullName;
+        }
+
+        function toggleProfileDropdown() {
+            if (!currentUser) return;
+            document.getElementById('profileDropdown').classList.toggle('show');
+            document.getElementById('userProfileBtn').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd  = document.getElementById('profileDropdown');
+            const btn = document.getElementById('userProfileBtn');
+            if (!btn.contains(e.target) && !dd.contains(e.target)) {
+                dd.classList.remove('show');
+                btn.classList.remove('active');
+            }
+        });
+
+        async function updateNotificationBadge() {
+            const token = getToken();
+            if (!token || !currentUser) return;
+            try {
+                const res = await fetch(`${API_URL}/notifications`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (res.ok) {
+                    const notifs = await res.json();
+                    document.getElementById('notifBadge').textContent = notifs.filter(n => !n.read).length;
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        function openImageModal() { document.getElementById('imageModal').classList.add('show'); }
+        function closeImageModal() { document.getElementById('imageModal').classList.remove('show'); }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => localStorage.setItem('tempAvatar', e.target.result);
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        async function uploadProfileImage() {
+            if (!currentUser) return;
+            const temp = localStorage.getItem('tempAvatar');
+            if (!temp) { showToast('Select an image first'); return; }
+            try {
+                const res = await fetch(`${API_URL}/users/avatar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` },
+                    body: JSON.stringify({ avatar: temp })
+                });
+                if (res.ok) {
+                    currentUser.avatar = temp;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    document.getElementById('userAvatar').src = temp;
+                    document.getElementById('dropdownAvatar').src = temp;
+                    localStorage.removeItem('tempAvatar');
+                    closeImageModal();
+                    showToast('Profile picture updated! 📸', 'success');
+                } else {
+                    showToast('Failed to update photo', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error', 'error');
+            }
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.reload();
+            }, 1500);
+        }
+
+        // ========== MOBILE MENU ==========
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        mobileBtn.addEventListener('click', () => {
+            document.getElementById('mobileNav').classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // ========== INIT ==========
+        async function init() {
+            const token = getToken();
+            if (token) {
+                currentUser = await fetchCurrentUser();
+                if (currentUser) {
+                    updateProfileDropdown();
+                    await updateNotificationBadge();
+                }
+            }
+            updateNavigation();
+        }
+        init();
+    </script>
+</body>
+</html>

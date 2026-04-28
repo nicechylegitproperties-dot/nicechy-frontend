@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Keep all existing CSS exactly as provided – no changes needed */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: 40px;
+            border-radius: 8px;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-badge {
+            background: #ff6a00;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .logout-btn:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244,67,54,0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #0f2b46;
+            padding: 1rem;
+            flex-direction: column;
+            z-index: 99;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav a i {
+            width: 24px;
+            color: #ff6a00;
+        }
+
+        .mobile-nav a:hover {
+            background: #ff6a00;
+        }
+
+        .mobile-nav a:hover i {
+            color: white;
+        }
+
+        .admin-container {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            padding: 2rem 1.5rem;
+            height: calc(100vh - 80px);
+            position: sticky;
+            top: 80px;
+            overflow-y: auto;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-item i {
+            width: 24px;
+            color: #ff6a00;
+            font-size: 1.2rem;
+        }
+
+        .menu-item:hover {
+            background: #fff5e6;
+            color: #ff6a00;
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #ff6a00, #ff5500);
+            color: white;
+        }
+
+        .menu-item.active i {
+            color: white;
+        }
+
+        .menu-item span {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .menu-badge {
+            background: #ff6a00;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid #eef2f6;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6a00;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: #e6f7ff; color: #1890ff; }
+        .stat-icon.orange { background: #fff5e6; color: #ff6a00; }
+        .stat-icon.green { background: #f6ffed; color: #52c41a; }
+        .stat-icon.red { background: #ffebee; color: #f44336; }
+        .stat-icon.purple { background: #f9f0ff; color: #722ed1; }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-info .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .search-box i {
+            color: #999;
+            margin: 0 0.5rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: transparent;
+        }
+
+        .search-box button {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ff5500;
+            transform: translateY(-2px);
+        }
+
+        .pending-section {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #ff6a00;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .pending-count {
+            background: #ff6a00;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .approval-card {
+            background: #fff9f0;
+            border: 1px solid #ffe6cc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .approval-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255,106,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff6a00;
+        }
+
+        .user-details h3 {
+            color: #1e293b;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .user-details p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-details i {
+            color: #ff6a00;
+            width: 18px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-approve {
+            background: #52c41a;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-approve:hover {
+            background: #389e0d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(82,196,26,0.3);
+        }
+
+        .btn-reject {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-reject:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244,67,54,0.3);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            color: #64748b;
+            font-weight: 600;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eef2f6;
+            color: #1e293b;
+        }
+
+        .avatar-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+            border: 2px solid #ff6a00;
+        }
+
+        .status-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-approved { background: #f6ffed; color: #52c41a; }
+        .status-pending { background: #fff7e6; color: #fa8c16; }
+        .status-rejected { background: #ffebee; color: #f44336; }
+
+        .role-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .role-buyer { background: #e6f7ff; color: #1890ff; }
+        .role-seller { background: #fff5e6; color: #ff6a00; }
+        .role-admin { background: #f9f0ff; color: #722ed1; }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 3px;
+        }
+
+        .icon-btn.approve { background: #f6ffed; color: #52c41a; }
+        .icon-btn.reject { background: #ffebee; color: #f44336; }
+        .icon-btn.delete { background: #ffebee; color: #f44336; }
+        .icon-btn.read { background: #e6f7ff; color: #1890ff; }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .icon-btn.approve:hover { background: #52c41a; color: white; }
+        .icon-btn.reject:hover { background: #f44336; color: white; }
+        .icon-btn.delete:hover { background: #f44336; color: white; }
+        .icon-btn.read:hover { background: #1890ff; color: white; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            animation: modalPop 0.3s;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-icon {
+            width: 70px;
+            height: 70px;
+            background: #ffebee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #f44336;
+            font-size: 2rem;
+        }
+
+        .modal h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-user {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .modal-user img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-confirm {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background: #d32f2f;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #64748b;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            border-left: 4px solid #ff6a00;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { border-left-color: #52c41a; }
+        .toast.error { border-left-color: #f44336; }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+                padding: 1.5rem 0.5rem;
+            }
+            .sidebar .menu-item span,
+            .sidebar .menu-badge {
+                display: none;
+            }
+            .menu-item {
+                justify-content: center;
+                padding: 1rem;
+            }
+            .menu-item i {
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-actions .admin-badge span,
+            .header-actions .logout-btn span {
+                display: none;
+            }
+            .admin-badge {
+                padding: 0.5rem 1rem;
+            }
+            .logout-btn {
+                padding: 0.5rem 1rem;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .sidebar {
+                display: none;
+            }
+            .content {
+                padding: 1rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .search-box {
+                flex-direction: column;
+                border-radius: 20px;
+                padding: 1rem;
+            }
+            .search-box i {
+                display: none;
+            }
+            .search-box input {
+                width: 100%;
+                margin-bottom: 0.5rem;
+                border: 1px solid #eef2f6;
+                border-radius: 10px;
+                padding: 1rem;
+            }
+            .search-box button {
+                width: 100%;
+            }
+            .approval-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .action-buttons {
+                width: 100%;
+            }
+            .btn-approve, .btn-reject {
+                flex: 1;
+                justify-content: center;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+            .modal-user {
+                flex-direction: column;
+                text-align: center;
+            }
+            .modal-buttons {
+                flex-direction: column;
+            }
+            .toast {
+                left: 20px;
+                right: 20px;
+             bottom: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 0.8rem;
+            }
+            .stat-card {
+                padding: 1rem;
+            }
+            .stat-info .number {
+                font-size: 1.5rem;
+            }
+            .user-avatar {
+                width: 50px;
+                height: 50px;
+            }
+            .action-buttons {
+                gap: 0.5rem;
+            }
+            .btn-approve, .btn-reject {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-height: 600px) and (orientation: landscape) {
+            .sidebar {
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+            .modal-content {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI">
+            <span>NICECHI</span>
+        </div>
+        
+        <div class="header-actions">
+            <div class="admin-badge">
+                <i class="fas fa-crown"></i>
+                <span>Admin</span>
+            </div>
+            <button class="logout-btn" id="logoutButton">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a onclick="loadView('dashboard'); closeMobileMenu()"><i class="fas fa-home"></i> Dashboard</a>
+            <a onclick="loadView('pending'); closeMobileMenu()"><i class="fas fa-clock"></i> Pending Approvals</a>
+            <a onclick="loadView('buyers'); closeMobileMenu()"><i class="fas fa-user"></i> Buyers</a>
+            <a onclick="loadView('sellers'); closeMobileMenu()"><i class="fas fa-store"></i> Sellers</a>
+            <a onclick="loadView('approved'); closeMobileMenu()"><i class="fas fa-check-circle"></i> Approved</a>
+            <a onclick="loadView('rejected'); closeMobileMenu()"><i class="fas fa-times-circle"></i> Rejected</a>
+            <a onclick="loadView('messages'); closeMobileMenu()"><i class="fas fa-envelope"></i> Messages</a>
+            <a onclick="loadView('reports'); closeMobileMenu()"><i class="fas fa-flag"></i> Reports</a>
+            <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="loadView('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" onclick="loadView('pending')">
+                    <i class="fas fa-clock"></i>
+                    <span>Pending Approvals</span>
+                    <span class="menu-badge" id="pendingBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('buyers')">
+                    <i class="fas fa-user"></i>
+                    <span>Buyers</span>
+                    <span class="menu-badge" id="buyersBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('sellers')">
+                    <i class="fas fa-store"></i>
+                    <span>Sellers</span>
+                    <span class="menu-badge" id="sellersBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('approved')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Approved</span>
+                    <span class="menu-badge" id="approvedBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('rejected')">
+                    <i class="fas fa-times-circle"></i>
+                    <span>Rejected</span>
+                    <span class="menu-badge" id="rejectedBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('messages')">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="menu-badge" id="messagesBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('reports')">
+                    <i class="fas fa-flag"></i>
+                    <span>Reports</span>
+                    <span class="menu-badge" id="reportsBadge">0</span>
+                </div>
+                <div class="menu-item" onclick="loadView('campaign')">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span>Email Campaign</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <!-- Content loaded dynamically -->
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Delete User?</h3>
+            <p>This action cannot be undone.</p>
+            <div class="modal-user" id="deleteUserInfo"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="modal-btn btn-confirm" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    
+
+    <script src ="js/config.js"></script>
+    <script>
+          // ========== API CONFIGURATION ==========
+
+        // ========== GLOBAL VARIABLES ==========
+        let allUsers = [];
+        let allProperties = [];
+        let allMessages = [];
+        let deleteUserId = null;
+        let currentAdmin = null;
+
+        // ========== HELPER FUNCTIONS ==========
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function getHeaders() {
+            const token = getToken();
+            return {
+                'Content-Type': 'application/json',
+                ...(token && { 'Authorization': `Bearer ${token}` })
+            };
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ========== AUTH CHECK ==========
+        async function checkAdmin() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return false;
+            }
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const user = await res.json();
+                    if (user.role !== 'admin') {
+                        window.location.href = 'index.html';
+                        return false;
+                    }
+                    currentAdmin = user;
+                    return true;
+                } else {
+                    window.location.href = 'index.html';
+                    return false;
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+                return false;
+            }
+        }
+
+        // ========== FETCH ALL USERS ==========
+        async function fetchUsers() {
+            try {
+                const res = await fetch(`${API_URL}/admin/users`, {
+                    headers: getHeaders()
+                });
+                if (res.ok) {
+                    allUsers = await res.json();
+                } else {
+                    showToast('Failed to fetch users', 'error');
+                    allUsers = [];
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error fetching users', 'error');
+                allUsers = [];
+            }
+        }
+
+        // ========== FETCH ALL PROPERTIES ==========
+        async function fetchProperties() {
+            try {
+                const res = await fetch(`${API_URL}/properties`);
+                if (res.ok) {
+                    allProperties = await res.json();
+                } else {
+                    allProperties = [];
+                }
+            } catch (err) {
+                console.error(err);
+                allProperties = [];
+            }
+        }
+
+        // ========== FETCH CONTACT MESSAGES ==========
+        async function fetchMessages() {
+            try {
+                const res = await fetch(`${API_URL}/admin/messages`, {
+                    headers: getHeaders()
+                });
+                if (res.ok) {
+                    allMessages = await res.json();
+                } else {
+                    allMessages = [];
+                }
+            } catch (err) {
+                console.error(err);
+                allMessages = [];
+            }
+       }
+
+       async function showReports() {
+    try {
+        const res = await fetch(`${API_URL}/reports/admin`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        if (!res.ok) throw new Error('Failed to fetch reports');
+        const reports = await res.json();
+        
+        if (reports.length === 0) {
+            document.getElementById('content').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-flag"></i>
+                    <h3>No Reports</h3>
+                    <p>No properties have been reported yet.</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = `
+            <div class="section-header">
+                <h2><i class="fas fa-flag"></i> Property Reports</h2>
+                <span class="pending-count">Total: ${reports.length}</span>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Property</th>
+                            <th>Reported By</th>
+                            <th>Reason</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        for (const report of reports) {
+            const propertyLink = report.propertyId ? `<a href="property-details.html?id=${report.propertyId._id}" target="_blank">${escapeHtml(report.propertyId.title)}</a>` : 'Deleted';
+            const reporterName = report.reportedBy ? escapeHtml(report.reportedBy.fullName) : 'Unknown';
+            html += `
+                <tr>
+                    <td>${new Date(report.createdAt).toLocaleDateString()}</td>
+                    <td>${propertyLink}</td>
+                    <td>${reporterName}</td>
+                    <td>${escapeHtml(report.reason)}</td>
+                    <td>${escapeHtml(report.details || '-')}</td>
+                    <td>
+                        <select class="status-select" data-id="${report._id}" onchange="updateReportStatus('${report._id}', this.value)">
+                            <option value="pending" ${report.status === 'pending' ? 'selected' : ''}>Pending</option>
+                            <option value="reviewed" ${report.status === 'reviewed' ? 'selected' : ''}>Reviewed</option>
+                            <option value="resolved" ${report.status === 'resolved' ? 'selected' : ''}>Resolved</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="icon-btn delete" onclick="deleteReport('${report._id}')" title="Delete report"><i class="fas fa-trash"></i></button>
+                        <button class="icon-btn" style="background:#ff6a00;" onclick="deleteReportedProperty('${report.propertyId._id}', '${report._id}')" title="Delete property"><i class="fas fa-building"></i></button>
+                    </td>
+                </tr>
+            `;
+        }
+        html += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+        document.getElementById('content').innerHTML = html;
+        updateReportsBadge();
+    } catch (err) {
+        console.error(err);
+        showToast('Failed to load reports', 'error');
+    }
+}
+
+async function updateReportStatus(reportId, newStatus) {
+    try {
+        const res = await fetch(`${API_URL}/reports/${reportId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` },
+            body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) {
+            showToast('Status updated', 'success');
+            showReports();
+        } else {
+            const err = await res.json();
+            showToast(err.msg || 'Failed to update', 'error');
+        }
+    } catch (err) {
+        console.error(err);
+        showToast('Server error', 'error');
+    }
+}
+
+async function deleteReport(reportId) {
+    if (!confirm('Delete this report?')) return;
+    try {
+        const res = await fetch(`${API_URL}/reports/${reportId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        if (res.ok) {
+            showToast('Report deleted', 'success');
+            showReports();
+        } else {
+            showToast('Failed to delete', 'error');
+        }
+    } catch (err) {
+        console.error(err);
+        showToast('Server error', 'error');
+    }
+}
+
+async function deleteReportedProperty(propertyId, reportId) {
+    if (!confirm('Delete this property permanently? This will also remove all its reports.')) return;
+    try {
+        const res = await fetch(`${API_URL}/admin/properties/${propertyId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        if (res.ok) {
+            showToast('Property deleted', 'success');
+            // Also delete the report (optional, backend can cascade)
+            await fetch(`${API_URL}/reports/${reportId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${getToken()}` }
+            });
+            showReports(); // refresh
+        } else {
+            showToast('Failed to delete property', 'error');
+        }
+    } catch (err) {
+        console.error(err);
+        showToast('Server error', 'error');
+    }
+}
+
+
+async function updateReportsBadge() {
+    try {
+        const res = await fetch(`${API_URL}/reports/admin`, { headers: { 'Authorization': `Bearer ${getToken()}` } });
+        if (res.ok) {
+            const reports = await res.json();
+            const pending = reports.filter(r => r.status === 'pending').length;
+            document.getElementById('reportsBadge').textContent = pending;
+        }
+    } catch (err) {}
+}
+
+
+        // ========== UPDATE USER STATUS (approve/reject) ==========
+        async function updateUserStatus(userId, status) {
+            try {
+                const res = await fetch(`${API_URL}/admin/users/${userId}/status`, {
+                    method: 'PUT',
+                    headers: getHeaders(),
+                    body: JSON.stringify({ status })
+                });
+                if (res.ok) {
+                    showToast(`User status updated to ${status}`, 'success');
+                    await refreshData();
+                    loadView(getCurrentView());
+                } else {
+                    showToast('Failed to update status', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error', 'error');
+            }
+        }
+
+        // ========== DELETE USER ==========
+        async function deleteUser(userId) {
+            try {
+                const res = await fetch(`${API_URL}/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: getHeaders()
+                });
+                if (res.ok) {
+                    showToast('User deleted', 'success');
+                    await refreshData();
+                    loadView(getCurrentView());
+                } else {
+                    showToast('Failed to delete user', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error', 'error');
+            }
+        }
+
+        // ========== MARK MESSAGE AS READ ==========
+        async function markMessageRead(messageId) {
+            try {
+                const res = await fetch(`${API_URL}/admin/messages/${messageId}/read`, {
+                    method: 'PUT',
+                    headers: getHeaders()
+                });
+                if (res.ok) {
+                    showToast('Message marked as read', 'success');
+                    await refreshData();
+                    loadView('messages');
+                } else {
+                    showToast('Failed to update message', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ========== DELETE MESSAGE ==========
+        async function deleteMessage(messageId) {
+            if (!confirm('Delete this message?')) return;
+            try {
+                const res = await fetch(`${API_URL}/admin/messages/${messageId}`, {
+                    method: 'DELETE',
+                    headers: getHeaders()
+                });
+                if (res.ok) {
+                    showToast('Message deleted', 'success');
+                    await refreshData();
+                    loadView('messages');
+                } else {
+                    showToast('Failed to delete message', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ========== REFRESH ALL DATA ==========
+        async function refreshData() {
+            await Promise.all([fetchUsers(), fetchProperties(), fetchMessages()]);
+            updateBadges();
+        }
+
+        function updateBadges() {
+            const pending = allUsers.filter(u => u.role === 'seller' && u.status === 'pending').length;
+            const buyers = allUsers.filter(u => u.role === 'buyer').length;
+            const sellers = allUsers.filter(u => u.role === 'seller').length;
+            const approved = allUsers.filter(u => u.role === 'seller' && u.status === 'approved').length;
+            const rejected = allUsers.filter(u => u.status === 'rejected').length;
+            const unreadMessages = allMessages.filter(m => !m.read).length;
+
+            document.getElementById('pendingBadge').textContent = pending;
+            document.getElementById('buyersBadge').textContent = buyers;
+            document.getElementById('sellersBadge').textContent = sellers;
+            document.getElementById('approvedBadge').textContent = approved;
+            document.getElementById('rejectedBadge').textContent = rejected;
+            document.getElementById('messagesBadge').textContent = unreadMessages;
+        }
+
+        function getSellerStats(sellerEmail) {
+            const sellerProperties = allProperties.filter(p => p.seller && p.seller.email === sellerEmail);
+            const totalProperties = sellerProperties.length;
+            const totalViews = sellerProperties.reduce((sum, p) => sum + (p.views || 0), 0);
+            const totalImages = sellerProperties.reduce((sum, p) => sum + (p.images?.length || 0), 0);
+            const totalVideos = sellerProperties.reduce((sum, p) => sum + (p.video ? 1 : 0), 0);
+            return { totalProperties, totalViews, totalImages, totalVideos };
+        }
+
+        // ========== VIEWS ==========
+        function showDashboard() {
+            const totalUsers = allUsers.length;
+            const buyers = allUsers.filter(u => u.role === 'buyer').length;
+            const sellers = allUsers.filter(u => u.role === 'seller').length;
+            const pending = allUsers.filter(u => u.status === 'pending').length;
+            const totalProperties = allProperties.length;
+            const totalImages = allProperties.reduce((sum, p) => sum + (p.images?.length || 0), 0);
+            const totalVideos = allProperties.filter(p => p.video).length;
+            const totalMessages = allMessages.length;
+            const unreadMessages = allMessages.filter(m => !m.read).length;
+
+            let html = `
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-users"></i></div><div class="stat-info"><h3>Total Users</h3><div class="number">${totalUsers}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-user"></i></div><div class="stat-info"><h3>Buyers</h3><div class="number">${buyers}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-store"></i></div><div class="stat-info"><h3>Sellers</h3><div class="number">${sellers}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon red"><i class="fas fa-clock"></i></div><div class="stat-info"><h3>Pending</h3><div class="number">${pending}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-building"></i></div><div class="stat-info"><h3>Properties</h3><div class="number">${totalProperties}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-images"></i></div><div class="stat-info"><h3>Images</h3><div class="number">${totalImages}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-video"></i></div><div class="stat-info"><h3>Videos</h3><div class="number">${totalVideos}</div></div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-envelope"></i></div><div class="stat-info"><h3>Messages</h3><div class="number">${totalMessages}</div>${unreadMessages > 0 ? `<small style="color:#ff6a00;">${unreadMessages} unread</small>` : ''}</div></div>
+                </div>
+            `;
+
+            const pendingSellers = allUsers.filter(u => u.role === 'seller' && u.status === 'pending');
+            if (pendingSellers.length > 0) {
+                html += `<div class="pending-section"><div class="section-header"><h2><i class="fas fa-clock"></i> Pending Approvals</h2><span class="pending-count">${pendingSellers.length}</span></div>`;
+                pendingSellers.slice(0, 3).forEach(seller => {
+                    html += `
+                        <div class="approval-card">
+                            <div class="user-info">
+                                <img src="${seller.avatar}" class="user-avatar">
+                                <div class="user-details">
+                                    <h3>${escapeHtml(seller.fullName)}</h3>
+                                    <p><i class="fas fa-envelope"></i> ${seller.email}</p>
+                                    <p><i class="fas fa-calendar"></i> Joined: ${seller.joinedDate}</p>
+                                    <p><i class="fas fa-chart-line"></i> Login Count: ${seller.loginCount || 0}</p>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn-approve" onclick="approveSeller('${seller._id}')"><i class="fas fa-check"></i> Approve</button>
+                                <button class="btn-reject" onclick="rejectSeller('${seller._id}')"><i class="fas fa-times"></i> Reject</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                if (pendingSellers.length > 3) {
+                    html += `<div style="text-align: center; margin-top: 1rem;"><button class="btn-approve" onclick="loadView('pending')" style="background: #ff6a00;">View All (${pendingSellers.length}) <i class="fas fa-arrow-right"></i></button></div>`;
+                }
+                html += `</div>`;
+            }
+            document.getElementById('content').innerHTML = html;
+        }
+
+
+        function showCampaignForm() {
+    const html = `
+        <div class="section-header">
+            <h2><i class="fas fa-envelope-open-text"></i> Send Email Campaign</h2>
+        </div>
+        <div class="form-card">
+            <div class="form-group">
+                <label>Subject *</label>
+                <input type="text" id="campaignSubject" class="modal-input" placeholder="Your email subject">
+            </div>
+            <div class="form-group">
+                <label>HTML Content *</label>
+                <textarea id="campaignContent" rows="10" class="modal-input" placeholder="<h1>Hello</h1><p>Your HTML here...</p>"></textarea>
+                <small>You can write HTML directly. Example: &lt;h1&gt;Special Offer&lt;/h1&gt;&lt;p&gt;Limited time!&lt;/p&gt;</small>
+            </div>
+            <div class="form-group">
+                <label>Preview</label>
+                <div id="previewArea" style="border:1px solid #ddd; padding:1rem; border-radius:8px; background:#f9f9f9;"></div>
+            </div>
+            <button class="modal-btn upload" onclick="sendCampaign()" style="background:#ff6a00;">Send to All Subscribers</button>
+            <div id="campaignResult" style="margin-top:1rem;"></div>
+        </div>
+    `;
+    document.getElementById('content').innerHTML = html;
+
+    // Live preview
+    const contentArea = document.getElementById('campaignContent');
+    const previewArea = document.getElementById('previewArea');
+    if (contentArea && previewArea) {
+        contentArea.addEventListener('input', () => {
+            previewArea.innerHTML = contentArea.value;
+        });
+    }
+}
+
+
+async function sendCampaign() {
+    const subject = document.getElementById('campaignSubject').value.trim();
+    const htmlContent = document.getElementById('campaignContent').value.trim();
+    if (!subject || !htmlContent) {
+        showToast('Please fill subject and content', 'error');
+        return;
+    }
+    try {
+        const res = await fetch(`${API_URL}/marketing/send-campaign`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` },
+            body: JSON.stringify({ subject, htmlContent })
+        });
+        const data = await res.json();
+        document.getElementById('campaignResult').innerHTML = `<p style="color:${res.ok ? 'green' : 'red'}">${data.msg}</p>`;
+        if (res.ok) showToast('Campaign sent!', 'success');
+        else showToast(data.msg, 'error');
+    } catch (err) {
+        console.error(err);
+        showToast('Server error', 'error');
+    }
+}
+
+
+        function showPendingApprovals() {
+            const pending = allUsers.filter(u => u.role === 'seller' && u.status === 'pending');
+            if (pending.length === 0) {
+                document.getElementById('content').innerHTML = `<div class="empty-state"><i class="fas fa-check-circle"></i><h3>No Pending Approvals</h3><p>All sellers have been processed</p></div>`;
+                return;
+            }
+            let html = `<div class="pending-section"><div class="section-header"><h2><i class="fas fa-clock"></i> Pending Approvals (${pending.length})</h2></div>`;
+            pending.forEach(seller => {
+                html += `
+                    <div class="approval-card">
+                        <div class="user-info">
+                            <img src="${seller.avatar}" class="user-avatar">
+                            <div class="user-details">
+                                <h3>${escapeHtml(seller.fullName)}</h3>
+                                <p><i class="fas fa-envelope"></i> ${seller.email}</p>
+                                <p><i class="fas fa-calendar"></i> Joined: ${seller.joinedDate}</p>
+                                <p><i class="fas fa-map-marker-alt"></i> ${seller.location}</p>
+                                <p><i class="fas fa-chart-line"></i> Login Count: ${seller.loginCount || 0}</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-approve" onclick="approveSeller('${seller._id}')"><i class="fas fa-check"></i> Approve</button>
+                            <button class="btn-reject" onclick="rejectSeller('${seller._id}')"><i class="fas fa-times"></i> Reject</button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        function showBuyers() {
+            const buyers = allUsers.filter(u => u.role === 'buyer');
+            if (buyers.length === 0) {
+                document.getElementById('content').innerHTML = `<div class="empty-state"><i class="fas fa-user-slash"></i><h3>No Buyers</h3><p>There are no buyers yet</p></div>`;
+                return;
+            }
+            let html = `<div class="table-container"><table><thead><tr><th>Buyer</th><th>Email</th><th>Location</th><th>Joined</th><th>Login Count</th><th>Actions</th></tr></thead><tbody>`;
+            buyers.forEach(b => {
+                html += `
+                    <tr>
+                        <td><img src="${b.avatar}" class="avatar-small"> ${escapeHtml(b.fullName)}</td>
+                        <td>${b.email}</td>
+                        <td>${b.location || 'N/A'}</td>
+                        <td>${b.joinedDate || 'N/A'}</td>
+                        <td>${b.loginCount || 0}</td>
+                        <td><button class="icon-btn delete" onclick="openDeleteModal('${b._id}', '${escapeHtml(b.fullName)}')"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        function showAllSellers() {
+            const sellers = allUsers.filter(u => u.role === 'seller');
+            if (sellers.length === 0) {
+                document.getElementById('content').innerHTML = `<div class="empty-state"><i class="fas fa-store-slash"></i><h3>No Sellers</h3><p>There are no sellers yet</p></div>`;
+                return;
+            }
+            let html = `<div class="table-container"><table><thead><tr><th>Seller</th><th>Email</th><th>Properties</th><th>Total Views</th><th>Images</th><th>Videos</th><th>Login Count</th><th>Status</th><th>Actions</th></tr></thead><tbody>`;
+            sellers.forEach(s => {
+                const stats = getSellerStats(s.email);
+                html += `
+                    <tr>
+                        <td><img src="${s.avatar}" class="avatar-small"> ${escapeHtml(s.fullName)}</td>
+                        <td>${s.email}</td>
+                        <td style="text-align:center;">${stats.totalProperties}</td>
+                        <td style="text-align:center;">${stats.totalViews}</td>
+                        <td style="text-align:center;">${stats.totalImages}</td>
+                        <td style="text-align:center;">${stats.totalVideos}</td>
+                        <td style="text-align:center;">${s.loginCount || 0}</td>
+                        <td><span class="status-badge status-${s.status || 'pending'}">${s.status || 'pending'}</span></td>
+                        <td>
+                            ${s.status === 'pending' ? `
+                                <button class="icon-btn approve" onclick="approveSeller('${s._id}')"><i class="fas fa-check"></i></button>
+                                <button class="icon-btn reject" onclick="rejectSeller('${s._id}')"><i class="fas fa-times"></i></button>
+                            ` : ''}
+                            <button class="icon-btn delete" onclick="openDeleteModal('${s._id}', '${escapeHtml(s.fullName)}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        function showApprovedSellers() {
+            const approved = allUsers.filter(u => u.role === 'seller' && u.status === 'approved');
+            if (approved.length === 0) {
+                document.getElementById('content').innerHTML = `<div class="empty-state"><i class="fas fa-store-slash"></i><h3>No Approved Sellers</h3><p>Approve some sellers first</p></div>`;
+                return;
+            }
+            let html = `<div class="table-container"><table><thead><tr><th>Seller</th><th>Email</th><th>Properties</th><th>Total Views</th><th>Login Count</th><th>Joined</th></tr></thead><tbody>`;
+            approved.forEach(s => {
+                const stats = getSellerStats(s.email);
+                html += `
+                    <tr>
+                        <td><img src="${s.avatar}" class="avatar-small"> ${escapeHtml(s.fullName)}</td>
+                        <td>${s.email}</td>
+                        <td style="text-align:center;">${stats.totalProperties}</td>
+                        <td style="text-align:center;">${stats.totalViews}</td>
+                        <td style="text-align:center;">${s.loginCount || 0}</td>
+                        <td>${s.joinedDate || 'N/A'}</td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        function showRejectedUsers() {
+            const rejected = allUsers.filter(u => u.status === 'rejected');
+            if (rejected.length === 0) {
+                document.getElementById('content').innerHTML = `<div class="empty-state"><i class="fas fa-check-circle"></i><h3>No Rejected Users</h3><p>All good!</p></div>`;
+                return;
+            }
+            let html = `<div class="table-container"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Login Count</th><th>Actions</th></tr></thead><tbody>`;
+            rejected.forEach(u => {
+                html += `
+                    <tr>
+                        <td><img src="${u.avatar}" class="avatar-small"> ${escapeHtml(u.fullName)}</td>
+                        <td>${u.email}</td>
+                        <td><span class="role-badge role-${u.role}">${u.role}</span></td>
+                        <td>${u.loginCount || 0}</td>
+                        <td><button class="icon-btn delete" onclick="openDeleteModal('${u._id}', '${escapeHtml(u.fullName)}')"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        function showMessages() {
+            if (allMessages.length === 0) {
+                document.getElementById('content').innerHTML = `<div class="empty-state"><i class="fas fa-envelope-open-text"></i><h3>No Messages</h3><p>No contact messages received yet.</p></div>`;
+                return;
+            }
+            let html = `<div class="section-header"><h2>Contact Messages</h2><span class="pending-count">Total: ${allMessages.length}</span></div><div class="table-container"><table><thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead><tbody>`;
+            allMessages.sort((a,b) => new Date(b.date) - new Date(a.date)).forEach(msg => {
+                html += `
+                    <tr>
+                        <td>${msg.date}</td>
+                        <td>${escapeHtml(msg.name)}</td>
+                        <td>${msg.email}</td>
+                        <td>${escapeHtml(msg.subject)}</td>
+                        <td style="max-width:300px; white-space:normal;">${escapeHtml(msg.message)}</td>
+                        <td><span class="status-badge status-${msg.read ? 'approved' : 'pending'}">${msg.read ? 'Read' : 'Unread'}</span></td>
+                        <td>
+                            ${!msg.read ? `<button class="icon-btn read" onclick="markMessageRead('${msg._id}')"><i class="fas fa-check-circle"></i></button>` : ''}
+                            <button class="icon-btn delete" onclick="deleteMessage('${msg._id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        // ========== ACTION WRAPPERS ==========
+        function approveSeller(userId) {
+            updateUserStatus(userId, 'approved');
+        }
+        function rejectSeller(userId) {
+            updateUserStatus(userId, 'rejected');
+        }
+
+        function openDeleteModal(userId, userName) {
+            deleteUserId = userId;
+            const modal = document.getElementById('deleteModal');
+            const info = document.getElementById('deleteUserInfo');
+            info.innerHTML = `<div><strong>${escapeHtml(userName)}</strong><br><small>ID: ${userId}</small></div>`;
+            modal.classList.add('show');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('show');
+            deleteUserId = null;
+        }
+
+        async function confirmDelete() {
+            if (!deleteUserId) return;
+            await deleteUser(deleteUserId);
+            closeDeleteModal();
+        }
+
+        let currentView = 'dashboard';
+        function getCurrentView() {
+            const activeItem = document.querySelector('.menu-item.active');
+            if (activeItem) {
+                const span = activeItem.querySelector('span');
+                if (span) return span.textContent.toLowerCase().replace(' ', '');
+            }
+            return currentView;
+        }
+
+        async function loadView(view) {
+            currentView = view;
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            const menuItems = document.querySelectorAll('.menu-item');
+            for (let item of menuItems) {
+                if (item.querySelector('span') && item.querySelector('span').textContent.toLowerCase().includes(view)) {
+                    item.classList.add('active');
+                    break;
+                }
+            }
+            await refreshData();
+            switch(view) {
+                case 'dashboard': showDashboard(); break;
+                case 'pending': showPendingApprovals(); break;
+                case 'buyers': showBuyers(); break;
+                case 'sellers': showAllSellers(); break;
+                case 'approved': showApprovedSellers(); break;
+                case 'rejected': showRejectedUsers(); break;
+                case 'messages': showMessages(); break;
+                case 'reports': showReports(); break;
+                case 'campaign':showCampaignForm(); break;
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // ========== INITIALIZATION ==========
+        async function init() {
+            const isAdmin = await checkAdmin();
+            if (!isAdmin) return;
+            await refreshData();
+            loadView('dashboard');
+        }
+        init();
+
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        function closeMobileMenu() {
+            mobileNav.classList.remove('active');
+            const icon = mobileBtn.querySelector('i');
+            if (icon) {
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            }
+        }
+        document.getElementById('logoutButton').addEventListener('click', logout);
+    </script>
+</body>
+</html>

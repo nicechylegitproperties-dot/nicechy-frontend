@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Messages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== Base Styles ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 10px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .back-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: #ff5500;
+            transform: translateX(-5px);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .tab.active {
+            background: #ff6a00;
+            color: white;
+        }
+
+        /* Conversations List */
+        .conversations-list {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .conversation-item {
+            display: flex;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .conversation-item:hover {
+            background: #fff5e6;
+            transform: translateX(5px);
+        }
+        .conversation-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 2px solid #ff6a00;
+        }
+        .conversation-info {
+            flex: 1;
+        }
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .conversation-name {
+            font-weight: bold;
+            color: #0f2b46;
+        }
+        .conversation-time {
+            color: #999;
+            font-size: 0.8rem;
+        }
+        .conversation-preview {
+            color: #666;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .unread-badge {
+            background: #ff6a00;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Chat Container */
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            height: 70vh;
+        }
+        .chat-header {
+            padding: 15px;
+            background: #f8fafc;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-back {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #ff6a00;
+        }
+        .chat-info {
+            flex: 1;
+        }
+        .chat-name {
+            font-weight: bold;
+            color: #0f2b46;
+            font-size: 1.1rem;
+        }
+        .chat-property {
+            font-size: 0.8rem;
+            color: #ff6a00;
+        }
+        .messages-area {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            display: flex;
+            max-width: 80%;
+        }
+        .message.sent {
+            align-self: flex-end;
+            justify-content: flex-end;
+        }
+        .message.received {
+            align-self: flex-start;
+        }
+        .message-bubble {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        .message.sent .message-bubble {
+            background: #ff6a00;
+            color: white;
+        }
+        .message-time {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 4px;
+            text-align: right;
+        }
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+        .chat-input:focus {
+            border-color: #ff6a00;
+        }
+        .send-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            width: 50px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            background: white;
+            border-radius: 15px;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            color: #ff6a00;
+            opacity: 0.5;
+            margin-bottom: 10px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+        }
+        .toast.show {
+            display: block;
+            animation: slideUp 0.3s;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">NICECHI</div>
+        <a href="javascript:history.back()" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('messages')">Messages</button>
+        <button class="tab" onclick="switchTab('inquiries')">Inquiries</button>
+    </div>
+
+    <div id="conversationsList" class="conversations-list"></div>
+    <div id="chatContainer" class="chat-container"></div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== Messaging System =====
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) window.location.href = 'index.html';
+
+        let conversations = [];
+        let activeConversation = null;
+
+        // Load conversations from localStorage
+        function loadConversations() {
+            const stored = localStorage.getItem('conversations');
+            conversations = stored ? JSON.parse(stored) : [];
+            // Filter conversations involving current user
+            conversations = conversations.filter(c => c.participants.includes(currentUser.email));
+            // Sort by last message time descending
+            conversations.sort((a,b) => new Date(b.lastMessageTime) - new Date(a.lastMessageTime));
+        }
+
+        function saveConversations() {
+            localStorage.setItem('conversations', JSON.stringify(conversations));
+        }
+
+        // Get messages for a conversation
+        function getMessages(convId) {
+            const stored = localStorage.getItem(`messages_${convId}`);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveMessages(convId, messages) {
+            localStorage.setItem(`messages_${convId}`, JSON.stringify(messages));
+        }
+
+        // Get the other participant's email
+        function getOtherParticipant(conv) {
+            return conv.participants.find(p => p !== currentUser.email);
+        }
+
+        // Get user details from localStorage (users array)
+        function getUserByEmail(email) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            return users.find(u => u.email === email);
+        }
+
+        // Get property details
+        function getPropertyById(propertyId) {
+            const properties = JSON.parse(localStorage.getItem('properties')) || [];
+            return properties.find(p => p.id === propertyId);
+        }
+
+        // Display conversations list
+        function displayConversations() {
+            const container = document.getElementById('conversationsList');
+            if (!conversations.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comments"></i>
+                        <h3>No Messages Yet</h3>
+                        <p>When you contact sellers or receive inquiries, they'll appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            conversations.forEach(conv => {
+                const otherEmail = getOtherParticipant(conv);
+                const otherUser = getUserByEmail(otherEmail);
+                const name = otherUser ? (otherUser.fullName || otherUser.firstName) : otherEmail;
+                const avatar = otherUser ? (otherUser.avatar || `https://ui-avatars.com/api/?name=${name}`) : `https://ui-avatars.com/api/?name=${name}`;
+                const property = getPropertyById(conv.propertyId);
+                const propertyTitle = property ? property.title : conv.propertyTitle;
+
+                const unread = conv.unreadCount?.[currentUser.email] || 0;
+
+                html += `
+                    <div class="conversation-item" onclick="openChat(${conv.id})">
+                        <img src="${avatar}" class="conversation-avatar">
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <span class="conversation-name">${name}</span>
+                                <span class="conversation-time">${formatTime(conv.lastMessageTime)}</span>
+                            </div>
+                            <div class="conversation-preview">
+                                ${conv.lastMessage}
+                                ${unread > 0 ? `<span class="unread-badge">${unread}</span>` : ''}
+                            </div>
+                            <small style="color:#ff6a00;">Property: ${propertyTitle}</small>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            if (date.toDateString() === now.toDateString()) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } else {
+                return date.toLocaleDateString();
+            }
+        }
+
+        // Open a conversation
+        function openChat(convId) {
+            activeConversation = conversations.find(c => c.id === convId);
+            if (!activeConversation) return;
+
+            // Mark as read for current user
+            if (!activeConversation.unreadCount) activeConversation.unreadCount = {};
+            activeConversation.unreadCount[currentUser.email] = 0;
+            saveConversations();
+
+            // Load messages
+            const messages = getMessages(convId);
+
+            const otherEmail = getOtherParticipant(activeConversation);
+            const otherUser = getUserByEmail(otherEmail);
+            const name = otherUser ? (otherUser.fullName || otherUser.firstName) : otherEmail;
+            const avatar = otherUser ? (otherUser.avatar || `https://ui-avatars.com/api/?name=${name}`) : `https://ui-avatars.com/api/?name=${name}`;
+            const property = getPropertyById(activeConversation.propertyId);
+            const propertyTitle = property ? property.title : activeConversation.propertyTitle;
+
+            document.getElementById('conversationsList').style.display = 'none';
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.style.display = 'flex';
+
+            chatContainer.innerHTML = `
+                <div class="chat-header">
+                    <div class="chat-back" onclick="closeChat()">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                    <img src="${avatar}" class="chat-avatar">
+                    <div class="chat-info">
+                        <div class="chat-name">${name}</div>
+                        <div class="chat-property">${propertyTitle}</div>
+                    </div>
+                </div>
+                <div class="messages-area" id="messagesArea">
+                    ${messages.map(msg => `
+                        <div class="message ${msg.sender === currentUser.email ? 'sent' : 'received'}">
+                            <div class="message-bubble">
+                                ${msg.text}
+                                <div class="message-time">${formatTime(msg.time)}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+                    <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            `;
+
+            // Scroll to bottom
+            setTimeout(() => {
+                const area = document.getElementById('messagesArea');
+                area.scrollTop = area.scrollHeight;
+            }, 100);
+        }
+
+        function closeChat() {
+            document.getElementById('chatContainer').style.display = 'none';
+            document.getElementById('conversationsList').style.display = 'block';
+            loadConversations();
+            displayConversations();
+            activeConversation = null;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text || !activeConversation) return;
+
+            const messages = getMessages(activeConversation.id);
+            const newMsg = {
+                id: Date.now(),
+                text: text,
+                sender: currentUser.email,
+                time: new Date().toISOString(),
+                read: false
+            };
+            messages.push(newMsg);
+            saveMessages(activeConversation.id, messages);
+
+            // Update conversation last message
+            activeConversation.lastMessage = text;
+            activeConversation.lastMessageTime = newMsg.time;
+            // Mark unread for other participant
+            const otherEmail = getOtherParticipant(activeConversation);
+            if (!activeConversation.unreadCount) activeConversation.unreadCount = {};
+            activeConversation.unreadCount[otherEmail] = (activeConversation.unreadCount[otherEmail] || 0) + 1;
+            saveConversations();
+
+            // Add message to UI
+            const area = document.getElementById('messagesArea');
+            area.innerHTML += `
+                <div class="message sent">
+                    <div class="message-bubble">
+                        ${text}
+                        <div class="message-time">${formatTime(newMsg.time)}</div>
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function switchTab(tab) {
+            if (tab === 'messages') {
+                loadConversations();
+                displayConversations();
+                closeChat();
+            } else {
+                showToast('Inquiries feature coming soon');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // ===== Create a new conversation (called from properties page) =====
+        window.startConversation = function(sellerEmail, propertyId, propertyTitle) {
+            // Check if conversation already exists
+            let existing = conversations.find(c => 
+                c.participants.includes(currentUser.email) && 
+                c.participants.includes(sellerEmail) &&
+                c.propertyId === propertyId
+            );
+            if (existing) {
+                openChat(existing.id);
+            } else {
+                // Create new conversation
+                const newId = Date.now();
+                const newConv = {
+                    id: newId,
+                    participants: [currentUser.email, sellerEmail],
+                    propertyId: propertyId,
+                    propertyTitle: propertyTitle,
+                    lastMessage: 'No messages yet',
+                    lastMessageTime: new Date().toISOString(),
+                    unreadCount: { [sellerEmail]: 1 } // mark unread for seller
+                };
+                conversations.push(newConv);
+                saveConversations();
+                openChat(newId);
+            }
+        };
+
+        // Initial load
+        loadConversations();
+        displayConversations();
+    </script>
+</body>
+</html>

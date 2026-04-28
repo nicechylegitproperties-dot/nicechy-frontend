@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Premium Real Estate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #0f2b46;
+            position: relative;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* ===== LIVE ANIMATED BACKGROUND ===== */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, #0f2b46, #1e3a5f, #2c4a7a, #1e3a5f, #0f2b46);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 106, 0, 0.1);
+            border-radius: 50%;
+            filter: blur(60px);
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            background: rgba(255, 106, 0, 0.15);
+            animation: float1 25s infinite;
+        }
+
+        .shape2 {
+            width: 400px;
+            height: 400px;
+            bottom: 10%;
+            right: 5%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float2 30s infinite;
+        }
+
+        .shape3 {
+            width: 250px;
+            height: 250px;
+            top: 40%;
+            right: 20%;
+            background: rgba(255, 106, 0, 0.1);
+            animation: float3 20s infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, 50px) scale(1.1); }
+            66% { transform: translate(-30px, 70px) scale(0.9); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-70px, -30px) scale(1.2); }
+            66% { transform: translate(50px, -60px) scale(0.8); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.1); }
+            66% { transform: translate(-50px, 30px) scale(0.9); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: particleFloat 10s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            from {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 1;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: relative;
+            z-index: 100;
+            background: rgba(15, 43, 70, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            filter: drop-shadow(0 4px 10px rgba(255, 106, 0, 0.3));
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .desktop-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6a00;
+            transition: width 0.3s;
+        }
+
+        .desktop-nav a:hover {
+            color: #ff6a00;
+        }
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        .desktop-nav a.active {
+            color: #ff6a00;
+        }
+
+        .desktop-nav a.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(15, 43, 70, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            flex-direction: column;
+            gap: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 99;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mobile-nav a i {
+            width: 24px;
+            color: #ff6a00;
+        }
+
+        .mobile-nav a.active {
+            background: #ff6a00;
+        }
+
+        .mobile-nav a.active i {
+            color: white;
+        }
+
+        /* ===== MAIN AUTH CONTAINER ===== */
+        .auth-container {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 160px);
+        }
+
+        /* Auth Card */
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 520px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 106, 0, 0.3);
+            animation: cardFloat 4s ease infinite;
+            margin: auto;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Form Container */
+        .form-container {
+            position: relative;
+            width: 100%;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 5px;
+            scrollbar-width: thin;
+            scrollbar-color: #ff6a00 #f0f0f0;
+        }
+
+        .form-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .form-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .form-container::-webkit-scrollbar-thumb {
+            background: #ff6a00;
+            border-radius: 10px;
+        }
+
+        /* Both Forms */
+        #loginForm, #signupForm {
+            width: 100%;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+
+        #loginForm {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            z-index: 2;
+            display: block;
+        }
+
+        #signupForm {
+            opacity: 0;
+            transform: translateX(30px) scale(0.95);
+            z-index: 1;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        #loginForm.hidden {
+            opacity: 0;
+            transform: translateX(-30px) scale(0.95);
+            z-index: 1;
+            display: none;
+            position: absolute;
+        }
+
+        #signupForm.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            z-index: 2;
+            display: block;
+            position: relative;
+        }
+
+        /* Form Headers */
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 2.2rem;
+            color: #0f2b46;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.4rem;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        label i {
+            color: #ff6a00;
+            width: 20px;
+        }
+
+        /* Input Wrapper */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            z-index: 1;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid #e0e0e0;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: #ffffff;
+            font-family: inherit;
+        }
+
+        .input-wrapper select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            border-color: #ff6a00;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.1);
+        }
+
+        .input-wrapper:focus-within .input-icon {
+            color: #ff6a00;
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: #ff6a00;
+        }
+
+        /* Role Selection */
+        .role-selection {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .role-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .role-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .role-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0;
+        }
+
+        .role-option input[type="radio"]:checked + label {
+            border-color: #ff6a00;
+            background: #fff5e6;
+        }
+
+        .role-option label i {
+            font-size: 2rem;
+            color: #ff6a00;
+            margin-bottom: 0.5rem;
+            width: auto;
+        }
+
+        .role-option label span {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .role-option label small {
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Form Options */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0 1.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .remember-me, .terms {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .remember-me input, .terms input {
+            width: 16px;
+            height: 16px;
+            accent-color: #ff6a00;
+        }
+
+        .terms a {
+            color: #ff6a00;
+            text-decoration: none;
+        }
+
+        .forgot-password {
+            color: #ff6a00;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Auth Button */
+        .auth-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6a00, #ff5500);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0.5rem 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px -5px rgba(255, 106, 0, 0.3);
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(255, 106, 0, 0.4);
+        }
+
+        /* Social Auth */
+        .social-auth {
+            text-align: center;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .social-auth p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .social-auth p::before,
+        .social-auth p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff6a00, transparent);
+        }
+
+        .social-auth p::before {
+            left: 0;
+        }
+
+        .social-auth p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.4s;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon.google { background: #DB4437; }
+        .social-icon.facebook { background: #4267B2; }
+        .social-icon.twitter { background: #1DA1F2; }
+
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.1);
+        }
+
+        /* Toggle Buttons */
+        .toggle-form {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .toggle-form p {
+            color: #666;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            color: #ff6a00;
+            background: none;
+            border: 2px solid #ff6a00;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px 24px;
+            border-radius: 40px;
+            transition: all 0.3s;
+            min-width: 130px;
+        }
+
+        .toggle-btn:hover {
+            background: #ff6a00;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Name Row */
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            background: rgba(15, 43, 70, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+            width: 100%;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0f2b46;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            transition: all 0.3s;
+            transform: translateY(100px);
+            opacity: 0;
+            border-left: 4px solid #ff6a00;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .auth-card {
+                padding: 1.8rem;
+            }
+
+            .form-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .name-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .role-selection {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .toggle-form p {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .toggle-btn {
+                width: 100%;
+            }
+
+            .toast {
+                left: 20px;
+                right: 20px;
+                text-align: center;
+            }
+        }
+
+         @media (max-width: 480px) {
+            .auth-card {
+                padding: 1.5rem;
+            }
+
+            .form-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+        /* FORCE FOOTER TO BOTTOM */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.auth-container {
+    flex: 1 0 auto; /* This makes it grow to fill space */
+}
+
+footer {
+    flex-shrink: 0; /* Prevents footer from shrinking */
+    width: 100%;
+}
+
+   /* Additional style for phone number field */
+        .phone-group {
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== LIVE ANIMATED BACKGROUND ===== -->
+    <div class="animated-bg">
+        <div class="bg-gradient"></div>
+        <div class="floating-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6a00'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        
+        <nav class="desktop-nav">
+            <a href="#" class="active">Home</a>
+            <a href="#">Properties</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Login</a>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-building"></i> Properties</a>
+            <a href="#"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#"><i class="fas fa-user"></i> Login</a>
+        </nav>
+    </header>
+
+    <!-- ===== MAIN AUTH SECTION ===== -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="form-container">
+                <!-- ===== LOGIN FORM ===== -->
+                <div id="loginForm">
+                    <div class="form-header">
+                        <h2>Welcome Back! 👋</h2>
+                        <p>Sign in to your account</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); handleLogin()">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                                <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe"> <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </form>
+
+                    <div class="social-auth">
+                        <p>Or continue with</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon google"><i class="fab fa-google"></i></a>
+                            <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- SIGN UP BUTTON -->
+                    <div class="toggle-form">
+                        <p>
+                            Don't have an account? 
+                            <button class="toggle-btn" onclick="showSignup()">
+                                Sign up now
+                            </button>
+                        </p>
+                    </div>
+                </div>
+
+                 <!-- SIGNUP FORM - UPDATED WITH PHONE NUMBER -->
+                <div id="signupForm">
+                    <div class="form-header">
+                        <h2>Create Account ✨</h2>
+                        <p>Join NICECHI today</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); handleSignup()">
+                        <div class="name-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> First Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="firstName" placeholder="John" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Last Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="lastName" placeholder="Doe" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="signupEmail" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <!-- PHONE NUMBER FIELD - NEW -->
+                        <div class="form-group phone-group" id="phoneField">
+                            <label><i class="fas fa-phone"></i> Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phoneNumber" placeholder="e.g., 08012345678">
+                            </div>
+                            <small style="color: #666; display: block; margin-top: 5px;">Required for sellers</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="signupPassword" placeholder="Create password" required>
+                                <i class="fas fa-eye password-toggle" onclick="togglePassword('signupPassword', this)"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                                <i class="fas fa-eye password-toggle" onclick="togglePassword('confirmPassword', this)"></i>
+                            </div>
+                        </div>
+
+                        <!-- ROLE SELECTION -->
+                        <div class="form-group">
+                            <label><i class="fas fa-user-tag"></i> I want to:</label>
+                            <div class="role-selection">
+                                <div class="role-option">
+                                    <input type="radio" name="role" id="roleBuyer" value="buyer" checked onclick="togglePhoneField()">
+                                    <label for="roleBuyer">
+                                        <i class="fas fa-user"></i>
+                                        <span>Buy a Property</span>
+                                        <small>I'm looking to invest</small>
+                                    </label>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" name="role" id="roleSeller" value="seller" onclick="togglePhoneField()">
+                                    <label for="roleSeller">
+                                        <i class="fas fa-store"></i>
+                                        <span>Sell a Property</span>
+                                        <small>I have land to sell</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="terms">
+                                <input type="checkbox" id="termsCheckbox" required> 
+                                <span>I agree to the <a href="#">Terms of Service</a></span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+
+                    <div class="social-auth">
+                        <p>Or sign up with</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon google"><i class="fab fa-google"></i></a>
+                            <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- SIGN IN BUTTON -->
+                    <div class="toggle-form">
+                        <p>
+                            Already have an account? 
+                            <button class="toggle-btn" onclick="showLogin()">
+                                Sign in
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p>
+    </footer>
+    
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== DEBUG: Check localStorage on page load =====
+console.log('🔍 Current localStorage users:', JSON.parse(localStorage.getItem('users') || '[]'));
+console.log('🔍 Current logged in user:', JSON.parse(localStorage.getItem('currentUser') || 'null'));
+
+
+        // ===== FORCE CREATE ADMIN ACCOUNT ON PAGE LOAD =====
+(function() {
+    console.log('🔧 Checking/Creating admin account...');
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    
+    // Check if admin exists
+    const adminExists = users.some(u => u.role === 'admin');
+    
+    if (!adminExists) {
+        console.log('👑 Creating new admin account...');
+        const admin = {
+            firstName: 'Admin',
+            lastName: 'User',
+            fullName: 'Admin User',
+            email: 'admin@nicechi.com',
+            password: 'admin123',
+            role: 'admin',
+            status: 'approved',
+            joinedDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+            location: 'Lagos, Nigeria',
+            avatar: 'https://ui-avatars.com/api/?name=Admin+User&background=ff6a00&color=fff&size=128'
+        };
+        users.push(admin);
+        localStorage.setItem('users', JSON.stringify(users));
+        console.log('✅ Admin account created successfully!');
+        console.log('📧 Email: admin@nicechi.com');
+        console.log('🔑 Password: admin123');
+    } else {
+        console.log('✅ Admin account already exists');
+        
+        // Find and log admin details for debugging
+        const admin = users.find(u => u.role === 'admin');
+        if (admin) {
+            console.log('📧 Admin email:', admin.email);
+            console.log('🔑 Admin password:', admin.password);
+        }
+    }
+})();
+
+     // ===== TOGGLE PHONE FIELD BASED ON ROLE =====
+        function togglePhoneField() {
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const phoneField = document.getElementById('phoneField');
+            const phoneInput = document.getElementById('phoneNumber');
+            
+            if (role === 'seller') {
+                phoneField.style.display = 'block';
+                phoneInput.required = true;
+            } else {
+                phoneField.style.display = 'none';
+                phoneInput.required = false;
+                phoneInput.value = '';
+            }
+        }
+            // ===== INITIAL TOGGLE ON PAGE LOAD =====
+        window.onload = function() {
+            // ... existing initialization ...
+            togglePhoneField();
+        };
+        
+        
+        // ===== CREATE PARTICLES =====
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = 5 + Math.random() * 10 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // ===== GET ELEMENTS =====
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+        const toast = document.getElementById('toast');
+
+        // ===== CHECK FOR EXISTING SESSION =====
+        window.onload = function() {
+            createParticles();
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                redirectToDashboard(user.role);
+                return;
+            }
+            
+            // Set initial form states
+            loginForm.style.opacity = '1';
+            loginForm.style.transform = 'translateX(0) scale(1)';
+            loginForm.style.display = 'block';
+            loginForm.classList.remove('hidden');
+            
+            signupForm.style.opacity = '0';
+            signupForm.style.transform = 'translateX(30px) scale(0.95)';
+            signupForm.style.display = 'none';
+            signupForm.classList.remove('active');
+            
+            showToast('Welcome to NICECHI! 👋', 'info');
+        };
+
+        // ===== SHOW LOGIN =====
+        function showLogin() {
+            signupForm.classList.remove('active');
+            signupForm.style.opacity = '0';
+            signupForm.style.transform = 'translateX(30px) scale(0.95)';
+            signupForm.style.display = 'none';
+            
+            loginForm.classList.remove('hidden');
+            loginForm.style.opacity = '1';
+            loginForm.style.transform = 'translateX(0) scale(1)';
+            loginForm.style.display = 'block';
+            
+            showToast('Switched to Login', 'info');
+        }
+
+        // ===== SHOW SIGNUP =====
+        function showSignup() {
+            loginForm.classList.add('hidden');
+            loginForm.style.opacity = '0';
+            loginForm.style.transform = 'translateX(-30px) scale(0.95)';
+            loginForm.style.display = 'none';
+            
+            signupForm.classList.add('active');
+            signupForm.style.opacity = '1';
+            signupForm.style.transform = 'translateX(0) scale(1)';
+            signupForm.style.display = 'block';
+            
+            showToast('Switched to Signup', 'info');
+        }
+
+        // ===== PASSWORD TOGGLE =====
+        function togglePassword(inputId, element) {
+            const input = document.getElementById(inputId);
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                element.classList.remove('fa-eye');
+                element.classList.add('fa-eye-slash');
+                element.style.color = '#ff6a00';
+            } else {
+                input.type = 'password';
+                element.classList.remove('fa-eye-slash');
+                element.classList.add('fa-eye');
+                element.style.color = '#999';
+            }
+        }
+
+// ===== UPDATED HANDLE SIGNUP =====
+        function handleSignup() {
+            // Get form values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const termsChecked = document.getElementById('termsCheckbox').checked;
+            
+            // Validation
+            if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Validate phone for sellers
+            if (role === 'seller' && !phone) {
+                showToast('Phone number is required for sellers', 'error');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                showToast('Please enter a valid email', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+            
+            if (!termsChecked) {
+                showToast('Please accept the Terms of Service', 'error');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                showToast('Email already registered!', 'error');
+                return;
+            }
+            
+            // Create user object with phone number
+            const user = {
+                firstName: firstName,
+                lastName: lastName,
+                fullName: firstName + ' ' + lastName,
+                email: email,
+                phone: role === 'seller' ? phone : '',
+                password: password,
+                role: role,
+                status: role === 'seller' ? 'pending' : 'approved',
+                joinedDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                location: 'Lagos, Nigeria',
+                avatar: `https://ui-avatars.com/api/?name=${firstName}+${lastName}&background=ff6a00&color=fff&size=128`,
+                // Seller stats
+                totalProperties: 0,
+                totalViews: 0,
+                totalImages: 0,
+                totalVideos: 0
+            };
+            
+            // Save to localStorage
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Show appropriate message
+            if (role === 'seller') {
+                showToast('Account created! Waiting for admin approval. You will be notified when approved.', 'success');
+                
+                // Clear form and stay on signup page
+                setTimeout(() => {
+                    document.getElementById('firstName').value = '';
+                    document.getElementById('lastName').value = '';
+                    document.getElementById('signupEmail').value = '';
+                    document.getElementById('phoneNumber').value = '';
+                    document.getElementById('signupPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                    document.getElementById('termsCheckbox').checked = false;
+                }, 2000);
+            } else {
+                // Auto login for buyers
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showToast('Account created successfully! 🎉', 'success');
+                
+                setTimeout(() => {
+                    redirectToDashboard(role);
+                }, 1500);
+            }
+        }
+
+// ===== HANDLE LOGIN =====
+function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const rememberMe = document.getElementById('rememberMe')?.checked || false;
+    
+    console.log('🔐 Login attempt:', { email, password });
+    
+    if (!email || !password) {
+        showToast('Please fill in all fields', 'error');
+        return;
+    }
+    
+    // Get users from localStorage
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    
+    // DEBUG: Log all users for troubleshooting
+    console.log('📋 All registered users:', users.map(u => ({ 
+        email: u.email, 
+        role: u.role, 
+        status: u.status 
+    })));
+    
+    // Find user with matching email and password
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (!user) {
+        console.log('❌ No matching user found');
+        
+        // Special check for admin
+        const adminExists = users.some(u => u.role === 'admin');
+        if (email === 'admin@nicechi.com' && !adminExists) {
+            console.log('⚠️ Admin account missing - creating it now');
+            // Create admin on the fly
+            const admin = {
+                firstName: 'Admin',
+                lastName: 'User',
+                fullName: 'Admin User',
+                email: 'admin@nicechi.com',
+                password: 'admin123',
+                role: 'admin',
+                status: 'approved',
+                joinedDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                location: 'Lagos, Nigeria',
+                avatar: 'https://ui-avatars.com/api/?name=Admin+User&background=ff6a00&color=fff&size=128'
+            };
+            users.push(admin);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Try login again with the new admin
+            const newUser = users.find(u => u.email === email && u.password === password);
+            if (newUser) {
+                proceedWithLogin(newUser, rememberMe);
+                return;
+            }
+        }
+        
+        showToast('Invalid email or password!', 'error');
+        return;
+    }
+    
+    proceedWithLogin(user, rememberMe);
+}
+
+// ===== PROCEED WITH LOGIN (separate function) =====
+function proceedWithLogin(user, rememberMe) {
+    console.log('✅ Login successful:', user.email, 'Role:', user.role);
+    
+    // Check if seller needs approval
+    if (user.role === 'seller' && user.status === 'pending') {
+        showToast('Your account is pending admin approval. Please wait.', 'error');
+        return;
+    }
+    
+    if (user.role === 'seller' && user.status === 'rejected') {
+        showToast('Your account was rejected. Please contact support.', 'error');
+        return;
+    }
+    
+    // Save current user
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    showToast('Login successful! Welcome back! 🎉', 'success');
+    
+    // Redirect based on role
+    setTimeout(() => {
+        if (user.role === 'seller') {
+            window.location.href = 'seller-dashboard.html';
+        } else if (user.role === 'buyer') {
+            window.location.href = 'buyer-dashboard.html';
+        } else if (user.role === 'admin') {
+            window.location.href = 'admin.html';
+        } else {
+            window.location.href = 'index.html';
+        }
+    }, 1500);
+}
+
+       // ===== REDIRECT TO DASHBOARD =====
+function redirectToDashboard(role) {
+    if (role === 'seller') {
+        window.location.href = 'seller-dashboard.html';
+    } else if (role === 'buyer') {
+        window.location.href = 'buyer-dashboard.html';
+    } else if (role === 'admin') {
+        window.location.href = 'admin.html';
+    } else {
+        window.location.href = 'index.html';
+    }
+}
+        // ===== SHOW TOAST =====
+        function showToast(message, type = 'info') {
+            toast.textContent = message;
+            
+            if (type === 'success') {
+                toast.style.borderLeftColor = '#4CAF50';
+            } else if (type === 'error') {
+                toast.style.borderLeftColor = '#f44336';
+            } else {
+                toast.style.borderLeftColor = '#ff6a00';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== MOBILE MENU =====
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileNav.classList.toggle('active');
+            
+            if (mobileNav.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileNav.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileNav.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                mobileNav.classList.remove('active');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>

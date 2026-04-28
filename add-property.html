@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | Add Property</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(15,43,70,0.97);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-img { height: 40px; border-radius: 5px; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg,#fff,#ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .back-btn { display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .back-btn:hover { color: #ff6a00; }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            background: linear-gradient(135deg, #0f2b46, #1e3a5f);
+            color: white;
+            padding: 3rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 50px; background: #f8fafc; clip-path: ellipse(55% 100% at 50% 100%); }
+        .page-hero-inner { max-width: 900px; margin: 0 auto; }
+        .page-hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .page-hero h1 span { color: #ff6a00; }
+        .page-hero p { opacity: 0.8; font-size: 1rem; }
+
+        /* ===== PROGRESS STEPS ===== */
+        .progress-steps { display: flex; align-items: center; max-width: 900px; margin: 2.5rem auto 0; position: relative; }
+        .step { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1; position: relative; z-index: 1; }
+        /* Connector line drawn between steps using a wrapper pseudo on the container */
+        .step:not(:first-child)::before {
+            content: '';
+            position: absolute;
+            right: 50%;
+            left: -50%;
+            top: 17px;
+            height: 2px;
+            background: rgba(255,255,255,0.2);
+            z-index: 0;
+        }
+        .step.done::before, .step.active::before { background: #ff6a00; }
+        .step-num { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; border: 2px solid rgba(255,255,255,0.3); position: relative; z-index: 1; transition: all 0.3s; flex-shrink: 0; }
+        .step.active .step-num { background: #ff6a00; border-color: #ff6a00; }
+        .step.done .step-num { background: #52c41a; border-color: #52c41a; }
+        .step-label { font-size: 0.8rem; opacity: 0.7; white-space: nowrap; }
+        .step.active .step-label { opacity: 1; font-weight: 600; }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-wrapper { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; flex: 1; width: 100%; }
+
+        /* ===== FORM SECTIONS ===== */
+        .form-section { display: none; animation: fadeIn 0.3s ease; }
+        .form-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; margin-bottom: 1.5rem; }
+        .section-card-title { display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem; font-weight: 700; color: #0f2b46; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f5f9; }
+        .section-card-title i { width: 38px; height: 38px; background: #fff5e6; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #ff6a00; font-size: 1rem; }
+
+        /* ===== FORM FIELDS ===== */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+        .form-row.single { grid-template-columns: 1fr; }
+
+        .field-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .field-group label { font-size: 0.85rem; font-weight: 600; color: #475569; display: flex; align-items: center; gap: 0.4rem; }
+        .field-group label .req { color: #f44336; }
+        .field-group label .optional { color: #94a3b8; font-weight: 400; font-size: 0.8rem; }
+
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            padding: 0.85rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #1e293b;
+            background: white;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            font-family: inherit;
+            width: 100%;
+        }
+        .field-group input:focus, .field-group select:focus, .field-group textarea:focus { border-color: #ff6a00; box-shadow: 0 0 0 4px rgba(255,106,0,0.08); }
+        .field-group input.error, .field-group select.error, .field-group textarea.error { border-color: #f44336; box-shadow: 0 0 0 4px rgba(244,67,54,0.08); }
+        .field-group textarea { resize: vertical; min-height: 120px; }
+
+        .price-input-wrap { position: relative; }
+        .price-input-wrap span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #ff6a00; font-weight: 700; font-size: 1rem; }
+        .price-input-wrap input { padding-left: 2.2rem; }
+
+        .field-hint { font-size: 0.8rem; color: #94a3b8; margin-top: 0.2rem; }
+        .field-error { font-size: 0.8rem; color: #f44336; margin-top: 0.2rem; display: none; }
+        .field-error.show { display: block; }
+
+        /* ===== CHECKBOX GROUP ===== */
+        .checkbox-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.8rem; margin-top: 0.5rem; }
+        .checkbox-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1rem; border: 2px solid #e2e8f0; border-radius: 10px; cursor: pointer; transition: all 0.2s; user-select: none; font-size: 0.9rem; color: #475569; }
+        .checkbox-item:hover { border-color: #ffcca0; background: #fff9f5; }
+        .checkbox-item.checked { border-color: #ff6a00; background: #fff5e6; color: #ff6a00; font-weight: 600; }
+        .checkbox-item input[type="checkbox"] { display: none; }
+        .checkbox-item i { color: #ff6a00; font-size: 0.85rem; }
+
+        /* ===== IMAGE UPLOAD ===== */
+        .upload-zone { border: 2px dashed #e2e8f0; border-radius: 16px; padding: 2.5rem; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .upload-zone:hover, .upload-zone.dragover { border-color: #ff6a00; background: #fff9f5; }
+        .upload-zone input[type="file"] { display: none; }
+        .upload-zone i { font-size: 2.5rem; color: #cbd5e1; margin-bottom: 1rem; display: block; }
+        .upload-zone h4 { color: #0f2b46; margin-bottom: 0.4rem; font-size: 1rem; }
+        .upload-zone p { color: #94a3b8; font-size: 0.85rem; }
+        .upload-zone .upload-btn { display: inline-block; margin-top: 1rem; background: #ff6a00; color: white; padding: 0.6rem 1.5rem; border-radius: 30px; font-size: 0.85rem; font-weight: 600; }
+
+        .image-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+        .preview-item { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: #f1f5f9; }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+        .remove-img { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; background: rgba(244,67,54,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; font-size: 0.7rem; border: none; transition: all 0.2s; }
+        .remove-img:hover { background: #f44336; transform: scale(1.1); }
+        .main-badge { position: absolute; bottom: 5px; left: 5px; background: #ff6a00; color: white; font-size: 0.65rem; padding: 0.15rem 0.4rem; border-radius: 5px; font-weight: 700; }
+        .img-count { color: #94a3b8; font-size: 0.82rem; margin-top: 0.5rem; }
+
+        /* ===== VIDEO ===== */
+        .video-input-wrap { position: relative; }
+        .video-input-wrap i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #ff6a00; }
+        .video-input-wrap input { padding-left: 2.5rem; }
+
+        /* ===== NAV BUTTONS ===== */
+        .nav-btns { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.5rem; }
+        .btn { padding: 0.9rem 2rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.6rem; border: none; }
+        .btn-next { background: #ff6a00; color: white; }
+        .btn-next:hover { background: #ff5500; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,106,0,0.3); }
+        .btn-prev { background: white; color: #475569; border: 2px solid #e2e8f0; }
+        .btn-prev:hover { border-color: #ff6a00; color: #ff6a00; }
+        .btn-submit { background: #52c41a; color: white; }
+        .btn-submit:hover { background: #389e0d; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(82,196,26,0.3); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+        /* ===== REVIEW ===== */
+        .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .review-item { padding: 0.8rem 1rem; background: #f8fafc; border-radius: 10px; margin-bottom: 0; }
+        .r-label { font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+        .r-value { font-weight: 600; color: #0f2b46; font-size: 0.95rem; }
+        .review-images { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .review-images img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; }
+        .doc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+        .doc-tag { background: #fff5e6; color: #ff6a00; border: 1px solid #ffcca0; padding: 0.2rem 0.6rem; border-radius: 15px; font-size: 0.78rem; font-weight: 600; }
+
+        /* ===== SUCCESS ===== */
+        .success-screen { display: none; text-align: center; padding: 4rem 2rem; background: white; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); }
+        .success-screen.show { display: block; animation: fadeIn 0.5s ease; }
+        .success-icon { width: 90px; height: 90px; background: linear-gradient(135deg, #52c41a, #389e0d); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 15px 30px rgba(82,196,26,0.3); }
+        .success-icon i { font-size: 2.5rem; color: white; }
+        .success-screen h2 { font-size: 1.8rem; color: #0f2b46; margin-bottom: 0.8rem; }
+        .success-screen p { color: #64748b; margin-bottom: 2rem; }
+        .success-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ===== BLOCKED ===== */
+        .blocked-screen { display: none; text-align: center; padding: 4rem 2rem; background: white; border-radius: 24px; }
+        .blocked-screen.show { display: block; }
+        .blocked-screen .block-icon { font-size: 4rem; color: #fa8c16; margin-bottom: 1rem; }
+        .blocked-screen h2 { color: #0f2b46; margin-bottom: 0.8rem; }
+        .blocked-screen p { color: #64748b; margin-bottom: 2rem; }
+
+        /* ===== LOADING ===== */
+        .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(15,43,70,0.6); z-index: 2000; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+        .loading-overlay.show { display: flex; }
+        .spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.2); border-top-color: #ff6a00; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-overlay p { color: white; font-weight: 500; font-size: 1rem; }
+        .loading-progress { width: 220px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
+        .loading-bar { height: 100%; background: #ff6a00; border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+
+        /* ===== TOAST ===== */
+        .toast { position: fixed; bottom: 30px; right: 30px; background: #0f2b46; color: white; padding: 1rem 2rem; border-radius: 50px; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.3s; border-left: 4px solid #ff6a00; max-width: 380px; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { border-left-color: #52c41a; }
+        .toast.error { border-left-color: #f44336; }
+
+        /* ===== FOOTER ===== */
+        footer { background: #0f2b46; color: white; text-align: center; padding: 1.5rem; margin-top: auto; }
+        footer p { color: #94a3b8; font-size: 0.9rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .main-wrapper { padding: 2rem 1rem; }
+            .page-hero { padding: 2rem 5% 3rem; }
+            .page-hero h1 { font-size: 1.6rem; }
+            .step-label { display: none !important; }
+            .review-grid { grid-template-columns: 1fr; }
+            .nav-btns { flex-direction: column-reverse; }
+            .btn { width: 100%; justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .section-card { padding: 1.2rem; }
+            .checkbox-group { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <img src="images/logo2.png" alt="NICECHI" class="logo-img">
+            <span class="logo-text">NICECHI</span>
+        </div>
+        <a href="seller-dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </header>
+
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <h1 id="pageTitle">Add New <span>Property</span></h1>
+            <p id="pageSubtitle">Fill in the details below to list your property on NICECHI.</p>
+            <div class="progress-steps" id="progressSteps">
+                <div class="step active" id="step-ind-1"><div class="step-num" id="step-num-1">1</div><span class="step-label">Basic Info</span></div>
+                <div class="step" id="step-ind-2"><div class="step-num" id="step-num-2">2</div><span class="step-label">Details</span></div>
+                <div class="step" id="step-ind-3"><div class="step-num" id="step-num-3">3</div><span class="step-label">Media</span></div>
+                <div class="step" id="step-ind-4"><div class="step-num" id="step-num-4">4</div><span class="step-label">Review</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+
+        <!-- BLOCKED -->
+        <div class="blocked-screen" id="blockedScreen">
+            <i class="fas fa-hourglass-half block-icon"></i>
+            <h2>Account Pending Approval</h2>
+            <p>Your seller account is still under review. You will be notified once approved and can start listing properties.</p>
+            <a href="seller-dashboard.html" class="btn btn-next" style="text-decoration:none;display:inline-flex;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success-screen" id="successScreen">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h2 id="successTitle">Property Listed Successfully!</h2>
+            <p id="successMsg">Your property is now live and visible to buyers on NICECHI.</p>
+            <div class="success-btns">
+                <button class="btn btn-next" onclick="window.location.href='seller-dashboard.html'"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</button>
+                <button class="btn btn-prev" onclick="addAnother()"><i class="fas fa-plus"></i> Add Another</button>
+            </div>
+        </div>
+
+        <!-- STEP 1: BASIC INFO -->
+        <div class="form-section active" id="section-1">
+            <div class="section-card">
+                <div class="section-card-title"><i class="fas fa-info-circle"></i> Basic Information</div>
+
+                <div class="form-row single">
+                    <div class="field-group">
+                        <label>Property Title <span class="req">*</span></label>
+                        <input type="text" id="title" placeholder="e.g. Prime Land at Lekki Phase 2" maxlength="100">
+                        <span class="field-error" id="err-title">Please enter a property title.</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field-group">
+                        <label>Location / Area <span class="req">*</span></label>
+                        <input type="text" id="location" placeholder="e.g. Lekki, Lagos">
+                        <span class="field-error" id="err-location">Please enter a location.</span>
+                    </div>
+                    <div class="field-group">
+                        <label>Property Type <span class="req">*</span></label>
+                        <select id="propertyType">
+                            <option value="">Select type...</option>
+                            <option value="Residential Land">Residential Land</option>
+                            <option value="Commercial Land">Commercial Land</option>
+                            <option value="Agricultural Land">Agricultural Land</option>
+                            <option value="Industrial Land">Industrial Land</option>
+                            <option value="Mixed Use">Mixed Use</option>
+                            <option value="Waterfront Land">Waterfront Land</option>
+                        </select>
+                        <span class="field-error" id="err-type">Please select a property type.</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field-group">
+                        <label>Asking Price (₦) <span class="req">*</span></label>
+                        <div class="price-input-wrap">
+                            <span>₦</span>
+                            <input type="number" id="price" placeholder="5000000" min="0">
+                        </div>
+                        <span class="field-error" id="err-price">Please enter a valid price.</span>
+                    </div>
+                    <div class="field-group">
+                        <label>Land Size <span class="optional">(optional)</span></label>
+                        <input type="text" id="landSize" placeholder="e.g. 500">
+                        <span class="field-hint">In square metres (sqm)</span>
+                    </div>
+                </div>
+
+                <div class="form-row single">
+                    <div class="field-group">
+                        <label>Description <span class="req">*</span></label>
+                        <textarea id="description" placeholder="Describe the property — size, surroundings, access roads, landmarks, and any unique selling points..."></textarea>
+                        <span class="field-error" id="err-description">Please enter a description.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-btns">
+                <span></span>
+                <button class="btn btn-next" onclick="goToStep(2)">Next: Property Details <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- STEP 2: DETAILS -->
+        <div class="form-section" id="section-2">
+            <div class="section-card">
+                <div class="section-card-title"><i class="fas fa-file-alt"></i> Available Documents</div>
+                <p style="color:#64748b;font-size:0.9rem;margin-bottom:1rem;">Select all documents available for this property.</p>
+                <div class="checkbox-group" id="documentsGroup">
+                    <label class="checkbox-item" id="doc-cofo"><input type="checkbox"><i class="fas fa-certificate"></i> C of O</label>
+                    <label class="checkbox-item" id="doc-deed"><input type="checkbox"><i class="fas fa-file-signature"></i> Deed of Assignment</label>
+                    <label class="checkbox-item" id="doc-survey"><input type="checkbox"><i class="fas fa-map"></i> Survey Plan</label>
+                    <label class="checkbox-item" id="doc-gov"><input type="checkbox"><i class="fas fa-stamp"></i> Governor's Consent</label>
+                    <label class="checkbox-item" id="doc-gazette"><input type="checkbox"><i class="fas fa-book"></i> Gazette</label>
+                    <label class="checkbox-item" id="doc-building"><input type="checkbox"><i class="fas fa-drafting-compass"></i> Building Approval</label>
+                    <label class="checkbox-item" id="doc-receipt"><input type="checkbox"><i class="fas fa-receipt"></i> Receipt</label>
+                    <label class="checkbox-item" id="doc-family"><input type="checkbox"><i class="fas fa-people-roof"></i> Family Receipt</label>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-card-title"><i class="fas fa-tags"></i> Listing Options</div>
+                <div class="form-row">
+                    <div class="field-group">
+                        <label>Listing Status <span class="req">*</span></label>
+                        <select id="status">
+                            <option value="available">Available — Visible to buyers</option>
+                            <option value="pending">Pending — Hidden while negotiating</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Price Negotiable?</label>
+                        <select id="negotiable">
+                            <option value="yes">Yes — Open to negotiation</option>
+                            <option value="no">No — Fixed price</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-btns">
+                <button class="btn btn-prev" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button class="btn btn-next" onclick="goToStep(3)">Next: Add Photos <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- STEP 3: MEDIA -->
+        <div class="form-section" id="section-3">
+            <div class="section-card">
+                <div class="section-card-title"><i class="fas fa-images"></i> Property Photos <span style="color:#94a3b8;font-weight:400;font-size:0.85rem;">(up to 10)</span></div>
+
+                <div class="upload-zone" id="uploadZone"
+                    onclick="document.getElementById('imageInput').click()"
+                    ondragover="handleDragOver(event)"
+                    ondragleave="handleDragLeave(event)"
+                    ondrop="handleDrop(event)">
+                    <input type="file" id="imageInput" accept="image/*" multiple onchange="handleImageSelect(this.files)">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Drag and drop photos here</h4>
+                    <p>or click to browse from your device</p>
+                    <p style="margin-top:0.3rem;">JPG, PNG, WEBP — max 5MB each</p>
+                    <span class="upload-btn">Choose Photos</span>
+                </div>
+                <div class="image-previews" id="imagePreviews"></div>
+                <div class="img-count" id="imgCount"></div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-card-title"><i class="fas fa-video"></i> Property Video <span style="color:#94a3b8;font-weight:400;font-size:0.85rem;">(optional)</span></div>
+                <div class="field-group">
+                    <label>Video URL <span class="optional">(optional)</span></label>
+                    <div class="video-input-wrap">
+                        <i class="fab fa-youtube"></i>
+                        <input type="url" id="video" placeholder="https://youtube.com/watch?v=...">
+                    </div>
+                    <span class="field-hint">Paste a YouTube, Vimeo, or direct video link for a virtual walkthrough.</span>
+                </div>
+            </div>
+
+            <div class="nav-btns">
+                <button class="btn btn-prev" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button class="btn btn-next" onclick="goToStep(4)">Review & Submit <i class="fas fa-eye"></i></button>
+            </div>
+        </div>
+
+        <!-- STEP 4: REVIEW -->
+        <div class="form-section" id="section-4">
+            <div class="section-card">
+                <div class="section-card-title"><i class="fas fa-eye"></i> Review Your Listing</div>
+                <p style="color:#64748b;font-size:0.9rem;margin-bottom:1.5rem;">Double-check everything before submitting.</p>
+                <div id="reviewContent"></div>
+            </div>
+            <div class="nav-btns">
+                <button class="btn btn-prev" onclick="goToStep(3)"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button class="btn btn-submit" id="submitBtn" onclick="submitProperty()">
+                    <i class="fas fa-paper-plane"></i> <span id="submitBtnText">Submit Listing</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer><p>© 2026 NICECHI LANDING SOLUTION. All rights reserved.</p></footer>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p id="loadingMsg">Uploading images...</p>
+        <div class="loading-progress"><div class="loading-bar" id="loadingBar"></div></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+
+    <script src ="js/config.js"></script>
+    <script>
+        
+
+        let currentStep = 1;
+        let selectedDocs = [];
+        let selectedImages = [];   // new File objects
+        let existingImageUrls = []; // existing URLs when editing
+        let editMode = false;
+        let editPropertyId = null;
+        let currentUser = null;
+
+        // Map checkbox element IDs to document names
+        const DOC_MAP = {
+            'doc-cofo':     "C of O",
+            'doc-deed':     "Deed of Assignment",
+            'doc-survey':   "Survey Plan",
+            'doc-gov':      "Governor's Consent",
+            'doc-gazette':  "Gazette",
+            'doc-building': "Building Approval",
+            'doc-receipt':  "Receipt",
+            'doc-family':   "Family Receipt"
+        };
+
+        // Wire up checkbox click handlers
+        // Use mousedown + preventDefault to avoid the label→input double-fire
+        Object.entries(DOC_MAP).forEach(([id, name]) => {
+            document.getElementById(id).addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                this.classList.toggle('checked');
+                if (this.classList.contains('checked')) {
+                    if (!selectedDocs.includes(name)) selectedDocs.push(name);
+                } else {
+                    selectedDocs = selectedDocs.filter(d => d !== name);
+                }
+            });
+        });
+
+        // ===== HELPERS =====
+        function getToken() { return localStorage.getItem('token'); }
+        // For JSON requests — explicit Content-Type
+        function authHeaders() { return { 'Authorization': `Bearer ${getToken()}`, 'Content-Type': 'application/json' }; }
+        // For FormData uploads — NO Content-Type (browser sets it with multipart boundary)
+        function uploadHeaders() { return { 'Authorization': `Bearer ${getToken()}` }; }
+
+        function showToast(msg, type = 'info') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = `toast show ${type}`;
+            setTimeout(() => t.classList.remove('show'), 4000);
+        }
+
+        function showLoading(msg, pct = 0) {
+            document.getElementById('loadingMsg').textContent = msg;
+            document.getElementById('loadingBar').style.width = pct + '%';
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+        function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
+        function setProgress(pct) { document.getElementById('loadingBar').style.width = pct + '%'; }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        // ===== AUTH + INIT =====
+        async function init() {
+            const token = getToken();
+            if (!token) { window.location.href = 'login-page.html'; return; }
+
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (!res.ok) { window.location.href = 'login-page.html'; return; }
+                currentUser = await res.json();
+
+                if (currentUser.role !== 'seller') { window.location.href = 'buyer-dashboard.html'; return; }
+
+                if (currentUser.status !== 'approved') {
+                    document.getElementById('blockedScreen').classList.add('show');
+                    document.getElementById('progressSteps').style.display = 'none';
+                    document.querySelectorAll('.form-section').forEach(s => s.style.display = 'none');
+                    return;
+                }
+
+                // Edit mode
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('edit')) {
+                    editMode = true;
+                    editPropertyId = params.get('edit');
+                    document.getElementById('pageTitle').innerHTML = 'Edit <span>Property</span>';
+                    document.getElementById('pageSubtitle').textContent = 'Update your property details below.';
+                    document.getElementById('submitBtnText').textContent = 'Save Changes';
+                    await loadForEdit(editPropertyId);
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'login-page.html';
+            }
+        }
+
+        async function loadForEdit(id) {
+            showLoading('Loading property...', 50);
+            try {
+                const res = await fetch(`${API_URL}/properties/${id}`, { headers: { 'Authorization': `Bearer ${getToken()}` } });
+                if (!res.ok) { hideLoading(); showToast('Could not load property', 'error'); return; }
+                const p = await res.json();
+                hideLoading();
+
+                // Step 1
+                document.getElementById('title').value = p.title || '';
+                document.getElementById('location').value = p.location || '';
+                document.getElementById('price').value = p.price || '';
+                document.getElementById('landSize').value = p.landSize || '';
+                document.getElementById('description').value = p.description || '';
+                if (p.propertyType) document.getElementById('propertyType').value = p.propertyType;
+
+                // Step 2 — documents
+                if (p.documents && p.documents.length) {
+                    selectedDocs = [...p.documents];
+                    Object.entries(DOC_MAP).forEach(([elId, name]) => {
+                        if (selectedDocs.includes(name)) document.getElementById(elId).classList.add('checked');
+                    });
+                }
+                if (p.status) document.getElementById('status').value = p.status;
+                if (p.negotiable !== undefined) document.getElementById('negotiable').value = p.negotiable ? 'yes' : 'no';
+
+                // Step 3 — media
+                if (p.video) document.getElementById('video').value = p.video;
+                if (p.images && p.images.length) {
+                    p.images.forEach(url => addExistingPreview(url));
+                    updateImgCount();
+                }
+            } catch (err) {
+                console.error(err);
+                hideLoading();
+                showToast('Error loading property', 'error');
+            }
+        }
+
+        // ===== STEPS =====
+        function goToStep(step) {
+            if (step > currentStep && !validateStep(currentStep)) return;
+
+            for (let i = 1; i <= 4; i++) {
+                const ind = document.getElementById(`step-ind-${i}`);
+                const num = document.getElementById(`step-num-${i}`);
+                ind.classList.remove('active', 'done');
+                if (i < step) { ind.classList.add('done'); num.innerHTML = '<i class="fas fa-check" style="font-size:0.75rem;"></i>'; }
+                else { num.textContent = i; }
+                if (i === step) ind.classList.add('active');
+            }
+
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`section-${step}`).classList.add('active');
+            currentStep = step;
+
+            if (step === 4) buildReview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== VALIDATION =====
+        function validateStep(step) {
+            let valid = true;
+            function check(id, errId, condition) {
+                const show = !condition;
+                document.getElementById(errId).classList.toggle('show', show);
+                document.getElementById(id).classList.toggle('error', show);
+                if (show) valid = false;
+            }
+            if (step === 1) {
+                check('title', 'err-title', document.getElementById('title').value.trim());
+                check('location', 'err-location', document.getElementById('location').value.trim());
+                check('price', 'err-price', document.getElementById('price').value && Number(document.getElementById('price').value) > 0);
+                check('propertyType', 'err-type', document.getElementById('propertyType').value);
+                check('description', 'err-description', document.getElementById('description').value.trim());
+            }
+            if (!valid) showToast('Please fill in all required fields.', 'error');
+            return valid;
+        }
+
+        // ===== IMAGES =====
+        function handleDragOver(e) { e.preventDefault(); document.getElementById('uploadZone').classList.add('dragover'); }
+        function handleDragLeave() { document.getElementById('uploadZone').classList.remove('dragover'); }
+        function handleDrop(e) { e.preventDefault(); document.getElementById('uploadZone').classList.remove('dragover'); handleImageSelect(e.dataTransfer.files); }
+
+        function handleImageSelect(files) {
+            const max = 10;
+            Array.from(files).forEach(file => {
+                if (selectedImages.length + existingImageUrls.length >= max) { showToast(`Max ${max} images allowed.`, 'error'); return; }
+                if (!file.type.startsWith('image/')) return;
+                if (file.size > 5 * 1024 * 1024) { showToast(`${file.name} exceeds 5MB limit.`, 'error'); return; }
+                selectedImages.push(file);
+                const url = URL.createObjectURL(file);
+                addNewPreview(url, selectedImages.length - 1);
+            });
+            updateImgCount();
+        }
+
+        function addNewPreview(url, index) {
+            const div = document.createElement('div');
+            div.className = 'preview-item';
+            div.dataset.type = 'new';
+            div.dataset.index = index;
+            div.innerHTML = `<img src="${url}" alt="Preview">
+                <button class="remove-img" onclick="removeImg(this,'new',${index})"><i class="fas fa-times"></i></button>
+                ${index === 0 && existingImageUrls.length === 0 ? '<span class="main-badge">Main</span>' : ''}`;
+            document.getElementById('imagePreviews').appendChild(div);
+        }
+
+        function addExistingPreview(url) {
+            const index = existingImageUrls.length;
+            existingImageUrls.push(url);
+            const div = document.createElement('div');
+            div.className = 'preview-item';
+            div.dataset.type = 'existing';
+            div.dataset.index = index;
+            div.innerHTML = `<img src="${url}" alt="Photo">
+                <button class="remove-img" onclick="removeImg(this,'existing',${index})"><i class="fas fa-times"></i></button>
+                ${index === 0 ? '<span class="main-badge">Main</span>' : ''}`;
+            document.getElementById('imagePreviews').appendChild(div);
+        }
+
+        function removeImg(btn, type, index) {
+            if (type === 'new') selectedImages.splice(index, 1);
+            else existingImageUrls.splice(index, 1);
+            rebuildPreviews();
+        }
+
+        function rebuildPreviews() {
+            document.getElementById('imagePreviews').innerHTML = '';
+            existingImageUrls.forEach((url, i) => {
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                div.dataset.type = 'existing';
+                div.dataset.index = i;
+                div.innerHTML = `<img src="${url}"><button class="remove-img" onclick="removeImg(this,'existing',${i})"><i class="fas fa-times"></i></button>${i === 0 ? '<span class="main-badge">Main</span>' : ''}`;
+                document.getElementById('imagePreviews').appendChild(div);
+            });
+            selectedImages.forEach((file, i) => {
+                const url = URL.createObjectURL(file);
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                div.dataset.type = 'new';
+                div.dataset.index = i;
+                div.innerHTML = `<img src="${url}"><button class="remove-img" onclick="removeImg(this,'new',${i})"><i class="fas fa-times"></i></button>${i === 0 && existingImageUrls.length === 0 ? '<span class="main-badge">Main</span>' : ''}`;
+                document.getElementById('imagePreviews').appendChild(div);
+            });
+            updateImgCount();
+        }
+
+        function updateImgCount() {
+            const total = selectedImages.length + existingImageUrls.length;
+            document.getElementById('imgCount').textContent = total > 0 ? `${total} image${total !== 1 ? 's' : ''} selected` : '';
+        }
+
+        // ===== REVIEW =====
+        function buildReview() {
+            const title = document.getElementById('title').value;
+            const location = document.getElementById('location').value;
+            const price = document.getElementById('price').value;
+            const landSize = document.getElementById('landSize').value;
+            const description = document.getElementById('description').value;
+            const propertyType = document.getElementById('propertyType').value;
+            const status = document.getElementById('status').value;
+            const negotiable = document.getElementById('negotiable').value;
+            const video = document.getElementById('video').value;
+            const totalImgs = selectedImages.length + existingImageUrls.length;
+
+            const imgPreviews = [
+                ...existingImageUrls.slice(0, 4).map(u => `<img src="${u}">`),
+                ...selectedImages.slice(0, Math.max(0, 4 - existingImageUrls.length)).map(f => `<img src="${URL.createObjectURL(f)}">`)
+            ].join('');
+
+            document.getElementById('reviewContent').innerHTML = `
+                <div class="review-grid">
+                    <div class="review-item"><div class="r-label">Title</div><div class="r-value">${escapeHtml(title)}</div></div>
+                    <div class="review-item"><div class="r-label">Location</div><div class="r-value">${escapeHtml(location)}</div></div>
+                    <div class="review-item"><div class="r-label">Price</div><div class="r-value">₦${Number(price).toLocaleString()}</div></div>
+                    <div class="review-item"><div class="r-label">Land Size</div><div class="r-value">${landSize ? landSize + ' sqm' : 'Not specified'}</div></div>
+                    <div class="review-item"><div class="r-label">Type</div><div class="r-value">${escapeHtml(propertyType)}</div></div>
+                    <div class="review-item"><div class="r-label">Status</div><div class="r-value" style="text-transform:capitalize;">${status}</div></div>
+                    <div class="review-item"><div class="r-label">Negotiable</div><div class="r-value">${negotiable === 'yes' ? '✅ Yes' : '❌ No'}</div></div>
+                    <div class="review-item"><div class="r-label">Video</div><div class="r-value">${video ? '✅ Added' : '—'}</div></div>
+                </div>
+                <div class="review-item" style="margin-top:1rem;">
+                    <div class="r-label">Description</div>
+                    <div class="r-value" style="font-weight:400;color:#475569;line-height:1.7;">${escapeHtml(description)}</div>
+                </div>
+                <div class="review-item" style="margin-top:1rem;">
+                    <div class="r-label">Documents</div>
+                    <div class="doc-tags">${selectedDocs.length ? selectedDocs.map(d => `<span class="doc-tag">${d}</span>`).join('') : '<span style="color:#94a3b8;font-size:0.85rem;">None selected</span>'}</div>
+                </div>
+                <div class="review-item" style="margin-top:1rem;">
+                    <div class="r-label">Photos (${totalImgs})</div>
+                    <div class="review-images">${totalImgs > 0 ? imgPreviews : '<span style="color:#94a3b8;font-size:0.85rem;">No images</span>'}
+                        ${totalImgs > 4 ? `<div style="display:flex;align-items:center;justify-content:center;width:70px;height:70px;background:#f1f5f9;border-radius:8px;color:#94a3b8;font-size:0.85rem;">+${totalImgs - 4}</div>` : ''}
+                    </div>
+                </div>`;
+        }
+
+        // ===== SUBMIT =====
+        async function submitProperty() {
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+
+            try {
+                let imageUrls = [...existingImageUrls];
+
+                // Upload all new images in one request matching /upload/images endpoint
+                if (selectedImages.length > 0) {
+                    showLoading('Uploading images...', 20);
+                    const formData = new FormData();
+                    selectedImages.forEach(file => formData.append('images', file));
+                    try {
+                        const res = await fetch(`${API_URL}/upload/images`, {
+                            method: 'POST',
+                            headers: uploadHeaders(),
+                            body: formData
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            // Backend returns { urls: [...] }
+                            imageUrls.push(...(data.urls || []));
+                        } else {
+                            const err = await res.json().catch(() => ({}));
+                            throw new Error(err.msg || 'Image upload failed');
+                        }
+                    } catch (uploadErr) {
+                        hideLoading();
+                        showToast(uploadErr.message || 'Image upload failed. Please try again.', 'error');
+                        btn.disabled = false;
+                        return;
+                    }
+                }
+
+                showLoading(editMode ? 'Saving changes...' : 'Creating listing...', 80);
+                setProgress(80);
+
+                const payload = {
+                    title:        document.getElementById('title').value.trim(),
+                    location:     document.getElementById('location').value.trim(),
+                    price:        Number(document.getElementById('price').value),
+                    landSize:     document.getElementById('landSize').value.trim(),
+                    description:  document.getElementById('description').value.trim(),
+                    propertyType: document.getElementById('propertyType').value,
+                    documents:    selectedDocs,
+                    status:       document.getElementById('status').value,
+                    negotiable:   document.getElementById('negotiable').value === 'yes',
+                    video:        document.getElementById('video').value.trim(),
+                    images:       imageUrls
+                };
+
+                const res = await fetch(
+                    editMode ? `${API_URL}/properties/${editPropertyId}` : `${API_URL}/properties`,
+                    { method: editMode ? 'PUT' : 'POST', headers: authHeaders(), body: JSON.stringify(payload) }
+                );
+
+                setProgress(100);
+                hideLoading();
+
+                if (res.ok) {
+                    document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById('progressSteps').style.display = 'none';
+                    document.getElementById('successTitle').textContent = editMode ? 'Property Updated!' : 'Property Listed Successfully!';
+                    document.getElementById('successMsg').textContent = editMode ? 'Your changes have been saved.' : 'Your property is now live on NICECHI.';
+                    document.getElementById('successScreen').classList.add('show');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const err = await res.json().catch(() => ({}));
+                    showToast(err.msg || err.message || 'Failed to save property. Please try again.', 'error');
+                    btn.disabled = false;
+                }
+
+            } catch (err) {
+                console.error(err);
+                hideLoading();
+                showToast('Server error. Check your connection and try again.', 'error');
+                btn.disabled = false;
+            }
+        }
+
+        function toBase64(file) {
+            return new Promise((res, rej) => {
+                const r = new FileReader();
+                r.onload = e => res(e.target.result);
+                r.onerror = rej;
+                r.readAsDataURL(file);
+            });
+        }
+
+        // ===== RESET =====
+        function addAnother() {
+            editMode = false; editPropertyId = null;
+            selectedDocs = []; selectedImages = []; existingImageUrls = [];
+            document.getElementById('imagePreviews').innerHTML = '';
+            document.getElementById('imgCount').textContent = '';
+            document.querySelectorAll('.checkbox-item').forEach(i => i.classList.remove('checked'));
+            ['title','location','price','landSize','description','video'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            document.getElementById('propertyType').value = '';
+            document.getElementById('status').value = 'available';
+            document.getElementById('negotiable').value = 'yes';
+            document.getElementById('successScreen').classList.remove('show');
+            document.getElementById('progressSteps').style.display = 'flex';
+            goToStep(1);
+        }
+
+        init();
+    </script>
+</body>
+</html>

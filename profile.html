@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NICECHI | My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .header {
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.3rem; font-weight: bold; background: linear-gradient(135deg, #fff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .back-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #ff5500; transform: translateX(-5px); }
+        
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideUp 0.5s ease;
+        }
+        .profile-header { text-align: center; margin-bottom: 20px; }
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            cursor: pointer;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ff6a00;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+        .profile-avatar:hover { transform: scale(1.05); }
+        .change-avatar {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #ff6a00;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: 0.3s;
+        }
+        .change-avatar:hover { transform: scale(1.1); background: #ff5500; }
+        .profile-name { font-size: 1.8rem; color: #0f2b46; }
+        .profile-role { color: #ff6a00; margin-top: 5px; font-size: 1.1rem; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .stat-box:hover { transform: translateY(-5px); background: #fff5e6; }
+        .stat-number { font-size: 1.5rem; font-weight: bold; color: #ff6a00; }
+        .stat-label { color: #666; font-size: 0.9rem; }
+        
+        .info-section { margin-bottom: 20px; }
+        .section-title {
+            color: #0f2b46;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        .info-item:hover { transform: translateX(5px); background: #fff5e6; }
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background: #ff6a00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+        }
+        .info-content { flex: 1; }
+        .info-label { color: #666; font-size: 0.8rem; }
+        .info-value { font-weight: bold; color: #0f2b46; font-size: 1rem; }
+        .edit-btn {
+            color: #ff6a00;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        .edit-btn:hover { background: #ff6a00; color: white; transform: rotate(180deg); }
+        .save-btn {
+            background: #52c41a;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+        .menu-item:hover { background: #fff5e6; transform: translateX(5px); border-color: #ff6a00; }
+        .menu-icon {
+            width: 45px;
+            height: 45px;
+            background: #ff6a00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+        }
+        .menu-content { flex: 1; }
+        .menu-title { font-weight: bold; color: #0f2b46; }
+        .menu-subtitle { color: #666; font-size: 0.8rem; }
+        .menu-arrow { color: #999; transition: transform 0.3s; }
+        .menu-item:hover .menu-arrow { transform: translateX(5px); color: #ff6a00; }
+        
+        .logout-btn {
+            background: #ffebee;
+            color: #f44336;
+            border: 2px solid #f44336;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover { background: #f44336; color: white; transform: translateY(-2px); }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            animation: modalPop 0.3s;
+        }
+        @keyframes modalPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .close-modal { font-size: 1.5rem; cursor: pointer; transition: transform 0.3s; }
+        .close-modal:hover { transform: rotate(90deg); color: #ff6a00; }
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        .modal-input:focus { border-color: #ff6a00; outline: none; }
+        .modal-btn {
+            background: #ff6a00;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .modal-btn:hover { background: #ff5500; transform: translateY(-2px); }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #0f2b46;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+        }
+        .toast.show { display: block; animation: slideUp 0.3s; }
+        
+        @media (max-width: 768px) {
+            .profile-name { font-size: 1.5rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .info-item { flex-wrap: wrap; }
+            .edit-btn { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">NICECHI</div>
+        <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar-container" id="avatarContainer" onclick="document.getElementById('avatarFileInput').click()">
+                <img src="" alt="Avatar" class="profile-avatar" id="profileAvatar">
+                <div class="change-avatar"><i class="fas fa-camera"></i></div>
+            </div>
+            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" onchange="uploadAvatar(this)">
+            <h2 class="profile-name" id="profileName">Loading...</h2>
+            <div class="profile-role" id="profileRole">Loading...</div>
+        </div>
+
+        <div class="stats-grid" id="profileStats"></div>
+
+        <div class="info-section">
+            <h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Information</h3>
+            <div class="info-item"><div class="info-icon"><i class="fas fa-user"></i></div><div class="info-content"><div class="info-label">Full Name</div><div class="info-value" id="displayFullName">Loading...</div></div><div class="edit-btn" onclick="editField('name')"><i class="fas fa-pen"></i></div></div>
+            <div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div class="info-content"><div class="info-label">Email</div><div class="info-value" id="displayEmail">Loading...</div></div><div class="edit-btn" onclick="editField('email')"><i class="fas fa-pen"></i></div></div>
+            <div class="info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div class="info-content"><div class="info-label">Phone</div><div class="info-value" id="displayPhone">Loading...</div></div><div class="edit-btn" onclick="editField('phone')"><i class="fas fa-pen"></i></div></div>
+            <div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div class="info-content"><div class="info-label">Location</div><div class="info-value" id="displayLocation">Loading...</div></div><div class="edit-btn" onclick="editField('location')"><i class="fas fa-pen"></i></div></div>
+            <div class="info-item"><div class="info-icon"><i class="fas fa-calendar"></i></div><div class="info-content"><div class="info-label">Member Since</div><div class="info-value" id="displayJoined">Loading...</div></div></div>
+            <div class="info-item"><div class="info-icon"><i class="fas fa-chart-line"></i></div><div class="info-content"><div class="info-label">Login Count</div><div class="info-value" id="displayLoginCount">Loading...</div></div></div>
+        </div>
+
+        <div class="info-section">
+            <h3 class="section-title"><i class="fas fa-cog"></i> Account Settings</h3>
+            <div class="menu-item" onclick="showChangePassword()"><div class="menu-icon"><i class="fas fa-lock"></i></div><div class="menu-content"><div class="menu-title">Change Password</div><div class="menu-subtitle">Update your password regularly</div></div><div class="menu-arrow"><i class="fas fa-chevron-right"></i></div></div>
+            <div class="menu-item" onclick="window.location.href='notifications.html'"><div class="menu-icon"><i class="fas fa-bell"></i></div><div class="menu-content"><div class="menu-title">Notifications</div><div class="menu-subtitle">View all notifications</div></div><div class="menu-arrow"><i class="fas fa-chevron-right"></i></div></div>
+            <div class="menu-item" onclick="window.location.href='wishlist.html'"><div class="menu-icon"><i class="fas fa-heart"></i></div><div class="menu-content"><div class="menu-title">Wishlist</div><div class="menu-subtitle">Your saved properties</div></div><div class="menu-arrow"><i class="fas fa-chevron-right"></i></div></div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Change Password</h3><span class="close-modal" onclick="closeModal('passwordModal')">&times;</span></div>
+            <input type="password" class="modal-input" id="currentPassword" placeholder="Current Password">
+            <input type="password" class="modal-input" id="newPassword" placeholder="New Password">
+            <input type="password" class="modal-input" id="confirmPassword" placeholder="Confirm New Password">
+            <button class="modal-btn" onclick="updatePassword()">Update Password</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+
+    <script src ="js/config.js"></script>
+    <script>
+        let currentUser = null;
+
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.borderLeftColor = type === 'error' ? '#f44336' : (type === 'success' ? '#4CAF50' : '#ff6a00');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        async function fetchCurrentUser() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = 'index.html';
+                return null;
+            }
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const user = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    return user;
+                } else {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                    return null;
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+                return null;
+            }
+        }
+
+        async function loadProfile() {
+            if (!currentUser) return;
+            document.getElementById('profileName').textContent = currentUser.fullName;
+            document.getElementById('profileAvatar').src = currentUser.avatar || `https://ui-avatars.com/api/?name=${currentUser.firstName}+${currentUser.lastName}&background=ff6a00&color=fff&size=200`;
+            document.getElementById('profileRole').textContent = currentUser.role === 'seller' ? '🏢 Property Seller' : '🏠 Property Buyer';
+            document.getElementById('displayFullName').textContent = currentUser.fullName;
+            document.getElementById('displayEmail').textContent = currentUser.email;
+            document.getElementById('displayPhone').textContent = currentUser.phone || 'Not provided';
+            document.getElementById('displayLocation').textContent = currentUser.location || 'Lagos, Nigeria';
+            document.getElementById('displayJoined').textContent = currentUser.joinedDate || 'January 2026';
+            document.getElementById('displayLoginCount').textContent = currentUser.loginCount || 1;
+
+            const token = getToken();
+            let userProperties = [];
+            let totalViews = 0;
+            let wishlistCount = 0;
+            try {
+                const propsRes = await fetch(`${API_URL}/properties`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (propsRes.ok) {
+                    const allProps = await propsRes.json();
+                    userProperties = allProps.filter(p => p.seller && p.seller.email === currentUser.email);
+                    totalViews = userProperties.reduce((sum, p) => sum + (p.views || 0), 0);
+                }
+                const wishlistRes = await fetch(`${API_URL}/wishlist`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (wishlistRes.ok) {
+                    const wishlist = await wishlistRes.json();
+                    wishlistCount = wishlist.length;
+                }
+            } catch (err) { console.error(err); }
+
+            document.getElementById('profileStats').innerHTML = `
+                <div class="stat-box" onclick="window.location.href='properties.html'"><div class="stat-number">${userProperties.length}</div><div class="stat-label">Properties</div></div>
+                <div class="stat-box" onclick="showToast('Total views across all properties')"><div class="stat-number">${totalViews}</div><div class="stat-label">Total Views</div></div>
+                <div class="stat-box" onclick="window.location.href='wishlist.html'"><div class="stat-number">${wishlistCount}</div><div class="stat-label">Wishlist</div></div>
+            `;
+        }
+
+        function editField(field) {
+            const displayEl = document.getElementById(`display${field.charAt(0).toUpperCase() + field.slice(1)}`);
+            const currentValue = displayEl.textContent;
+            displayEl.innerHTML = `<input type="text" id="editInput" value="${currentValue}" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ddd;"><button class="save-btn" onclick="saveField('${field}')">Save</button>`;
+        }
+
+        async function saveField(field) {
+            const newValue = document.getElementById('editInput').value.trim();
+            if (!newValue) return;
+
+            let updateData = {};
+            if (field === 'name') {
+                const names = newValue.split(' ');
+                updateData.firstName = names[0] || '';
+                updateData.lastName = names.slice(1).join(' ') || '';
+                updateData.fullName = newValue;
+            } else {
+                updateData[field] = newValue;
+            }
+
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/users/profile`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(updateData)
+                });
+                if (res.ok) {
+                    const updatedUser = await res.json();
+                    localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+                    currentUser = updatedUser;
+                    showToast('Profile updated!', 'success');
+                    await loadProfile();
+                } else {
+                    const err = await res.json();
+                    showToast(err.msg || 'Update failed', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error', 'error');
+            }
+        }
+
+        async function uploadAvatar(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                if (!file.type.startsWith('image/')) {
+                    showToast('Please select an image file', 'error');
+                    return;
+                }
+                const formData = new FormData();
+                formData.append('avatar', file);
+                const token = getToken();
+                try {
+                    const res = await fetch(`${API_URL}/users/avatar`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` },
+                        body: formData
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        currentUser.avatar = data.avatarUrl;
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        document.getElementById('profileAvatar').src = data.avatarUrl;
+                        showToast('Profile picture updated!', 'success');
+                    } else {
+                        const err = await res.json();
+                        showToast(err.msg || 'Upload failed', 'error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast('Server error', 'error');
+                }
+            }
+        }
+
+        function showChangePassword() {
+            document.getElementById('passwordModal').classList.add('show');
+        }
+
+        async function updatePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (!current || !newPass || !confirm) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+            if (newPass !== confirm) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            if (newPass.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            const token = getToken();
+            try {
+                const res = await fetch(`${API_URL}/auth/password`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ currentPassword: current, newPassword: newPass })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showToast('Password changed successfully!', 'success');
+                    closeModal('passwordModal');
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                } else {
+                    showToast(data.msg || 'Password change failed', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Server error', 'error');
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function logout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                localStorage.removeItem('token');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        async function init() {
+            currentUser = await fetchCurrentUser();
+            if (!currentUser) return;
+            await loadProfile();
+        }
+        init();
+    </script>
+</body>
+</html>
